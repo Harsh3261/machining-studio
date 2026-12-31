@@ -1,6 +1,7 @@
 // Reads a turning program (Fanuc type, G-code system A) into tool paths of the programmed point { z, r } in mm.
 // side: -1 when the part lies toward Z minus (main spindle), +1 when it lies toward Z plus (sub-spindle).
 import { offsetPath } from '../geom.js';
+import { after, inline, unread } from './known.js';
 import { blocks, guessUnit } from './read.js';
 
 const D2 = (a, b) => Math.hypot(a.z - b.z, a.r - b.r);
@@ -35,9 +36,9 @@ function blend(M) {
 }
 
 export function readLathe(text, { side = -1, unit } = {}) {
-  const src = blocks(text), { B, seen } = src, u = unit || guessUnit(src), K = u === 'in' ? 25.4 : 1, home = HOME(side), ops = [], flags = [], byN = new Map();
+  const src = blocks(text), { seen } = src, call = inline(src.B), B = call.B, u = unit || guessUnit(src), K = u === 'in' ? 25.4 : 1, home = HOME(side), ops = [], flags = [], byN = new Map();
   B.forEach((b, i) => { if (b.o.N !== undefined && !byN.has(b.o.N)) byN.set(b.o.N, i); }); const flag = (n, k, x = {}) => flags.push({ n, k, ...x });
-  const S = { g: 0, z: home.z, r: home.r, y: 0, c: 0, comp: 0, f: 0, s: 0, css: false, max: 0, permin: false, cyc: null, g71: null, g76: null, box: null }; let op = null, pend = [], tail = [], ended = 0;
+  for (const [n, P] of call.lost) flag(n, 'macro', { P }); const S = { g: 0, z: home.z, r: home.r, y: 0, c: 0, comp: 0, f: 0, s: 0, css: false, max: 0, permin: false, cyc: null, g71: null, g76: null, box: null }; let op = null, pend = [], tail = [], ended = 0;
   const num = b => k => Number.isFinite(b.o[k]) ? b.o[k] : undefined;
   // where a block goes: X and U are diameters, W and U are steps, ,A is an angle from Z plus
   const target = (b, p) => { const v = num(b), t = { z: p.z, r: p.r }; if (v('X') !== undefined) t.r = v('X') * K / 2; if (v('U') !== undefined) t.r += v('U') * K / 2; if (v('Z') !== undefined) t.z = v('Z') * K; if (v('W') !== undefined) t.z += v('W') * K;
@@ -60,11 +61,11 @@ export function readLathe(text, { side = -1, unit } = {}) {
     if (op && b.notes.length && !op.seg.length) { op.notes = [...new Set([...op.notes, ...b.notes])]; pend = []; } if (b.M.includes(0) || b.M.includes(1)) pend = [];
     if (has(50) || (has(92) && v('S') !== undefined)) { if (v('S') !== undefined) S.max = v('S'); continue; } if (v('S') !== undefined) S.s = v('S') * (1);
     if (has(96)) S.css = true; if (has(97)) S.css = false; if (has(98)) S.permin = true; if (has(99)) S.permin = false;
-    if (has(40)) S.comp = 0; if (has(41)) S.comp = -1; if (has(42)) S.comp = 1; if (has(10) || has(4) || has(65)) { if (has(65)) flag(b.n, 'macro', { P: v('P') }); continue; }
+    if (has(40)) S.comp = 0; if (has(41)) S.comp = -1; if (has(42)) S.comp = 1; if (has(10)) flag(b.n, 'g10', { L: v('L') }); if (has(10) || has(4) || has(65)) { if (has(65)) flag(b.n, 'macro', { P: v('P') }); continue; }
     if (v('F') !== undefined && !has(71) && !has(72) && !has(76) && !has(32) && !has(92)) S.f = v('F') * K;
     for (const c of ['X', 'Z', 'U', 'W', 'Y']) if (b.t[c] !== undefined && /^[+-]?\d+$/.test(b.t[c]) && b.o[c] !== 0) flag(b.n, 'point', { w: c + b.t[c] });
     if (v('Y') !== undefined && op) op.live = true;
-    if (has(28) || has(30)) { const x = v('U') !== undefined || v('X') !== undefined, z = v('W') !== undefined || v('Z') !== undefined; S.cyc = null; S.box = null; if (op && (x || z) && (S.z !== home.z || S.r !== home.r)) { const d = Math.min(x ? Math.abs(home.r - S.r) : 1e9, z ? Math.abs(home.z - S.z) : 1e9); if (x && z) go('home', b.n, { z: S.z - side * d, r: S.r + d }); go('home', b.n, { z: z ? home.z : S.z, r: x ? home.r : S.r }); } if (v('Y') !== undefined || v('V') !== undefined) S.y = 0; if (b.M.some(m => m === 2 || m === 30)) { ended = b.n; break; } continue; }
+    if (has(28) || has(30) || has(53)) { const x = v('U') !== undefined || v('X') !== undefined, z = v('W') !== undefined || v('Z') !== undefined; S.cyc = null; S.box = null; if (op && (x || z) && (S.z !== home.z || S.r !== home.r)) { const d = Math.min(x ? Math.abs(home.r - S.r) : 1e9, z ? Math.abs(home.z - S.z) : 1e9); if (x && z) go('home', b.n, { z: S.z - side * d, r: S.r + d }); go('home', b.n, { z: z ? home.z : S.z, r: x ? home.r : S.r }); } if (v('Y') !== undefined || v('V') !== undefined) S.y = 0; if (b.M.some(m => m === 2 || m === 30)) { ended = b.n; break; } continue; }
     if (b.M.some(m => m === 2 || m === 30 || m === 99)) { ended = b.n; break; } if (!op) continue;
     const q = b.G.find(g => [0, 1, 2, 3].includes(g)); if (q !== undefined) { S.g = q; S.cyc = null; S.box = null; } if (has(80)) S.cyc = null;
     // ---- cycles ----
@@ -72,6 +73,11 @@ export function readLathe(text, { side = -1, unit } = {}) {
       if (v('P') === undefined) { S.g71 = { d: (v('U') ?? v('W') ?? 0) * K, e: (v('R') ?? 0) * K }; continue; }
       const pr = profile(v('P'), v('Q'), S, 0); if (v('F') !== undefined) S.f = v('F') * K; if (!pr) { flag(b.n, 'profile'); continue; }
       const d = v('D') !== undefined ? v('D') * K : S.g71?.d || 2; op.seg.push({ k: has(71) ? 'g71' : 'g72', n: b.n, a: { z: S.z, r: S.r }, b: { z: S.z, r: S.r }, prof: pr.M, d, e: S.g71?.e || 0.5, u: (v('U') ?? 0) * K / 2, w: (v('W') ?? 0) * K, f: S.f, s: S.s, css: S.css, max: S.max, permin: S.permin, comp: 0 }); if (pr.end > i) i = pr.end; continue;
+    }
+    if (has(73)) { // the whole shape several times, each time closer
+      if (v('P') === undefined) { S.g73 = { i: (v('U') || 0) * K, k: (v('W') || 0) * K, d: Math.max(1, Math.round(v('R') || 1)) }; if (b.t.R && /^\.\d+$/.test(b.t.R)) S.g73.d = Math.max(1, Math.round(v('R') * 1000)); continue; }
+      const pr = profile(v('P'), v('Q'), S, 0), c = S.g73 || { i: 0, k: 0, d: 1 }; if (v('F') !== undefined) S.f = v('F') * K; if (!pr) { flag(b.n, 'profile'); continue; } const at = { z: S.z, r: S.r }, f = S.f;
+      for (let j = 0; j < c.d; j++) { const w = c.d > 1 ? 1 - j / (c.d - 1) : 0, dr = c.i * w + (v('U') || 0) * K / 2, dz = c.k * w + (v('W') || 0) * K, off = q => ({ z: q.z + dz, r: q.r + dr }); pr.M.forEach((m, q) => put({ ...m, k: q ? m.k : 'rapid', a: q ? off(m.a) : { z: S.z, r: S.r }, b: off(m.b), c: m.c ? off(m.c) : m.c, f, comp: 0 })); go('rapid', b.n, { z: S.z, r: Math.max(at.r + dr, S.r) }); go('rapid', b.n, { z: at.z + dz, r: at.r + dr }); } go('rapid', b.n, at); if (pr.end > i) i = pr.end; continue;
     }
     if (has(70)) { const at = { z: S.z, r: S.r }, pr = profile(v('P'), v('Q'), S, S.comp); if (!pr) { flag(b.n, 'profile'); continue; } for (const m of pr.M) put({ ...m, n: m.n }); go('rapid', b.n, { z: at.z, r: S.r }); go('rapid', b.n, at); if (pr.end > i) i = pr.end; continue; }
     if (has(76)) {
@@ -86,7 +92,9 @@ export function readLathe(text, { side = -1, unit } = {}) {
     const cy = b.G.find(g => g >= 83 && g <= 89); if (cy !== undefined) S.cyc = { g: cy, z: S.z, z0: S.z, n: b.n };
     // ---- driven tools: X, Y, Z with the spindle held at C ----
     if (v('C') !== undefined || v('H') !== undefined) { op.live = true; const c = v('C') !== undefined ? v('C') : S.c + v('H'); if (c !== S.c) { op.seg.push({ k: 'turn', n: b.n, a: { z: S.z, r: S.r, y: S.y, c: S.c }, b: { z: S.z, r: S.r, y: S.y, c }, comp: 0 }); S.c = c; } }
-    if (S.cyc && (any || v('C') !== undefined || v('H') !== undefined || cy !== undefined)) { const t = target({ ...b, o: { ...b.o, Z: undefined, W: undefined } }, S), c = S.cyc; if (v('Z') !== undefined) c.z = v('Z') * K; if (v('W') !== undefined) c.z = (c.r ?? S.z) + v('W') * K; if (v('R') !== undefined) c.rz = c.z0 + v('R') * K; const r0 = c.rz ?? S.z, zi = S.z; go('rapid', b.n, { z: zi, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go('rapid', b.n, { z: r0, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go(cy === 84 || c.g === 84 ? 'tap' : 'feed', b.n, { z: c.z, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go('rapid', b.n, { z: zi, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); continue; }
+    if (S.cyc && (any || v('C') !== undefined || v('H') !== undefined || cy !== undefined)) { if (S.cyc.g >= 87) { // drilling from the side: X is the depth, Z the place
+      const c = S.cyc, t = target({ ...b, o: { ...b.o, X: undefined, U: undefined } }, S), r0 = S.r; op.live = true; op.radial = true; if (v('X') !== undefined) c.x = v('X') * K / 2; if (v('U') !== undefined) c.x = (c.r ?? S.r) + v('U') * K / 2; if (v('R') !== undefined) c.r = r0 + v('R') * K; if (c.x === undefined) continue; const y = { y0: S.y, y1: S.y, cAng: S.c, c: S.c }; go('rapid', b.n, { z: t.z, r: r0 }, y); go('rapid', b.n, { z: t.z, r: c.r ?? r0 }, y); go(c.g === 88 ? 'tap' : 'feed', b.n, { z: t.z, r: c.x }, y); go('rapid', b.n, { z: t.z, r: r0 }, y); continue; }
+      const t = target({ ...b, o: { ...b.o, Z: undefined, W: undefined } }, S), c = S.cyc; if (v('Z') !== undefined) c.z = v('Z') * K; if (v('W') !== undefined) c.z = (c.r ?? S.z) + v('W') * K; if (v('R') !== undefined) c.rz = c.z0 + v('R') * K; const r0 = c.rz ?? S.z, zi = S.z; go('rapid', b.n, { z: zi, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go('rapid', b.n, { z: r0, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go(cy === 84 || c.g === 84 ? 'tap' : 'feed', b.n, { z: c.z, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); go('rapid', b.n, { z: zi, r: t.r }, { y0: S.y, y1: S.y, c: S.c }); continue; }
     if (!any && v('Y') === undefined) continue; const y1 = v('Y') !== undefined ? v('Y') * K : S.y;
     if (S.g === 32) { const t = target(b, S); op.seg.push({ k: 'thread', n: b.n, a: { z: S.z, r: S.r }, b: t, lead: S.lead, s: S.s, comp: 0 }); S.z = t.z; S.r = t.r; continue; }
     if (S.css && !S.max && S.g > 0 && !S.told) { flag(b.n, 'nomax'); S.told = true; } if (S.g > 0 && !S.f && !op.nofeed) { flag(b.n, 'nofeed'); op.nofeed = true; }
@@ -94,7 +102,8 @@ export function readLathe(text, { side = -1, unit } = {}) {
   }
   // messages after an operator stop, such as "T0303: 1.000/1.002"
   B.forEach((b, i) => b.notes.forEach(s => { const m = /^T\s*(\d{1,4})\s*[:=\-]\s*(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)/i.exec(s); if (m) { const t = +m[1]; tail.push({ n: b.n, T: t > 99 ? Math.floor(t / 100) : t, lo: Math.min(+m[2], +m[3]) * K, hi: Math.max(+m[2], +m[3]) * K, text: s }); } const c = /CHANGE\s+TOOL\s+(\d+)/i.exec(s); if (c) { const near = B.slice(i, i + 4).flatMap(q => q.notes).slice(1).find(q => /\d{4,}/.test(q)) || ''; flags.push({ n: b.n, k: 'change', T: +c[1], part: /\d{4,}/.exec(near)?.[0] || '' }); } }));
-  return { ops: ops.filter(o => o.seg.length), flags, sizes: tail, unit: u, said: seen.unit, side, K, ended, lines: src.L, seen, home, notes: B.filter(b => b.notes.length).slice(0, 12).flatMap(b => b.notes) };
+  const rest = after(src.B, ended); if (rest && !call.used) flag(rest, 'after', { ended }); for (const w of unread(src.B, 'lathe', ended)) flag(w.at[0], 'unread', w); const ax = src.B.filter(b => ['A', 'B', 'E'].some(c => Number.isFinite(b.o[c])) && !b.G.some(g => g === 76 || g === 65)).map(b => b.n); if (ax.length) flag(ax[0], 'axis', { at: ax });
+  return { ops: ops.filter(o => o.seg.length), flags, sizes: tail, unit: u, said: seen.unit, side, K, ended, skips: src.B.filter(b => b.skip && b.code).map(b => b.n), lines: src.L, seen, home, notes: B.filter(b => b.notes.length).slice(0, 12).flatMap(b => b.notes) };
 }
 
 // every step of an operation as polylines of the programmed point, with the cycles worked out

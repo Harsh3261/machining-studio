@@ -358,10 +358,12 @@ export const SLIPS = {
     ['The drill goes home from inside the hole', 0, 'G1 Z-2.7 F0.005\nG0 Z0.2', 'G1 Z-2.7 F0.005'], ['The stop message names the wrong tool', 0, '(T0404: 1.374/1.376)', '(T0202: 1.374/1.376)'], ['A tool uses another tool\'s offset', 0, 'T0505', 'T0506'], ['A decimal point is missing', 0, 'G1 X1.86 F0.004', 'G1 X186 F0.004'],
     ['The two thread depths are swapped', 0, 'Q0030 R0010\nG76 X1.8978 Z-0.8 P0511 Q0120', 'Q0120 R0010\nG76 X1.8978 Z-0.8 P0511 Q0030'], ['No limit on the spindle speed', 0, 'G50 S2500\n', ''], ['Nose radius offset left on', 0, 'G40 G0 X3.8 Z0.2', 'G0 X3.8 Z0.2'], ['A fast move goes into the face', 1, 'G0 X2.6 Z-0.1 M8', 'G0 X2.6 Z0.1 M8'],
     ['The spindle turns with the end mill in the slot', 1, 'G1 X3.04 F0.004\nG1 X4.2 F0.02\nC180.0', 'G1 X3.04 F0.004\nC180.0'], ['The cut runs on into the jaws', 1, 'N302 G1 Z0.78', 'N302 G1 Z1.78'], ['An insert message names a tool that is not there', 1, '(CHANGE TOOL 5 TIP)', '(CHANGE TOOL 8 TIP)'],
+    ['Two digits are swapped in the bolt circle', 1, 'G0 X2.875 Z-0.2 C30.0', 'G0 X2.785 Z-0.2 C30.0', 'model'],
   ],
   mill: [
     ['The A axis turns with the tool still in the pocket', 0, 'G1 G40 Y0\nG0 Z4.0', 'G1 G40 Y0'], ['A tool uses another tool\'s length', 0, 'G43 H4', 'G43 H3'], ['M80 typed for G80', 0, 'X2.4\nG80', 'X2.4\nM80'], ['The tap feed does not match the thread', 0, 'Z-0.55 R0.2 F30.', 'Z-0.55 R0.2 F24.'],
     ['The wrong work zero is used on the edge', 0, 'G0 G55 A45.\nG0 X1.0 Y0', 'G0 G54 A45.\nG0 X1.0 Y0'], ['A decimal point is missing', 0, 'G1 Z-0.35 F6.', 'G1 Z-35 F6.'], ['A drill is not started', 0, 'S1800 M3', 'S1800'], ['A fast move is typed where a feed belongs', 0, 'G1 X3.25 F15.', 'G0 X3.25'], ['The tool moves over without lifting', 0, 'G1 X1.4\nG0 Z4.0\nG0 A180.\nG0 X0.75 Y0', 'G1 X1.4\nG0 X0.75 Y0\nG0 Z4.0\nG0 A180.'], ['The radius offset of another tool', 0, 'G41 D2', 'G41 D3'], ['The face mill runs into the chuck', 0, 'G1 X4.3 F24.', 'G1 X5.3 F24.'],
+    ['Two digits are swapped in the pocket depth', 0, 'G1 Z-0.35 F6.', 'G1 Z-0.53 F6.', 'model'],
   ],
 };
 export function slip(sample, i) { const [, p, a, b] = SLIPS[sample.kind][i], P = sample.programs.map(q => ({ ...q })), t = P[p].text, at = t.indexOf(a); if (at < 0) throw Error('slip ' + i); P[p].text = t.slice(0, at) + b + t.slice(at + a.length); let k = 0; while (a[k] === b[k] && k < a.length) k++; return { programs: P, run: p, line: t.slice(0, at + k).split('\n').length }; }
