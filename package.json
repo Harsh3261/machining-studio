@@ -1,0 +1,11 @@
+{
+  "name": "machining-studio",
+  "private": true,
+  "description": "Free browser CAM and program checker. Runs on the device, no server.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/faults-turn.mjs && node tests/faults-mill.mjs && node tests/film.mjs",
+    "test:page": "node tests/film-page.mjs && node tests/page.mjs"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
