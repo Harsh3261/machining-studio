@@ -4,7 +4,9 @@ export { latheHolder, liveHolder, millHolder } from './holders.js';
 const R32 = 0.79375, up = s => s.toUpperCase();
 export const LATHE_KINDS = { turn: 'Outside turning', bore: 'Boring bar', groove: 'Outside grooving', idgroove: 'Inside grooving', face: 'Face grooving', thread: 'Threading', drill: 'Drill', tap: 'Tap', end: 'Driven end mill', ldrill: 'Driven drill', ltap: 'Driven tap' };
 export const MILL_KINDS = { face: 'Face mill', end: 'End mill', chamfer: 'Chamfer mill', drill: 'Drill', flat: 'Insert drill', spot: 'Spot drill', tap: 'Tap', port: 'Port cutter', slot: 'Slot cutter', threadmill: 'Thread mill', bore: 'Boring or finishing' };
-const tapSize = (s, d) => { const m = /\bM\s*(\d+(?:\.\d+)?)/.exec(s), f = /(\d+\/\d+)\s*-/.exec(s); return m ? +m[1] : f ? sizeIn(f[1] + '"', 'in') : d; };
+// numbered inch threads, such as 10-32, by the pairs that exist: 1-12 is one inch, 1-64 is number 1. Then whole inches
+const PAIR = new Set('0-80 1-64 1-72 2-56 2-64 3-48 3-56 4-40 4-48 5-40 5-44 6-32 6-40 8-32 8-36 10-24 10-32 12-24 12-28'.split(' ')); export const numbered = s => { const m = /(?:^|[^\d./-])#?(\d{1,2})\s*-\s*(\d{1,2})(?![\d/])/.exec(s); return !m ? null : PAIR.has(`${+m[1]}-${+m[2]}`) ? { d: (0.06 + 0.013 * m[1]) * 25.4, pitch: 25.4 / m[2] } : +m[1] >= 1 && +m[1] <= 6 && +m[2] >= 4 && +m[2] <= 20 ? { d: m[1] * 25.4, pitch: 25.4 / m[2] } : null; };
+const tapSize = (s, d) => { const m = /\bM\s*(\d+(?:\.\d+)?)/.exec(s), f = /(\d+\/\d+)\s*-/.exec(s); return m ? +m[1] : f ? sizeIn(f[1] + '"', 'in') : d || numbered(s)?.d; };
 
 export function guessLathe(op, unit) {
   const s = up(op.notes.join('  ')), inside = op.seg.some(m => m.k === 'g71' && m.u < 0) || /\bBAR\b|\bBOR(E|ING)\b|\bI\.?D\.?\b|INSIDE/.test(s), a = /\b(80|55|35|60)\s*-?\s*DEG/.exec(s), size = sizeIn(s.replace(/\b\d{5,}\b/g, ' '), unit), t = { t: op.T, name: op.notes.filter(n => /[A-Z]{3}/i.test(n)).slice(-1)[0] || '', guess: true };
