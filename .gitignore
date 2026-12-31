@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+# programs and drawings from work never belong here
+*.nc
+*.tap
+*.step
+*.STEP
+*.stp
+*.pdf

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Machining Studio test bench</title>
+<meta name="claude:search" content="Watch a CNC program cut the part before it runs: lathe with two spindles, mill with an A axis, your own program, checks for crashes and slips, CAM test bench and machine library">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Watch a CNC program cut the part on screen and see what needs a look. Also plans two made-up parts and writes their programs.">
+<link rel="stylesheet" href="src/index.css">
+<script src="lib/three.min.js"></script>
+</head>
+<body data-view="cut" data-mode="check">
+<header><h1>Machining Studio</h1><p>Test bench. Watch a program cut the part on screen before it runs, and see what needs a look. Not proven on any machine. Nothing leaves this device.</p><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="check">Check a program</button><button data-v="plan">Plan a part</button></div></header>
+<div id="film"></div>
+<div id="planner">
+<div class="top">
+  <div class="seg" id="kind" role="group" aria-label="Part"><button data-v="turn">Turned gland</button><button data-v="mill">Milled block</button></div>
+  <button class="pick" id="machine"><span id="mname">Choose a machine</span><small id="mtype"></small></button>
+  <div class="out">
+  <div class="seg" id="control" role="group" aria-label="Control"><button data-v="fanuc">Fanuc</button><button data-v="haas">Haas</button><button data-v="linuxcnc">LinuxCNC</button></div>
+  <div class="seg" id="unit" role="group" aria-label="Units"><button data-v="mm">mm</button><button data-v="in">inch</button></div>
+  <div class="seg" id="long" role="group" aria-label="Cycles"><button data-v="0">Cycles</button><button data-v="1">Long-hand</button></div>
+  </div>
+</div>
+<p class="note top" id="mnote" hidden></p>
+<main>
+  <section class="stage v-cut" aria-label="The cut">
+    <div class="view" id="view3d"><div class="tl"><div class="now" id="now"></div><div class="seg" id="stage" role="group" aria-label="View"><button data-v="3d">Part</button><button data-v="machine">Machine</button><button data-v="plot">Plot</button></div></div><div class="names" id="names" hidden></div><p class="hint" id="hint" hidden></p><canvas id="plot" hidden></canvas></div>
+    <div class="bar"><button id="play" aria-label="Play">Play</button><button id="rate" aria-label="Speed">1x</button><input id="seek" type="range" min="0" max="1000" value="1000" aria-label="Place in the program"><output id="clock"></output></div>
+    <button class="verdict" id="verdict" style="width:100%;border-width:1px 0 0;border-radius:0;text-align:start;height:auto"><i class="dot"></i><div><b id="vt">Working</b><br><span id="vs"></span></div></button>
+  </section>
+  <section class="code v-code" aria-label="Program">
+    <div class="h"><h2>Program</h2><button id="edit">Edit</button><button id="copy">Copy</button><button id="reset" hidden>Undo changes</button></div>
+    <p class="say" id="say" aria-live="polite"></p><div class="lines" id="lines" tabindex="0"></div><textarea id="text" hidden spellcheck="false" autocapitalize="characters" autocomplete="off" aria-label="Program text"></textarea>
+  </section>
+  <section class="low v-checks v-machine v-tools v-faults v-sheet">
+    <div class="tabs" id="tabs" role="tablist"><button role="tab" data-v="checks">Checks</button><button role="tab" data-v="faults">Planted faults</button><button role="tab" data-v="machine">Machine</button><button role="tab" data-v="tools">Tools and cutting values</button><button role="tab" data-v="sheet">Setup sheet</button></div>
+    <div class="pane" id="pane"></div>
+  </section>
+</main>
+</div>
+<footer>Test file. The parts are made up. Cutting values are starting points for a simulation, not advice for a real cut. Machine figures were read from makers' pages and may be wrong or out of date: check the machine's own manual.</footer>
+<nav class="foot" id="foot" aria-label="Sections"><button data-v="cut"><span class="p">Cut</span><span class="k">Watch</span></button><button data-v="code">Program</button><button data-v="checks"><span class="p">Checks</span><span class="k">Found</span></button><button data-v="machine"><span class="p">Machine</span><span class="k">Blank</span></button><button data-v="tools">Tools</button></nav>
+<dialog id="dlg" aria-label="Machines"><div class="dh"><h2>Machines</h2><button id="dx">Close</button></div><div class="chips" id="dt"></div><div class="chips" id="db"></div><div class="chips" id="df" hidden></div><div class="dh" style="border:0;padding-block:0 8px"><input id="dq" type="search" placeholder="Search a model" aria-label="Search a model"><span class="note" id="dn"></span></div><div class="list" id="dl"></div></dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

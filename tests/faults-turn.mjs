@@ -1,0 +1,5 @@
+import { planTurn, GLAND, TURN_TOOLS, TURN_CUT } from '../src/plan-turn.js'; import { postTurn } from '../src/post-turn.js'; import { judgeTurn } from '../src/check-turn.js'; import { TURN_FAULTS, plant } from '../src/faults.js';
+const p = planTurn(GLAND, TURN_TOOLS, TURN_CUT), job = { part: GLAND, stock: p.stock, tools: TURN_TOOLS }, text = postTurn(p, { control: 'fanuc', maxRpm: 2500, machine: 'x' }), m = { model: 'PUMA 2600', lathe: { rpm: 3500, barMm: 76, stations: 12, rapidX: 30, rapidZ: 30 } }; let missed = 0;
+const base = judgeTurn(text, job, { control: 'fanuc', unit: 'mm', machine: m }); console.log('unchanged:', base.ok ? 'passes' : 'BLOCKED');
+for (const f of TURN_FAULTS) { const q = plant(text, f), j = judgeTurn(q.text, job, { control: 'fanuc', unit: 'mm', machine: m }), k = j.checks.filter(c => !c.ok); if (!q.found || j.ok) missed++; console.log(`${!q.found ? 'NOT PLANTED' : j.ok ? 'MISSED ' : 'caught '} ${f.name.padEnd(46)} ${k.slice(0, 2).map(c => c.title + ': ' + c.msg).join(' | ').slice(0, 170)}`); }
+console.log(`${TURN_FAULTS.length - missed} of ${TURN_FAULTS.length} caught`); if (missed || !base.ok) process.exitCode = 1;
