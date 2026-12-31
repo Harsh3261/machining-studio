@@ -16,6 +16,8 @@ This is a **test bench**: it has not been proven on any machine. Everything runs
 
 It follows jumps, loops, `#` values and called programs, two-spindle lathes, driven tools, milling with G12.1 and G7.1, taps, slot cutters, thread mills, and a table that turns about A or B. Tap the part to read a size and see which tool cut it. Each point can be settled with a reason.
 
+**A part from Part Studio.** Part Studio, at the same web address, can send a part over with one press. It lays the part down in the browser's own store and opens this page with `#part=<id>`. This page picks it up, shows the shape, name, number, material and size, and lists its holes, threads and sizes with limits. Once a program is opened, every face is measured, the limits are held against the finished sizes, and every threaded hole is looked for in the program: a STEP file alone cannot say that a thread is missing. When the part is changed or sent again in Part Studio, the page says so. Speeds and feeds are never filled in.
+
 **Hold it against paper.** Each of these is optional and stays on the device:
 
 | Given | What comes back |
@@ -64,7 +66,8 @@ npm run test:page    # the page at four sizes, with files opened by hand, and wi
 | `src/film/` | Check a program: `macro.js` runs the program the way a control does, `read.js`, `lathe.js`, `mill.js` read the text, `simlathe.js`, `simmill.js` cut the metal, `hold.js` is the chuck and jaws, `holders.js` is what holds the tool, `known.js` names the codes that are not followed, `model.js` places and measures the 3D model, `model-text.js` puts that into words, `findings.js` lists what to look at with `rules.js`, `changes.js`, `toollist.js`, `offsets.js`, `clock.js` and `extra.js`, `view.js` and `flat.js` draw, `page.js` and `papers.js` are the page |
 | `src/plan-*.js`, `post-*.js`, `check-*.js` | Plan a part: plan, write the program, read it back. The checkers share no code with the other two |
 | `src/machines.js`, `src/codes.js` | Machine figures and builder codes, with the page each came from. A missing figure means not known, not "no limit" |
-| `tests/` | The tests above |
+| `src/film/sent.js`, `sent-page.js` | A part from Part Studio: reads the store (database `studio-handover`, table `parts`), checks every word and number in it, and shows it. It never writes to that store |
+| `tests/` | The tests above. `parcels.mjs` holds two made-up parts in the form that Part Studio sends |
 | `samples/` | The two made-up parts as STEP files, finished and raw. They end in `.txt` because some hosts refuse `.step`. `tools/make-models.py` draws them from their sizes, not from the programs |
 | `lib/`, `fonts/` | three.js r128 (MIT), occt-import-js 0.0.23 with Open CASCADE (LGPL 2.1, loaded only when a model is opened), Barlow and Red Hat Mono (OFL), with their licences |
 
@@ -77,6 +80,7 @@ npm run test:page    # the page at four sizes, with files opened by hand, and wi
 - Tilted planes and tilting heads, a table that turns two ways, and moves of the second spindle. They are named when they occur.
 - With a 3D model, it compares shape only. Tolerances, threads and finish are not in the model.
 - What a machine builder's own M-codes do, unless you write it in.
+- A part that was sent in another browser. On an iPhone, a page on the Home Screen has a store of its own: use a STEP file there.
 
 A clean result is not proof that a program is safe to run. Prove it out at the machine as usual.
 
