@@ -367,3 +367,20 @@ export const SLIPS = {
   ],
 };
 export function slip(sample, i) { const [, p, a, b] = SLIPS[sample.kind][i], P = sample.programs.map(q => ({ ...q })), t = P[p].text, at = t.indexOf(a); if (at < 0) throw Error('slip ' + i); P[p].text = t.slice(0, at) + b + t.slice(at + a.length); let k = 0; while (a[k] === b[k] && k < a.length) k++; return { programs: P, run: p, line: t.slice(0, at + k).split('\n').length }; }
+
+// made-up papers that go with the made-up parts: drawing sizes, an older version, a tool list, offsets
+const swap = (t, L) => L.reduce((a, [x, y]) => { if (!a.includes(x)) throw Error(x); return a.replace(x, y); }, t);
+export const PAPERS = {
+  lathe: {
+    sizes: '3.250 +.001 -.001 flange\n1.999/2.001 hub\n1.374/1.376 bore\n1.000 +.001 -.001 bore\n2.598/2.602 seal groove\n2.500 length +/-.005\n1.750 length +/-.005',
+    old: P => [swap(HUB1, [['U0.02 W0.004 F0.012\nN101', 'U0.02 W0.004 F0.010\nN101'], ['G1 X2.0 Z-0.08', 'G1 X2.002 Z-0.08'], ['(2.000-12 THREAD)', '(2-12 THREAD)']]), swap(HUB2, [['C330.0\n', ''], ['G97 S2800 M3', 'G97 S2400 M3']])].slice(0, P.length),
+    tools: 'SIDE 1\nT1  80 DEG ROUGH TURN, 1/32 NOSE\nT2  15/16" INSERT DRILL\nT3  55 DEG FINISH TURN, 1/32 NOSE\nT4  3/4" BORING BAR 80 DEG\nT5  0.125" GROOVING TOOL\nT6  60 DEG THREADING TOOL\nSIDE 2\nT1  80 DEG ROUGH TURN\nT3  55 DEG FINISH TURN\nT5  0.125" FACE GROOVE TOOL\nT7  0.266" DRILL, DRIVEN\nT9  3/8" END MILL, DRIVEN',
+    offsets: () => ['%\nG10 P1 X0.0010 Z0. R0.0312 Q3\nG10 P2 X0. Z0. R0. Q0\nG10 P3 X0. Z0.0005 R0.0312 Q3\nG10 P4 X0. Z0. R0.0156 Q2\nG10 P5 X0. Z0. R0. Q0\nG10 P6 X0. Z0. R0. Q0\n%', '%\nG10 P1 X0. Z0. R0.0312 Q4\nG10 P3 X0. Z0. R0.0312 Q4\nG10 P5 X0. Z0. R0. Q0\nG10 P7 X0. Z0. R0. Q0\nG10 P9 X0. Z0. R0. Q0\n%'],
+  },
+  mill: {
+    sizes: '0.750 bore\n0.375 +.005 -.002\n0.800 deep +.03 -.0',
+    old: () => [swap(BLOCK, [['G1 Z-0.35 F6.', 'G1 Z-0.34 F6.'], ['S2800 M3', 'S2500 M3'], ['G43 H7 Z4.0 M8', 'G43 H7 Z4.0'], ['(FOUR BOLT HOLES)', '(BOLT HOLES)']])],
+    tools: 'T1  2.0" FACE MILL\nT2  1/2" END MILL\nT3  3/8" SPOT DRILL\nT4  0.201" DRILL\nT5  1/4-20 TAP\nT6  3/4" DRILL\nT7  3/8" DRILL',
+    offsets: 'No  Length  Wear  Radius  Wear\n1  4.1200  0  1.0000  0\n2  5.2310  0  0.2500  0\n3  4.8800  0  0  0\n4  6.0150  0  0  0\n5  5.7520  0  0  0\n6  7.3040  0  0  0\n7  6.6420  0  0  0',
+  },
+};

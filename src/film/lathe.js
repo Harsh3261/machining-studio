@@ -1,7 +1,7 @@
 // Reads a turning program (Fanuc type, G-code system A) into tool paths of the programmed point { z, r } in mm.
 // side: -1 when the part lies toward Z minus (main spindle), +1 when it lies toward Z plus (sub-spindle).
 import { offsetPath } from '../geom.js';
-import { after, inline, unread } from './known.js';
+import { unread } from './known.js';
 import { blocks, guessUnit } from './read.js';
 
 const D2 = (a, b) => Math.hypot(a.z - b.z, a.r - b.r);
@@ -35,10 +35,9 @@ function blend(M) {
   return out.filter((s, i) => D2(s.to, i ? out[i - 1].to : M[0].a) > 1e-7);
 }
 
-export function readLathe(text, { side = -1, unit } = {}) {
-  const src = blocks(text), { seen } = src, call = inline(src.B), B = call.B, u = unit || guessUnit(src), K = u === 'in' ? 25.4 : 1, home = HOME(side), ops = [], flags = [], byN = new Map();
-  B.forEach((b, i) => { if (b.o.N !== undefined && !byN.has(b.o.N)) byN.set(b.o.N, i); }); const flag = (n, k, x = {}) => flags.push({ n, k, ...x });
-  for (const [n, P] of call.lost) flag(n, 'macro', { P }); const S = { g: 0, z: home.z, r: home.r, y: 0, c: 0, comp: 0, f: 0, s: 0, css: false, max: 0, permin: false, cyc: null, g71: null, g76: null, box: null }; let op = null, pend = [], tail = [], ended = 0;
+export function readLathe(text, { side = -1, unit, logic } = {}) {
+  const src = blocks(text, logic), { B, seen } = src, u = unit || guessUnit(src), K = u === 'in' ? 25.4 : 1, home = HOME(side), ops = [], flags = []; const flag = (n, k, x = {}) => flags.push({ n, k, ...x });
+  for (const b of B) if (b.lost !== undefined) flag(b.n, 'macro', { P: b.lost }); const S = { g: 0, z: home.z, r: home.r, y: 0, c: 0, comp: 0, f: 0, s: 0, css: false, max: 0, permin: false, cyc: null, g71: null, g76: null, box: null, polar: null, cyl: null, cf: false }; let op = null, pend = [], tail = [], ended = 0;
   const num = b => k => Number.isFinite(b.o[k]) ? b.o[k] : undefined;
   // where a block goes: X and U are diameters, W and U are steps, ,A is an angle from Z plus
   const target = (b, p) => { const v = num(b), t = { z: p.z, r: p.r }; if (v('X') !== undefined) t.r = v('X') * K / 2; if (v('U') !== undefined) t.r += v('U') * K / 2; if (v('Z') !== undefined) t.z = v('Z') * K; if (v('W') !== undefined) t.z += v('W') * K;
@@ -49,10 +48,11 @@ export function readLathe(text, { side = -1, unit } = {}) {
   const put = m => { op?.seg.push(m); S.z = m.b.z; S.r = m.b.r; };
   const go = (k, n, b, x) => put({ k, n, a: { z: S.z, r: S.r }, b, f: S.f, s: S.s, css: S.css, max: S.max, permin: S.permin, comp: 0, ...x });
   // the profile between two N numbers, for G70, G71 and G72
-  const profile = (P, Q, p, comp) => { const i = byN.get(P), j = byN.get(Q); if (i === undefined || j === undefined || j < i) return null; let g = 0, at = { ...p }; const M = []; for (let k = i; k <= j; k++) { const b = B[k]; for (const q of b.G) { if (q >= 0 && q <= 3) g = q; if (q === 41) comp = -1; if (q === 42) comp = 1; if (q === 40) comp = 0; } if (num(b)('F') !== undefined) S.pf = b.o.F * K; if (['X', 'Z', 'U', 'W'].some(c => num(b)(c) !== undefined)) { const m = piece(b, g, at); m.comp = comp; if (S.pf) m.f = S.pf; M.push(m); at = m.b; } } return { M, end: j }; };
+  const lineN = (N, from) => { for (let k = from; k < B.length; k++) if (B[k].o.N === N) return k; for (let k = from; k >= 0; k--) if (B[k].o.N === N) return k; return -1; }; let here = 0;
+  const profile = (P, Q, p, comp) => { const i = lineN(P, here), j = i < 0 ? -1 : lineN(Q, i); if (i < 0 || j < i) return null; let g = 0, at = { ...p }; const M = []; for (let k = i; k <= j; k++) { const b = B[k]; for (const q of b.G) { if (q >= 0 && q <= 3) g = q; if (q === 41) comp = -1; if (q === 42) comp = 1; if (q === 40) comp = 0; } if (num(b)('F') !== undefined) S.pf = b.o.F * K; if (['X', 'Z', 'U', 'W'].some(c => num(b)(c) !== undefined)) { const m = piece(b, g, at); m.comp = comp; if (S.pf) m.f = S.pf; M.push(m); at = m.b; } } return { M, end: j }; };
 
   for (let i = 0; i < B.length; i++) {
-    const b = B[i], v = num(b), has = g => b.G.includes(g); if (b.jump || b.set !== undefined) { continue; }
+    here = i; const b = B[i], v = num(b), has = g => b.G.includes(g); if (b.jump || b.set !== undefined) { continue; }
     if (!b.code || b.code === '%') { pend.push(...b.notes); continue; }
     if (v('T') !== undefined && v('T') >= 100) {
       const T = Math.floor(v('T') / 100), off = v('T') % 100; pend.push(...b.notes);
@@ -90,6 +90,14 @@ export function readLathe(text, { side = -1, unit } = {}) {
     if (S.box && any && q === undefined) { const o = S.box, t = target(b, { z: o.z, r: o.r }); o.z = t.z; o.r = t.r; if (v('F') !== undefined) o.f = v('F') * K; const s = o.s, F = { f: o.f }; if (o.g === 94) { go('rapid', b.n, { z: o.z, r: s.r }); go('feed', b.n, { z: o.z, r: o.r }, F); go('feed', b.n, { z: s.z, r: o.r }, F); } else { go('rapid', b.n, { z: s.z, r: o.r }); if (o.g === 92) op.seg.push({ k: 'thread', n: b.n, a: { z: S.z, r: S.r }, b: { z: o.z, r: o.r }, lead: o.f, s: S.s, comp: 0 }), S.z = o.z; else go('feed', b.n, { z: o.z, r: o.r }, F); go(o.g === 92 ? 'rapid' : 'feed', b.n, { z: o.z, r: s.r }, F); } go('rapid', b.n, s); continue; }
     if (has(32) || has(33)) { S.g = 32; S.lead = (v('F') ?? S.lead ?? 0) * K; }
     const cy = b.G.find(g => g >= 83 && g <= 89); if (cy !== undefined) S.cyc = { g: cy, z: S.z, z0: S.z, n: b.n };
+    // ---- the spindle and the driven tool move together: G12.1 on the end of the part, G7.1 round it, or C with a feed ----
+    if (has(12.1) || has(112)) { S.polar = { u: S.r, v: 0, c: S.c }; op.live = true; continue; }
+    if (has(13.1) || has(113)) { if (S.polar) { const { u, v: w, c } = S.polar; S.r = Math.hypot(u, w); S.c = c + Math.atan2(w, u) * 180 / Math.PI; } S.polar = null; continue; }
+    if (has(7.1) || has(107)) { S.cyl = v('C') || null; S.cyl = S.cyl && S.cyl * K; op.live = true; if (S.cyl) op.radial = true; if (S.cyl && S.comp) flag(b.n, 'cylcomp'); continue; }
+    if (S.polar && (any || v('C') !== undefined || v('H') !== undefined)) { const P = S.polar, u0 = P.u, v0 = P.v, z0 = S.z; if (v('X') !== undefined) P.u = v('X') * K / 2; if (v('U') !== undefined) P.u += v('U') * K / 2; if (v('C') !== undefined) P.v = v('C') * K; if (v('H') !== undefined) P.v += v('H') * K; const z = v('Z') !== undefined ? v('Z') * K : v('W') !== undefined ? S.z + v('W') * K : S.z; let c = null;
+      if (S.g >= 2) { if (v('I') !== undefined || v('J') !== undefined) c = { z: u0 + (v('I') || 0) * K, r: v0 + (v('J') || 0) * K }; else if (v('R') !== undefined) { const R = Math.abs(v('R')) * K, dz = P.u - u0, dr = P.v - v0, d = Math.hypot(dz, dr), h = Math.sqrt(Math.max(0, R * R - d * d / 4)), s = (S.g === 3) === (v('R') > 0) ? 1 : -1; if (d > 1e-9) c = { z: (u0 + P.u) / 2 - dr / d * h * s, r: (v0 + P.v) / 2 + dz / d * h * s }; if (d > 2 * R + 0.02) flag(b.n, 'arc'); } }
+      if (S.g > 0 && !S.f && !op.nofeed) { flag(b.n, 'nofeed'); op.nofeed = true; } op.seg.push({ k: 'polar', fast: S.g === 0, n: b.n, a: { z: z0, r: Math.hypot(u0, v0), u: u0, v: v0 }, b: { z, r: Math.hypot(P.u, P.v), u: P.u, v: P.v }, c, ccw: S.g === 3, c0: P.c, comp: S.comp, f: S.f, s: S.s, css: false, permin: S.permin }); S.z = z; S.r = Math.hypot(P.u, P.v); continue; }
+    if (S.g >= 1 && S.g <= 3 && !S.cyc && (v('C') !== undefined || v('H') !== undefined) && (S.cf || S.cyl || q === S.g || any || v('F') !== undefined)) { op.live = true; const c = v('C') !== undefined ? v('C') : S.c + v('H'), t = target(b, S), y = v('Y') !== undefined ? v('Y') * K : S.y; if (c !== S.c || D2(t, S) > 1e-9) op.seg.push({ k: 'cfeed', n: b.n, a: { z: S.z, r: S.r, y: S.y, c: S.c }, b: { z: t.z, r: t.r, y, c }, f: S.f, s: S.s, css: false, permin: S.permin, comp: 0 }); if (S.g > 1) flag(b.n, 'cylarc'); S.c = c; S.z = t.z; S.r = t.r; S.y = y; S.cf = true; continue; } if (any || q === 0) S.cf = false;
     // ---- driven tools: X, Y, Z with the spindle held at C ----
     if (v('C') !== undefined || v('H') !== undefined) { op.live = true; const c = v('C') !== undefined ? v('C') : S.c + v('H'); if (c !== S.c) { op.seg.push({ k: 'turn', n: b.n, a: { z: S.z, r: S.r, y: S.y, c: S.c }, b: { z: S.z, r: S.r, y: S.y, c }, comp: 0 }); S.c = c; } }
     if (S.cyc && (any || v('C') !== undefined || v('H') !== undefined || cy !== undefined)) { if (S.cyc.g >= 87) { // drilling from the side: X is the depth, Z the place
@@ -102,20 +110,20 @@ export function readLathe(text, { side = -1, unit } = {}) {
   }
   // messages after an operator stop, such as "T0303: 1.000/1.002"
   B.forEach((b, i) => b.notes.forEach(s => { const m = /^T\s*(\d{1,4})\s*[:=\-]\s*(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)/i.exec(s); if (m) { const t = +m[1]; tail.push({ n: b.n, T: t > 99 ? Math.floor(t / 100) : t, lo: Math.min(+m[2], +m[3]) * K, hi: Math.max(+m[2], +m[3]) * K, text: s }); } const c = /CHANGE\s+TOOL\s+(\d+)/i.exec(s); if (c) { const near = B.slice(i, i + 4).flatMap(q => q.notes).slice(1).find(q => /\d{4,}/.test(q)) || ''; flags.push({ n: b.n, k: 'change', T: +c[1], part: /\d{4,}/.exec(near)?.[0] || '' }); } }));
-  const rest = after(src.B, ended); if (rest && !call.used) flag(rest, 'after', { ended }); for (const w of unread(src.B, 'lathe', ended)) flag(w.at[0], 'unread', w); const ax = src.B.filter(b => ['A', 'B', 'E'].some(c => Number.isFinite(b.o[c])) && !b.G.some(g => g === 76 || g === 65)).map(b => b.n); if (ax.length) flag(ax[0], 'axis', { at: ax });
-  return { ops: ops.filter(o => o.seg.length), flags, sizes: tail, unit: u, said: seen.unit, side, K, ended, skips: src.B.filter(b => b.skip && b.code).map(b => b.n), lines: src.L, seen, home, notes: B.filter(b => b.notes.length).slice(0, 12).flatMap(b => b.notes) };
+  if (seen.after) flag(seen.after, 'after', { ended: ended || seen.end }); for (const w of unread(src.B, 'lathe', ended)) flag(w.at[0], 'unread', w); const ax = src.B.filter(b => ['A', 'B', 'E'].some(c => Number.isFinite(b.o[c])) && !b.G.some(g => g === 76 || g === 65)).map(b => b.n); if (ax.length) flag(ax[0], 'axis', { at: ax });
+  return { ops: ops.filter(o => o.seg.length), flags, sizes: tail, unit: u, said: seen.unit, side, K, ended, B, skips: seen.skips, lines: src.L, seen, home, notes: B.filter(b => b.notes.length).slice(0, 12).flatMap(b => b.notes) };
 }
 
 // every step of an operation as polylines of the programmed point, with the cycles worked out
 export function expand(op, tool, side) {
-  const out = [], add = (k, n, p, x = {}) => { if (p.length > 1) out.push({ k, n, p, ...x }); }, fe = m => ({ f: m.f, s: m.s, css: m.css, max: m.max, permin: m.permin }); let at = null; const M = op.seg;
+  let endPolar = null; const out = [], add = (k, n, p, x = {}) => { if (p.length > 1) out.push({ k, n, p, ...x }); }, fe = m => ({ f: m.f, s: m.s, css: m.css, max: m.max, permin: m.permin }); let at = null; const M = op.seg;
   for (let i = 0; i < M.length; i++) {
     const m = M[i];
     if (m.k === 'feed' && !op.live) {
       let j = i; while (M[j + 1]?.k === 'feed' && M[j + 1].comp === m.comp) j++; const ch = M.slice(i, j + 1);
-      if (m.comp && ch.length > 1 && tool.nose) { const body = ch.slice(1); let w; try { w = offsetPath(body[0].a, blend(body), tool.nose, m.comp); } catch { w = null; op.tight = m.n; }
-        if (w) { const c = tool.cen, s = p => ({ z: p.z - c[0] * tool.nose, r: p.r - c[1] * tool.nose }), P = poly(w.start, w.pieces).map(s); add('feed', ch[0].n, [at || m.a, P[0]], fe(m)); let k = 0, rest = body.map(q => ({ n: q.n, e: q.b })); // give each stretch the line it came from
-            const cut = []; let from = 0; rest.forEach((q, qi) => { let best = from, bd = 1e9; if (qi === rest.length - 1) best = P.length - 1; else for (let t = from; t < P.length; t++) { const d = D2({ z: P[t].z + c[0] * tool.nose, r: P[t].r + c[1] * tool.nose }, q.e); if (d < bd - 1e-9) { bd = d; best = t; } } if (best > from) cut.push([q, P.slice(from, best + 1), body[qi]]); from = Math.max(from, best); }); for (const [q, p, b] of cut) add('feed', q.n, p, fe(b)); at = P.at(-1); i = j; continue; } }
+      const nR = tool.compR ?? tool.nose; if (m.comp && ch.length > 1 && nR) { const body = ch.slice(1); let w; try { w = offsetPath(body[0].a, blend(body), nR, m.comp); } catch { w = null; op.tight = m.n; }
+        if (w) { const c = tool.compC || tool.cen, s = p => ({ z: p.z - c[0] * nR, r: p.r - c[1] * nR }), P = poly(w.start, w.pieces).map(s); add('feed', ch[0].n, [at || m.a, P[0]], fe(m)); let k = 0, rest = body.map(q => ({ n: q.n, e: q.b })); // give each stretch the line it came from
+            const cut = []; let from = 0; rest.forEach((q, qi) => { let best = from, bd = 1e9; if (qi === rest.length - 1) best = P.length - 1; else for (let t = from; t < P.length; t++) { const d = D2({ z: P[t].z + c[0] * nR, r: P[t].r + c[1] * nR }, q.e); if (d < bd - 1e-9) { bd = d; best = t; } } if (best > from) cut.push([q, P.slice(from, best + 1), body[qi]]); from = Math.max(from, best); }); for (const [q, p, b] of cut) add('feed', q.n, p, fe(b)); at = P.at(-1); i = j; continue; } }
       let from = m.a; const pc = []; const W = blend(ch); // keep the line of each piece: pieces follow the order of the moves
       let k = 0; for (const s of W) { while (k < ch.length - 1 && D2(s.to, ch[k].b) > 1e-6 && past(ch, k, s.to)) k++; pc.push([k, s]); if (D2(s.to, ch[k].b) < 1e-6 && k < ch.length - 1) k++; }
       from = at && D2(at, m.a) < 3 ? at : m.a; for (const [q, s] of pc) { add('feed', ch[q].n, poly(from, [s]), fe(ch[q])); from = s.to; } at = from; i = j; continue;
@@ -125,10 +133,18 @@ export function expand(op, tool, side) {
       for (const q of L) { const r = top + sg * q; add('rapid', m.n, [m.a, { z: m.a.z, r }]); out.push({ k: 'thread', n: m.n, p: [{ z: m.a.z, r }, { z: m.z, r }], lead: m.lead, s: m.s, inside }); add('rapid', m.n, [{ z: m.z, r }, { z: m.z, r: m.a.r }]); add('rapid', m.n, [{ z: m.z, r: m.a.r }, m.a]); } at = m.a; continue; }
     if (m.k === 'thread') { out.push({ k: 'thread', n: m.n, p: [m.a, m.b], lead: m.lead, s: m.s, inside: M.some(q => q.b.r < m.a.r - 0.05 && q.k === 'rapid') }); at = m.b; continue; }
     if (m.k === 'turn') { out.push({ k: 'turn', n: m.n, p: [m.a, m.b], c0: m.a.c, c1: m.b.c, y: m.a.y }); at = m.b; continue; }
+    if (m.k === 'polar') { let j = i; while (!m.fast && M[j + 1]?.k === 'polar' && !M[j + 1].fast && M[j + 1].comp === m.comp) j++; const ch = M.slice(i, j + 1), nR = tool.compR ?? (tool.d || 0) / 2; let Q = null; if (m.comp && nR && ch.length > 1) try { const w = offsetPath({ z: ch[0].b.u, r: ch[0].b.v }, ch.slice(1).filter(q => Math.hypot(q.b.u - q.a.u, q.b.v - q.a.v) > 1e-7).map(q => ({ to: { z: q.b.u, r: q.b.v }, ...(q.c ? { c: q.c, ccw: q.ccw } : {}) })), nR, m.comp); Q = round(w.start, w.pieces); } catch { op.tight = m.n; }
+      if (Q) { const from = m.a, z = m.b.z; [[from.u, from.v], ...Q].reduce((a, q, k) => { const g = ch[Math.min(ch.length - 1, k <= 1 ? 0 : 1 + Math.floor((k - 1) / Q.length * (ch.length - 1)))]; chord(g, a, q, k <= 1 ? from.z : z, z); return q; }); endPolar = Q.at(-1); }
+      else for (const q of ch) { const P = q.c ? round({ z: q.a.u, r: q.a.v }, [{ to: { z: q.b.u, r: q.b.v }, c: q.c, ccw: q.ccw }]) : [endPolar || [q.a.u, q.a.v], [q.b.u, q.b.v]]; endPolar = null; P.reduce((a, e, k) => { chord(q, a, e, q.a.z + (q.b.z - q.a.z) * (k - 1) / (P.length - 1), q.a.z + (q.b.z - q.a.z) * k / (P.length - 1)); return e; }); } at = ch.at(-1).b; i = j; continue; }
+    if (m.k === 'cfeed') { const { a, b } = m, dc = b.c - a.c, far = Math.max(1, Math.hypot(Math.max(a.r, b.r), a.y)), k = Math.max(1, Math.min(240, Math.ceil(Math.abs(dc) / (tool.axis === 'x' ? 5 : 114.6 * Math.acos(1 - Math.min(0.5, 0.04 / far)))))); for (let e = 0; e < k; e++) { const p = f => ({ z: a.z + (b.z - a.z) * f, r: a.r + (b.r - a.r) * f }), y = f => a.y + (b.y - a.y) * f, A = p(e / k), B = p((e + 1) / k), c0 = a.c + dc * e / k, c1 = a.c + dc * (e + 1) / k; if (tool.axis === 'x') out.push({ k: 'feed', n: m.n, p: [A, B], y0: y(e / k), y1: y((e + 1) / k), cAng: (c0 + c1) / 2, c0, c1, len: Math.hypot(D2(A, B), (A.r + B.r) / 2 * (c1 - c0) * Math.PI / 180), ...fe(m) }); else { const g = (P, yy, c) => { const w = (c - a.c) * Math.PI / 180; const l = Math.hypot(P.r, yy) || 1, o = c === a.c || c === b.c || Math.abs(dc) < 1e-9 ? 1 : 1 + 0.02 / l; return [(P.r * Math.cos(w) + yy * Math.sin(w)) * o, (-P.r * Math.sin(w) + yy * Math.cos(w)) * o]; }, U = g(A, y(e / k), c0), V = g(B, y((e + 1) / k), c1); out.push({ k: 'feed', n: m.n, p: [{ z: A.z, r: U[0] }, { z: B.z, r: V[0] }], y0: U[1], y1: V[1], cAng: a.c, show: [A.r, y(e / k), c0, B.r, y((e + 1) / k), c1], ...fe(m) }); } } at = { z: b.z, r: b.r }; continue; }
     if (op.live) { out.push({ k: m.k === 'home' ? 'home' : m.k, n: m.n, p: [at || m.a, m.b], y0: m.y0 ?? 0, y1: m.y1 ?? 0, cAng: m.cAng ?? m.c ?? 0, ...fe(m) }); at = m.b; continue; }
     add(m.k, m.n, [at && D2(at, m.a) < 3 ? at : m.a, m.b], fe(m)); at = m.b;
   }
   return out;
+  // arcs as short straight pieces, laid so that they run 0.02 mm to either side of the true line at most
+  function round(from, pcs) { const L = [[from.z, from.r]]; let a = from; for (const s of pcs) { if (s.c) { const R = Math.hypot(a.z - s.c.z, a.r - s.c.r), a0 = Math.atan2(a.r - s.c.r, a.z - s.c.z); let d = Math.atan2(s.to.r - s.c.r, s.to.z - s.c.z) - a0; if (s.ccw && d <= 1e-9) d += 2 * Math.PI; if (!s.ccw && d >= -1e-9) d -= 2 * Math.PI; const n = Math.max(2, Math.ceil(Math.abs(d) / (2 * Math.acos(1 - Math.min(0.5, 0.04 / Math.max(R, 0.1)))))); for (let k = 1; k < n; k++) L.push([s.c.z + (R + 0.02) * Math.cos(a0 + d * k / n), s.c.r + (R + 0.02) * Math.sin(a0 + d * k / n)]); } L.push([s.to.z, s.to.r]); a = s.to; } return L; }
+  // a straight piece on the end of the part, made by turning the spindle and moving X: kept in the part's frame, with what the machine does beside it
+  function chord(m, a, b, z0, z1) { if (Math.hypot(b[0] - a[0], b[1] - a[1], z1 - z0) < 1e-9) return; const ang = p => Math.atan2(p[1], p[0]) * 180 / Math.PI, L = [], N = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / Math.max(1.5, Math.min(Math.hypot(...a), Math.hypot(...b)) * 0.25))); let was = Math.hypot(...a) < 1e-6 ? ang(b) : ang(a); for (let k = 0; k <= Math.min(N, 40); k++) { const f = k / Math.min(N, 40), p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; let c = Math.hypot(...p) < 1e-6 ? was : ang(p); c += 360 * Math.round((was - c) / 360); was = c; L.push([Math.hypot(...p), 0, m.c0 + c]); } out.push({ k: m.fast ? 'rapid' : 'feed', n: m.n, p: [{ z: z0, r: a[0] }, { z: z1, r: b[0] }], y0: -a[1], y1: -b[1], cAng: m.c0, path: L, ...fe(m) }); }
   function past(ch, k, p) { const a = ch[k].a, b = ch[k].b, t = ((p.z - a.z) * (b.z - a.z) + (p.r - a.r) * (b.r - a.r)) / (D2(a, b) ** 2 || 1); const off = Math.abs((b.z - a.z) * (p.r - a.r) - (b.r - a.r) * (p.z - a.z)) / (D2(a, b) || 1); return t > 1 + 1e-6 || off > 1e-6; }
   function rough(m) {
     const P = poly(m.prof[0].a, blend(m.prof)).slice(1).map(p => ({ z: p.z + m.w, r: p.r + m.u })), inside = m.u < 0 || Math.max(...P.slice(0, -1).map(p => p.r)) > m.a.r + 1e-6, sg = inside ? 1 : -1, F = fe(m), n = m.n, s = m.a;

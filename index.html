@@ -6,11 +6,15 @@
 <meta name="claude:search" content="Watch a CNC program cut the part before it runs: lathe with two spindles, mill with an A axis, your own program, checks for crashes and slips, CAM test bench and machine library">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Watch a CNC program cut the part on screen and see what needs a look. Also plans two made-up parts and writes their programs.">
+<meta name="theme-color" content="#0c1210">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="src/index.css">
 <script src="lib/three.min.js"></script>
 </head>
 <body data-view="cut" data-mode="check">
-<header><h1>Machining Studio</h1><p>Test bench. Watch a program cut the part on screen before it runs, and see what needs a look. Not proven on any machine. Nothing leaves this device.</p><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="check">Check a program</button><button data-v="plan">Plan a part</button></div></header>
+<header><h1>Machining Studio</h1><p>Test bench. Watch a program cut the part on screen before it runs, and see what needs a look. Not proven on any machine. Nothing leaves this device.<span id="kept" hidden> It also opens without a connection.</span></p><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="check">Check a program</button><button data-v="plan">Plan a part</button></div></header>
 <div id="film"></div>
 <div id="planner">
 <div class="top">

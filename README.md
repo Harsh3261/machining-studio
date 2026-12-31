@@ -9,13 +9,24 @@ This is a **test bench**: it has not been proven on any machine. Everything runs
 **Check a program** reads a Fanuc-type lathe or mill program, cuts the part on screen and lists what needs a look:
 
 - fast moves through metal, and tools that run into the chuck or jaws
-- stop messages that name the wrong tool for a size
-- offsets, tap feeds, cycles, decimal points and thread depths that look wrong
-- each finished diameter, with the tool that cuts it last
+- stop messages that name the wrong tool for a size, and offsets that belong to another tool
+- threads, taps, drills, feeds and speeds that break a rule of the trade, each with its sum
 - how far each tool must stand out of its holder to clear the part, and holders that would touch it
-- every code it cannot follow, by name, so that a clean result does not hide a gap
+- every code it cannot follow and every value it had to assume, by name, so that a clean result does not hide a gap
 
-It handles two-spindle lathes, driven tools and an indexed A axis, with collet chucks, turning holders and boring bars drawn as simple shapes.
+It follows jumps, loops, `#` values and called programs, two-spindle lathes, driven tools, milling with G12.1 and G7.1, taps, slot cutters, thread mills, and a table that turns about A or B. Tap the part to read a size and see which tool cut it. Each point can be settled with a reason.
+
+**Hold it against paper.** Each of these is optional and stays on the device:
+
+| Given | What comes back |
+|---|---|
+| The last version that ran well | Every line that differs, sorted by kind, and the finished sizes that moved |
+| The drawing sizes with their limits | Whether the program aims inside them, which tool and offset makes each one, and the change to make from a measured size |
+| The tool list from the setup sheet | Tools that are missing, left over, or of another kind, size, angle or insert number |
+| Offsets and `#` values saved from the control | Empty or copied lengths, wrong radius or tip number, large wear. Wear and radius are used in the cut |
+| A machine from the library | Speed, travel and turning size held against the published figures |
+
+From these it makes a release sheet with a fingerprint of the program, a draft setup sheet with the first stop of each tool, and a time for each tool.
 
 **Compare with a 3D model.** Open the finished part as a STEP file. The page finds by itself how the model lies in the machine, then measures every face of it against the exact path of the tools: on size, metal left on, cut too deep, out of place, or not cut. A STEP file can also be the raw piece, such as a casting or a forging.
 
@@ -33,13 +44,15 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+On its own web address it also opens without a connection. After any change, run `npm run release` so that devices fetch the new version.
+
 ## Tests
 
 ```
-npm test             # engine: planted faults and slips, jaw distances, holders, single codes, and the 3D models
+npm test             # engine: planted faults and slips, jumps, rules, papers, offsets, holders, single codes, and the 3D models
 npm install          # only for the page tests
 npx playwright install chromium
-npm run test:page    # the page at four sizes, with files opened by hand
+npm run test:page    # the page at four sizes, with files opened by hand, and without a connection
 ```
 
 `tests/real-interpreter*.mjs` compare the reader with LinuxCNC's own interpreter, move by move. They need LinuxCNC.
@@ -48,7 +61,7 @@ npm run test:page    # the page at four sizes, with files opened by hand
 
 | Folder | What is in it |
 |---|---|
-| `src/film/` | Check a program: `read.js`, `lathe.js`, `mill.js` read the text, `simlathe.js`, `simmill.js` cut the metal, `hold.js` is the chuck and jaws, `holders.js` is what holds the tool, `known.js` names the codes that are not followed, `model.js` places and measures the 3D model, `model-text.js` puts that into words, `findings.js` lists what to look at, `view.js` draws, `page.js` is the page |
+| `src/film/` | Check a program: `macro.js` runs the program the way a control does, `read.js`, `lathe.js`, `mill.js` read the text, `simlathe.js`, `simmill.js` cut the metal, `hold.js` is the chuck and jaws, `holders.js` is what holds the tool, `known.js` names the codes that are not followed, `model.js` places and measures the 3D model, `model-text.js` puts that into words, `findings.js` lists what to look at with `rules.js`, `changes.js`, `toollist.js`, `offsets.js`, `clock.js` and `extra.js`, `view.js` and `flat.js` draw, `page.js` and `papers.js` are the page |
 | `src/plan-*.js`, `post-*.js`, `check-*.js` | Plan a part: plan, write the program, read it back. The checkers share no code with the other two |
 | `src/machines.js`, `src/codes.js` | Machine figures and builder codes, with the page each came from. A missing figure means not known, not "no limit" |
 | `tests/` | The tests above |
@@ -57,12 +70,13 @@ npm run test:page    # the page at four sizes, with files opened by hand
 
 ## What it cannot see
 
-- The values in the control: tool lengths, wear offsets, work zeros, parameters. It uses the sizes given on the page.
+- Tool lengths and work zeros as they really stand on the machine. It uses the sizes given on the page, and only checks saved offsets for being empty, copied or odd.
+- The layout of offset files on every control. It reads published forms of G10 and `#` lines and plain lists, and counts the lines it does not understand.
 - Turret, tailstock, guarding and vises. Holders are generic shapes from basic sizes, not any maker's model.
-- Jumps (IF, GOTO, WHILE) and programs that are called but not in the file. Programs below the main one in the same file are followed.
-- Tilted planes, polar and cylinder modes on a lathe, and moves of the second spindle. They are named when they occur.
+- Two turrets cutting at the same moment. Wait codes are compared and put on one clock, but the cuts are drawn one after the other.
+- Tilted planes and tilting heads, a table that turns two ways, and moves of the second spindle. They are named when they occur.
 - With a 3D model, it compares shape only. Tolerances, threads and finish are not in the model.
-- What a machine builder's own M-codes do.
+- What a machine builder's own M-codes do, unless you write it in.
 
 A clean result is not proof that a program is safe to run. Prove it out at the machine as usual.
 
