@@ -2,12 +2,14 @@
 import { sizeIn } from './read.js';
 export { latheHolder, liveHolder, millHolder } from './holders.js';
 const R32 = 0.79375, up = s => s.toUpperCase();
-export const LATHE_KINDS = { turn: 'Outside turning', bore: 'Boring bar', groove: 'Outside grooving', idgroove: 'Inside grooving', face: 'Face grooving', thread: 'Threading', drill: 'Drill', end: 'Driven end mill', ldrill: 'Driven drill' };
-export const MILL_KINDS = { face: 'Face mill', end: 'End mill', chamfer: 'Chamfer mill', drill: 'Drill', flat: 'Insert drill', spot: 'Spot drill', tap: 'Tap', port: 'Port cutter', bore: 'Boring or finishing' };
+export const LATHE_KINDS = { turn: 'Outside turning', bore: 'Boring bar', groove: 'Outside grooving', idgroove: 'Inside grooving', face: 'Face grooving', thread: 'Threading', drill: 'Drill', tap: 'Tap', end: 'Driven end mill', ldrill: 'Driven drill', ltap: 'Driven tap' };
+export const MILL_KINDS = { face: 'Face mill', end: 'End mill', chamfer: 'Chamfer mill', drill: 'Drill', flat: 'Insert drill', spot: 'Spot drill', tap: 'Tap', port: 'Port cutter', slot: 'Slot cutter', threadmill: 'Thread mill', bore: 'Boring or finishing' };
+const tapSize = (s, d) => { const m = /\bM\s*(\d+(?:\.\d+)?)/.exec(s), f = /(\d+\/\d+)\s*-/.exec(s); return m ? +m[1] : f ? sizeIn(f[1] + '"', 'in') : d; };
 
 export function guessLathe(op, unit) {
   const s = up(op.notes.join('  ')), inside = op.seg.some(m => m.k === 'g71' && m.u < 0) || /\bBAR\b|\bBOR(E|ING)\b|\bI\.?D\.?\b|INSIDE/.test(s), a = /\b(80|55|35|60)\s*-?\s*DEG/.exec(s), size = sizeIn(s.replace(/\b\d{5,}\b/g, ' '), unit), t = { t: op.T, name: op.notes.filter(n => /[A-Z]{3}/i.test(n)).slice(-1)[0] || '', guess: true };
-  if (op.live || /END\s*MILL|\bE\.?M\.?\b/.test(s)) { const dr = /DRILL|SPOT/.test(s) && !/MILL/.test(s); return { ...t, kind: dr ? 'ldrill' : 'end', d: size || (dr ? 8 : 10), sure: !!size }; }
+  if (/\bTAP\b/.test(s) && !/TAP\s*DRILL/.test(s)) { const d = tapSize(s, size); return { ...t, kind: op.live ? 'ltap' : 'tap', d: d || 8, sure: !!d }; }
+  if (op.live || /END\s*MILL|\bE\.?M\.?\b/.test(s)) { const dr = /DRILL|SPOT/.test(s) && !/MILL/.test(s); return { ...t, ...(/RADIAL|CROSS|X[\s-]*AXIS|SIDE\s+(?:MILL|DRILL|LIVE)/.test(s) ? { axis: 'x' } : {}), kind: dr ? 'ldrill' : 'end', d: size || (dr ? 8 : 10), sure: !!size }; }
   if (/FACE\s*GROOV|TREPAN/.test(s)) return { ...t, kind: 'face', w: size && size < 12 ? size : 4, nose: 0.4, ref: 'out', sure: !!size };
   if ((/THREAD|\bTHD\b/.test(s) && !/GROOV|RELIEF|UNDERCUT/.test(s)) || op.seg.some(m => m.k === 'g76' || m.k === 'thread')) return { ...t, kind: 'thread', w: 6, inside, sure: true };
   if (/GROOV|PART[\s-]*OFF|CUT[\s-]*OFF|PARTING/.test(s)) return { ...t, kind: inside ? 'idgroove' : 'groove', w: size && size < 12 ? size : 3, nose: 0.4, ref: 'chuck', sure: !!size };
@@ -16,7 +18,8 @@ export function guessLathe(op, unit) {
 }
 export function guessMill(name, uses, unit) {
   const s = up(name || ''), d = sizeIn(s.replace(/\b\d{5,}\b/g, ' '), unit), t = { name, guess: true, sure: !!d }, tap = /\bTAP\b/.test(s) || uses.has('tap');
-  if (tap) { const m = /\bM\s*(\d+(?:\.\d+)?)/.exec(s), f = /(\d+\/\d+)\s*-/.exec(s); return { ...t, kind: 'tap', d: m ? +m[1] : f ? sizeIn(f[1] + '"', 'in') : d || 8, sure: !!(m || f || d) }; }
+  if (tap) { const v = tapSize(s, d); return { ...t, kind: 'tap', d: v || 8, sure: !!v }; }
+  if (/THR(?:EA)?D\s*-?\s*MILL/.test(s)) return { ...t, kind: 'threadmill', d: d || 12, w: 20, neck: (d || 12) * 0.7 }; if (/T[\s-]*SLOT|SLOT(?:TING)?\s+(?:CUTTER|SAW)|KEY\s*(?:SEAT|WAY)|WOODRUFF|SLITTING|\bSAW\b|UNDERCUT/.test(s)) return { ...t, kind: 'slot', d: d || 25, w: Math.min(5, (d || 25) / 4), neck: (d || 25) * 0.45, sure: false };
   if (/PORT|SAE|FORM/.test(s)) return { ...t, kind: 'port', d: d || 16, big: (d || 16) * 1.7, len: 20, sure: false };
   if (/FACE\s*MILL|SHELL/.test(s)) return { ...t, kind: 'face', d: d || 50, rad: 0 }; if (/SPOT|CENT(ER|RE)/.test(s)) return { ...t, kind: 'spot', d: d || 10, cone: 90 };
   if (/U[\s-]*DRILL|INDEX.*DRILL|INSERT.*DRILL/.test(s)) return { ...t, kind: 'flat', d: d || 20 }; if (/DRILL/.test(s) || (uses.has('drill') && !/MILL|FINISH|BOR/.test(s))) return { ...t, kind: 'drill', d: d || 10, cone: 140 };
@@ -36,7 +39,7 @@ export function latheShape(t, side, op) {
   if (t.kind === 'turn' || t.kind === 'bore') { const f = t.kind === 'bore' ? -1 : 1, n = t.nose, cz = -s * n, cr = f * n, L = f > 0 ? 12 : 9.5, a1 = (t.angle === 80 ? 85 : 87) * Math.PI / 180, a2 = a1 - t.angle * Math.PI / 180, v = a => [-s * L * Math.cos(a), f * L * Math.sin(a)], A = v(a1), B = v(a2); return { cen: [-s, f], poly: hull([...ring(cz, cr, n), ...ring(cz + A[0], cr + A[1], n, 10), ...ring(cz + B[0], cr + B[1], n, 10), ...ring(cz + A[0] + B[0], cr + A[1] + B[1], n, 10)]) }; }
   if (t.kind === 'groove' || t.kind === 'idgroove') { const w = t.w, n = Math.min(t.nose || 0.2, w / 2 - 0.01), z0 = t.ref === 'mid' ? -w / 2 : (t.ref === 'chuck') === (s > 0) ? -w : 0, [r0, r1] = t.kind === 'groove' ? [0, 24] : [-8, 0]; return { cen: [0, 0], poly: hull([z0 + n, z0 + w - n].flatMap(z => [...ring(z, r0 + n, n), ...ring(z, r1 - n, n)])) }; }
   if (t.kind === 'face') { const w = t.w, n = Math.min(t.nose || 0.2, w / 2 - 0.01), r0 = t.ref === 'in' ? 0 : -w, z0 = s > 0 ? -25 : 0; return { cen: [0, 0], poly: hull([r0 + n, r0 + w - n].flatMap(r => [...ring(z0 + n, r, n), ...ring(z0 + 25 - n, r, n)])) }; }
-  if (t.kind === 'drill') { const R = t.d / 2, far = Math.max(0, ...(op?.seg || []).filter(m => m.k === 'feed').map(m => m.a.r)), edge = far > R * 0.6, tip = t.cone >= 180 ? 0 : R / Math.tan(t.cone / 2 * Math.PI / 180), c = edge ? -R : 0; return { cen: [0, 0], edge, axis: c, poly: hull([[0, c], [-s * tip, c - R], [-s * tip, c + R], [-s * 140, c - R], [-s * 140, c + R], ...(tip ? [] : [[0, c - R], [0, c + R]])]) }; }
+  if (t.kind === 'drill' || t.kind === 'tap') { const R = t.d / 2, far = Math.max(0, ...(op?.seg || []).filter(m => m.k === 'feed').map(m => m.a.r)), edge = far > R * 0.6, tip = t.kind === 'tap' || t.cone >= 180 ? 0 : R / Math.tan(t.cone / 2 * Math.PI / 180), c = edge ? -R : 0; return { cen: [0, 0], edge, axis: c, poly: hull([[0, c], [-s * tip, c - R], [-s * tip, c + R], [-s * 140, c - R], [-s * 140, c + R], ...(tip ? [] : [[0, c - R], [0, c + R]])]) }; }
   if (t.kind === 'thread') { const f = t.inside ? -1 : 1; return { cen: [0, 0], poly: hull([[0, 0], [-1.9, f * 3.3], [1.9, f * 3.3], [-2.8, f * 8], [2.8, f * 8]]) }; }
   return { cen: [0, 0], poly: [] };
 }

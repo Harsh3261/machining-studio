@@ -1,0 +1,79 @@
+// Runs through a program the way the control does: jumps, loops, sums with # variables, called programs and macros.
+// What the page cannot know (values kept in the control, machine signals) is never made up: the jump is then not taken, and the line is named.
+const FN = ['ASIN', 'ACOS', 'ATAN', 'SIN', 'COS', 'TAN', 'SQRT', 'SQR', 'ABS', 'ROUND', 'RND', 'FIX', 'FUP', 'LN', 'EXP', 'BIN', 'BCD'], RAD = Math.PI / 180, fuzz = v => Math.abs(v) < 1e-12 ? 0 : v;
+const CMP = { EQ: (a, b) => a.v === b.v && a.empty === b.empty, NE: (a, b) => a.v !== b.v || a.empty !== b.empty, GT: (a, b) => a.v > b.v, GE: (a, b) => a.v >= b.v, LT: (a, b) => a.v < b.v, LE: (a, b) => a.v <= b.v };
+// a value: v the number, empty when a variable holds nothing, unk the variables that the page does not know
+const val = (v, x = {}) => ({ v, empty: false, unk: [], ...x }), join = (a, b) => a.unk.length || b.unk.length ? [...new Set([...a.unk, ...b.unk])] : a.unk;
+export function evaluate(s, get, exact = true) {
+  let i = 0; const ws = () => { while (s[i] === ' ') i++; }, eat = c => { ws(); if (s[i] !== c) throw Error('expected ' + c); i++; }, word = L => { ws(); return L.find(w => s.startsWith(w, i)); };
+  const atom = () => { ws(); const c = s[i]; if (c === '-') { i++; const a = atom(); return val(-a.v, { unk: a.unk }); } if (c === '+') { i++; return atom(); } if (c === '[') { i++; const a = cmp(); eat(']'); return a; } if (c === '#') { i++; ws(); let n; if (s[i] === '[') n = atom(); else if (s[i] === '#') { n = atom(); } else { const m = /^\d+/.exec(s.slice(i)); if (!m) throw Error('variable'); i += m[0].length; n = val(+m[0]); } const q = get(Math.round(n.v)); return n.unk.length ? { ...q, unk: join(q, n) } : q; }
+    const f = word(FN); if (f) { i += f.length; const a = atom(); let v; if (f === 'ATAN') { ws(); if (s[i] === '/' && s.slice(i + 1).trimStart()[0] === '[') { i++; const b = atom(); v = Math.atan2(a.v, b.v) / RAD; if (v < 0) v += 360; return val(fuzz(v), { unk: join(a, b) }); } v = Math.atan(a.v) / RAD; } else v = { SIN: () => Math.sin(a.v * RAD), COS: () => Math.cos(a.v * RAD), TAN: () => Math.tan(a.v * RAD), ASIN: () => Math.asin(a.v) / RAD, ACOS: () => Math.acos(a.v) / RAD, SQRT: () => Math.sqrt(a.v), SQR: () => Math.sqrt(a.v), ABS: () => Math.abs(a.v), ROUND: () => Math.sign(a.v) * Math.round(Math.abs(a.v) * exact) / exact, RND: () => Math.sign(a.v) * Math.round(Math.abs(a.v) * exact) / exact, FIX: () => Math.trunc(a.v + Math.sign(a.v) * 1e-9), FUP: () => Math.sign(a.v) * Math.ceil(Math.abs(a.v) - 1e-9), LN: () => Math.log(a.v), EXP: () => Math.exp(a.v), BIN: () => parseInt(Math.round(a.v).toString(16).replace(/[a-f]/g, '0'), 10), BCD: () => parseInt(String(Math.round(a.v)), 16) }[f](); if (!Number.isFinite(v)) throw Error('sum'); return val(fuzz(v), { unk: a.unk }); }
+    const m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if (!m) throw Error('number'); i += m[0].length; return val(+m[0]); };
+  const mul = () => { let a = atom(); for (;;) { ws(); const o = s[i] === '*' ? '*' : s[i] === '/' ? '/' : word(['AND', 'MOD']); if (!o) return a; i += o.length; const b = atom(); if (o === '/' && b.v === 0) throw Error('divided by zero'); a = val(o === '*' ? a.v * b.v : o === '/' ? a.v / b.v : o === 'MOD' ? a.v - Math.trunc(a.v / b.v) * b.v : Math.round(a.v) & Math.round(b.v), { unk: join(a, b) }); } };
+  const add = () => { let a = mul(); for (;;) { ws(); const o = s[i] === '+' ? '+' : s[i] === '-' ? '-' : word(['XOR', 'OR']); if (!o) return a; i += o.length; const b = mul(); a = val(fuzz(o === '+' ? a.v + b.v : o === '-' ? a.v - b.v : o === 'OR' ? Math.round(a.v) | Math.round(b.v) : Math.round(a.v) ^ Math.round(b.v)), { unk: join(a, b) }); } };
+  const cmp = () => { let a = add(); for (;;) { const o = word(Object.keys(CMP)); if (!o) return a; i += 2; const b = add(), A = { ...a, v: Math.abs(a.v - b.v) < 1e-10 ? b.v : a.v }; a = val(CMP[o](A, b) ? 1 : 0, { unk: join(a, b) }); } };
+  const r = cmp(); ws(); if (i < s.length) throw Error('left over'); return r;
+}
+
+const START = new RegExp(`^(${FN.join('|')})`);
+// words of a line: [letter, text of the value]
+export function scan(code) {
+  const W = []; let i = 0, odd = ''; const block = j => { let d = 0; do { d += (code[j] === '[') - (code[j] === ']'); j++; } while (d > 0 && j < code.length); return d ? -1 : j; };
+  while (i < code.length) {
+    let c = code[i]; if (/[\s;%]/.test(c)) { i++; continue; } if (c === ',') { c = ',' + (code[i + 1] || ''); i++; } if (!/^,?[A-Z]$/.test(c)) { odd = code.slice(i); break; } i++; while (code[i] === ' ') i++;
+    let j = i; if (/[+-]/.test(code[j])) j++; const f = START.exec(code.slice(j)); if (f) { j += f[0].length; if (code[j] !== '[') { odd = code.slice(i - 1); break; } j = block(j); if (j > 0 && f[0] === 'ATAN' && code[j] === '/' && code[j + 1] === '[') j = block(j + 1); }
+    else { while (code[j] === '#') j++; if (code[j] === '[') j = block(j); else while (j < code.length && /[\d.]/.test(code[j])) j++; } if (j < 0 || j === i) { odd = code.slice(i - 1); break; } W.push([c, code.slice(i, j)]); i = j;
+  }
+  return { W, odd };
+}
+const strip = l => l.toUpperCase().replace(/\([^)]*\)/g, ' ').replace(/\([^)]*$/, ' ').replace(/;.*$/, ' ').trim(), notesOf = l => [...l.matchAll(/\(([^)]*)\)/g)].map(m => m[1].trim()).filter(Boolean);
+const HEAD = /^[O:]\s*(\d+)|^<([^>]+)>|^O<([^>]+)>/;
+// a text into its programs: [{ id, from, to }], line numbers from 0
+function programs(L) { const P = []; L.forEach((l, i) => { const m = HEAD.exec(strip(l)); if (m) { P.at(-1) && (P.at(-1).to = i); P.push({ id: m[1] !== undefined ? String(+m[1]) : (m[2] || m[3]).trim(), from: i, to: L.length }); } }); if (!P.length) P.push({ id: null, from: 0, to: L.length }); else P[0].from = 0; return P; }
+const split = t => t.replace(/\r/g, '').replace(/\t/g, ' ').split('\n');
+// letters of a macro call and the variables they fill. A second I, J or K switches to the other table
+const ARG = { A: 1, B: 2, C: 3, D: 7, E: 8, F: 9, H: 11, I: 4, J: 5, K: 6, M: 13, Q: 17, R: 18, S: 19, T: 20, U: 21, V: 22, W: 23, X: 24, Y: 25, Z: 26 };
+const MOVES = /[XYZUVWABCR]/;
+
+// lib: more programs, [{ name, text }]. vars: values the person gave for # variables. skip: true leaves out lines that start with /. start: line to begin at
+export function run(text, { lib = [], vars = {}, skip = false, start = 0, max = 60000 } = {}) {
+  const L = split(text), files = [{ name: '', L, P: programs(L) }, ...lib.map(f => { const l = split(f.text); return { name: f.name, L: l, P: programs(l) }; })], find = id => { id = String(id); for (const f of files) for (const p of f.P) if (p.id !== null && (p.id === id || p.id === String(+id))) return { f, p }; for (const f of files.slice(1)) if (f.P[0].id === null && new RegExp(`(^|\\D)0*${id}(\\D|$)`).test(f.name)) return { f, p: f.P[0] }; return null; };
+  const seen = { unit: null, unitLine: 0, jumps: [], odd: [], unknown: [], sets: [], lost: [], args: [], guess: [], alarms: [], stops: [], taken: [], skips: [], used: 0, cut: false, kept: new Map() }, B = [], common = new Map(Object.entries(vars).map(([k, v]) => [+k, val(v)])), given = new Set(common.keys()), hit = new Set();
+  let steps = 0, over = false, modal = null, busy = false, grid = 1e4;
+  const reader = locals => n => { if (n === 0) return val(0, { empty: true }); if (n >= 1 && n <= 33) return locals.get(n) || val(0, { empty: true }); if (common.has(n)) return common.get(n); if (n >= 100 && n < 200) return val(0, { empty: true }); return val(0, { unk: [n] }); };
+  function go(f, p, depth, locals, from, line, args) { // line: the calling line in the main text, when this is a called program
+    const get = reader(locals), main = !depth, calc = (s, step = 1) => { const r = evaluate(s, get, step); for (const n of r.unk) if (n < 1000) { const k = seen.kept.get(n) || []; k.push(line ?? cur + 1); seen.kept.set(n, k); } return r; }, loops = new Map(), rows = f.L, nOf = i => { const m = /^\/?\d?\s*N\s*(\d+)/.exec(strip(rows[i])); return m ? +m[1] : null; }; let cur = from ?? p.from;
+    const seek = n => { for (let k = cur + 1; k < p.to; k++) if (nOf(k) === n) return k; for (let k = p.from; k <= cur; k++) if (nOf(k) === n) return k; return -1; };
+    while (cur < p.to) {
+      if (over) return; if (++steps > max * 4 || B.length > max) { seen.cut = true; over = true; return; }
+      const raw = rows[cur], n = line ?? cur + 1, i = cur; cur++; if (main && f === files[0]) hit.add(i); const notes = notesOf(raw); let code = strip(raw).replace(/<[^>]*>/g, ' ').trim(); const slash = /^\/(\d?)(?!\d*\s*\*)/.exec(code); if (slash) { code = code.slice(slash[0].length).trim(); if (main) seen.skips.push(i + 1); if (skip) continue; }
+      const b = { n, notes: line ? [] : notes, G: [], M: [], o: {}, t: {}, skip: !!slash, code, at: i, file: f.name }; if (!code || code === '%' || /^%/.test(code)) { b.code = ''; B.push(b); continue; }
+      const tail = code.replace(/^N\s*\d+\s*/, ''), bad = why => { seen.odd.push([n, (why ? why + ': ' : '') + tail.slice(0, 24)]); };
+      try {
+        // ---- sums and jumps ----
+        if (/^#/.test(tail)) { for (const part of tail.split(/\s+(?=#[^=]*=)/)) { const e = part.indexOf('='); if (e < 0) { bad(); continue; } const left = part.slice(0, e).trim(), right = part.slice(e + 1).trim(), k = /^#\d+$/.test(left) ? +left.slice(1) : Math.round(calc(left.replace(/^#/, '')).v); const v = calc(right); if (k === 3000) { seen.alarms.push({ n, v: v.v, msg: notes[0] || '', sure: !v.unk.length }); B.push({ ...b, set: k }); over = true; return; } if (k === 3006) { seen.stops.push({ n, msg: notes[0] || '' }); continue; } if (k >= 1000) continue; const w = { v: v.v, empty: v.empty, unk: v.unk }; if (k <= 33) locals.set(k, w); else common.set(k, w); if (main) seen.sets.push(n); } b.set = 1; B.push(b); continue; }
+        const J = /^(IF|WHILE|GOTO|DO|END)/.exec(tail); if (J) {
+          b.jump = true; B.push(b); const jump = s => { const t = calc(s); if (t.unk.length) { seen.guess.push({ n, vars: t.unk, what: 'goto' }); return; } const k = seek(Math.round(t.v)); if (k < 0) { seen.alarms.push({ n, v: 128, msg: `there is no line N${t.v} to jump to`, sure: true }); over = true; return; } seen.taken.push({ n, to: line ?? k + 1 }); cur = k; };
+          if (J[1] === 'GOTO') { jump(tail.slice(4)); continue; }
+          if (J[1] === 'IF') { const a = tail.indexOf('['); let d = 0, z = a; do { d += (tail[z] === '[') - (tail[z] === ']'); z++; } while (d > 0 && z < tail.length); const c = calc(tail.slice(a, z)), rest = tail.slice(z).trim(); if (c.unk.length) { seen.guess.push({ n, vars: c.unk, what: 'if' }); continue; } if (!c.v) continue; if (/^GOTO/.test(rest)) jump(rest.slice(4)); else if (/^THEN/.test(rest)) { const s = rest.slice(4).trim(), e = s.indexOf('='), k = Math.round(+s.slice(1, e)); const v = calc(s.slice(e + 1)); if (k === 3000) { seen.alarms.push({ n, v: v.v, msg: notes[0] || '', sure: true }); over = true; return; } if (k <= 33) locals.set(k, v); else if (k < 1000) common.set(k, v); } else bad(); continue; }
+          if (J[1] === 'END') { const m = /^END\s*(\d+)/.exec(tail)?.[1], s = [...loops.entries()].find(([k]) => k === m); if (s) cur = s[1]; else bad('No DO'); continue; }
+          const m = /DO\s*(\d+)\s*$/.exec(tail)?.[1]; if (m === undefined) { bad(); continue; } let ok = 1; if (J[1] === 'WHILE') { const c = calc(tail.slice(5, tail.lastIndexOf('DO')).trim()); if (c.unk.length) { if (!loops.has(m + '?' + i)) { seen.guess.push({ n, vars: c.unk, what: 'while' }); loops.set(m + '?' + i, 0); } else ok = 0; } else ok = c.v; }
+          if (ok) loops.set(m, i); else { let k = i + 1, d = 0; for (; k < p.to; k++) { const t = strip(rows[k]).replace(/^N\s*\d+\s*/, ''); if (new RegExp(`DO\\s*${m}\\s*$`).test(t)) d++; else if (new RegExp(`^END\\s*${m}\\b`).test(t)) { if (!d) break; d--; } } loops.delete(m); if (k >= p.to) bad('No END' + m); else cur = k + 1; } continue;
+        }
+      } catch (e) { bad(/zero/.test(e.message) ? 'Divided by zero' : ''); if (!b.jump) { b.set = 1; B.push(b); } continue; }
+      // ---- an ordinary line ----
+      const { W, odd } = scan(code); if (odd) seen.odd.push([n, odd.slice(0, 24)]); const all = [];
+      for (const [c, v] of W) { let x = null, r = null; try { r = calc(v, grid); x = r.empty ? undefined : /[#[]/.test(v) ? Math.round(r.v * grid) / grid : r.v; } catch { seen.odd.push([n, c + v]); } if (x === undefined) continue; if (r?.unk.length) { seen.unknown.push(n); if (!'GMTSFN'.includes(c)) { seen.guess.push({ n, vars: r.unk, what: c }); x = null; } } all.push([c, x]); if (c === 'G') b.G.push(x === null ? null : Math.round(x * 10) / 10); else if (c === 'M') b.M.push(x); else if (!(c in b.o) || b.o[c] === null) { b.o[c] = x; b.t[c] = v; } }
+      if (b.G.includes(20)) { seen.unit ||= 'in'; seen.unitLine ||= n; grid = 1e4; } if (b.G.includes(21)) { seen.unit ||= 'mm'; seen.unitLine ||= n; grid = 1e3; }
+      const call = (P, times, fill) => { const h = find(P); if (!h || depth > 8) { seen.lost.push([n, P]); return false; } seen.used++; let back; for (let k = 0; k < Math.min(times, 9999) && !over; k++) back = go(h.f, h.p, depth + 1, fill ? fill() : locals, undefined, h.f === files[0] && !line ? undefined : n); if (Number.isFinite(back) && !over) { const k = seek(back); if (k >= 0) cur = k; } return true; }, fill = () => { const M = new Map(), second = ['I', 'J', 'K'].some(c => all.filter(w => w[0] === c).length > 1); let set = 0, last = 0; for (const [c, x] of all) { if ('GNOPL'.includes(c) || x === null) continue; if (second && 'IJK'.includes(c)) { const q = 'IJK'.indexOf(c); if (q <= last - 1 && set) set++; else if (!set) set = 1; last = q + 1; M.set(4 + (set - 1) * 3 + q, val(x)); } else if (ARG[c]) M.set(ARG[c], val(x)); } for (const [c, v] of W) if (/^[A-FI-KQRU-Z]$/.test(c) && /^[-+]?\d+$/.test(v) && +v) seen.args.push([n, c + v]); return M; };
+      if (b.G.includes(65)) { if (!call(b.o.P, b.o.L ?? 1, fill)) B.push(b); continue; } if (b.G.includes(66)) { modal = { P: b.o.P, L: b.o.L ?? 1, M: fill() }; if (!find(b.o.P)) { seen.lost.push([n, b.o.P]); B.push(b); modal = null; } continue; } if (b.G.includes(67)) modal = null;
+      if (b.M.includes(98) || b.M.includes(97)) { let P = b.o.P, k = b.o.L ?? 1; const own = b.M.includes(97); if (!own && P > 9999 && b.o.L === undefined && !find(P)) { k = Math.floor(P / 10000); P %= 10000; } b.M = b.M.filter(m => m !== 98 && m !== 97); delete b.o.P; delete b.o.L; B.push(b); if (own) { const s = seek(P); if (s < 0) seen.odd.push([n, `No line N${P}`]); else for (let q = 0; q < Math.min(k, 9999) && !over; q++) go(f, { ...p }, depth + 1, locals, s, line); } else if (!call(P, k)) b.lost = P; continue; }
+      if (b.M.includes(99)) { if (!main) { b.M = b.M.filter(m => m !== 99); const P = b.o.P; delete b.o.P; if (b.G.length || Object.keys(b.o).some(c => c !== 'N')) B.push(b); return P; } if (b.o.P !== undefined && b.o.P !== null) { const k = seek(b.o.P); if (k >= 0) { cur = k; continue; } } B.push(b); over = true; return; }
+      B.push(b); if (modal && !busy && all.some(w => MOVES.test(w[0]))) { busy = true; call(modal.P, modal.L, () => new Map(modal.M)); busy = false; } if (b.M.some(m => m === 2 || m === 30)) { over = true; return; }
+    }
+  }
+  const P0 = files[0].P[0], first = Math.max(0, start - 1), home = files[0].P.find(p => first >= p.from && first < p.to) || P0; go(files[0], home, 0, new Map(), start ? first : undefined);
+  // lines with moves that were never reached
+  const never = []; for (let i = home.from; i < L.length; i++) if (!hit.has(i) && /[XYZUW]\s*[-+.\d#[]/.test(strip(L[i]))) never.push(i + 1); const last = Math.max(...hit, 0) + 1, called = seen.used > 0; seen.after = !called && never.some(n => n > last) ? never.find(n => n > last) : 0; seen.over = never.filter(n => n < last && !(start && n < start)); seen.end = last; seen.given = given;
+  return { B, L, seen, vars: common };
+}
