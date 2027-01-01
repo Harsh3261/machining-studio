@@ -1,0 +1,9 @@
+// The form tool of an O-ring port: its shape from the table of ports, cut in the check and measured. node tests/ports.mjs
+import { PORTS } from '../src/shop/tables.js'; import { portTool, portRow } from '../src/film/ports.js'; import { simMill } from '../src/film/simmill.js'; import { ruler } from '../src/film/model.js';
+let bad = 0; const ok = (v, t) => { if (!v) bad++; console.log(v ? ' right ' : ' WRONG ', t); }; let n = 0;
+for (const p of PORTS) { const [name, , seat, depth, half, spot, , drill] = p, q = portTool(`${name} PORT TOOL`); if (!half) { ok(!q, `${name}: seals on the face, no cone`); continue; } const low = seat - 2 * depth * Math.tan(half * Math.PI / 180); if (!q || q.seat.r !== seat / 2 || q.big !== spot || !(q.d < low)) ok(false, `${name}: ${JSON.stringify(q)}`); else n++; void drill; }
+ok(n > 10, `${n} ports have a tool: the pilot is thinner than the seat, the shoulder is the spot face`); ok(portRow('SAE -12 PORT')[0] === 'SAE -12' && portRow('SAE -6 port, SAE J1926-1, 9/16-18 UNF')[0] === 'SAE -6', 'a longer number is not taken for a shorter one');
+const t = `%\nO1\n(T1 12.9MM DRILL)\n(T2 SAE -6 PORT TOOL)\nG21 G90 G17\nT1 M6\nG0 G54 X0 Y0 S600 M3\nG43 H1 Z3.\nG81 X0 Y0 Z-15.5 R2. F80\nG80\nT2 M6\nG0 G54 X0 Y0 S600 M3\nG43 H2 Z3.\nG82 X0 Y0 Z-8.4638 R2. P300 F60\nG80\nG91 G28 Z0\nM30\n%`, R = simMill({ text: t, blank: { shape: 'block', x0: -20, x1: 20, y0: -20, y1: 20, z0: -20, z1: 0 }, cells: 4e5 }), e = ruler(R), at = (r, z) => e(r, 0, z)[0];
+
+for (const [d, z, what] of [[15.6464, -0.02, 'at the face'], [15.6464 - 2 * 1.2 * Math.tan(12 * Math.PI / 180), -1.2, 'half way down the cone']]) ok(Math.abs(at(d / 2, z)) < 0.03, `seat ${what}: ${at(d / 2, z).toFixed(3)} from the cutter`); ok(Math.abs(at(11, 0)) < 0.01 && !R.hits.length, 'the shoulder touches the face and takes nothing off');
+console.log(bad ? `${bad} WRONG` : 'all good'); process.exit(bad ? 1 : 0);
