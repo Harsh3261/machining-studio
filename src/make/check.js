@@ -9,7 +9,7 @@ export function checkMill(plan, F, N, U, cells = 3e6) {
   const L = spread(N), done = new Map(), known = new Set(plan.setups.flatMap(s => s.known || [])); return plan.setups.map((s, i) => { const R = simMill({ text: s.text, blank: { ...s.blank }, cells }), earlier = [...done]; if (s.blank.solid) R.raw = { F: s.blank.solid.F, Q: s.blank.solid.Q }; const faces = measure(N, L, R, s.Q, ruler(R));
     // a face that an earlier side cut, and that this side does not touch, stays as it was measured then: the grid of the half-finished piece is coarser
     for (const q of faces) { const o = done.get(q.f); if (q.k < 0 && o) Object.assign(q, o); else if (q.k >= 0) done.set(q.f, { lo: q.lo, hi: q.hi, mid: q.mid, p10: q.p10, p90: q.p90, lump: q.lump, done: i + 1, k: -1 }); }
-    for (let q = faces.length - 1; q >= 0; q--) if (known.has(faces[q].f)) faces.splice(q, 1); // told in the list of what comes out otherwise
+    for (let q = faces.length - 1; q >= 0; q--) if (known.has(faces[q].f) || faces[q].k < 0 && !done.has(faces[q].f) && (plan.castFaces?.has(faces[q].f) || plan.cast && faces[q].p90 < 0.15)) faces.splice(q, 1); // told in the list of what comes out otherwise
     const W = rows(R, faces, U.step, U), C = compare(F, R, s.Q, N), f = findings(R, [{ text: s.text }], {}); return { hits: R.hits.length, loose: R.loose.length, rows: W, tally: tally(W), lumps: s.blank.solid ? 0 : lumps(R, C.list, W, C.tol).length, stray: C.list.filter(z => z.kind === 'deep').length, found: f.F, total: times(R).reduce((a, t) => a + t.all, 0), earlier, last: i === plan.setups.length - 1 }; });
 }
 // one word for the whole: what the last side leaves is the finished part

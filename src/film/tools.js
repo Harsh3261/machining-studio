@@ -24,7 +24,7 @@ export function guessMill(name, uses, unit) {
   if (/THR(?:EA)?D\s*-?\s*MILL/.test(s)) return { ...t, kind: 'threadmill', d: d || 12, w: 20, neck: (d || 12) * 0.7 }; if (/T[\s-]*SLOT|SLOT(?:TING)?\s+(?:CUTTER|SAW)|KEY\s*(?:SEAT|WAY)|WOODRUFF|SLITTING|\bSAW\b|UNDERCUT/.test(s)) return { ...t, kind: 'slot', d: d || 25, w: Math.min(5, (d || 25) / 4), neck: (d || 25) * 0.45, sure: false };
   if (/PORT|SAE|FORM/.test(s)) return { ...t, kind: 'port', d: d || 16, big: (d || 16) * 1.7, len: 20, sure: false };
   if (/FACE\s*MILL|SHELL/.test(s)) return { ...t, kind: 'face', d: d || 50, rad: 0 }; if (/SPOT|CENT(ER|RE)/.test(s)) return { ...t, kind: 'spot', d: d || 10, cone: 90 };
-  if (/U[\s-]*DRILL|INDEX.*DRILL|INSERT.*DRILL/.test(s)) return { ...t, kind: 'flat', d: d || 20 }; if (/DRILL/.test(s) || (uses.has('drill') && !/MILL|FINISH|BOR|REAM|SINK|CHAMF/.test(s))) return { ...t, kind: 'drill', d: d || 10, cone: 140 };
+  if (/U[\s-]*DRILL|INDEX.*DRILL|INSERT.*DRILL/.test(s)) return { ...t, kind: 'flat', d: d || 20 }; if (/DRILL/.test(s) || (uses.has('drill') && !/MILL|FINISH|BOR|REAM|SINK|CHAMF/.test(s))) { const a = /(\d{2,3})\s*-?\s*DEG/.exec(s); return { ...t, kind: 'drill', d: d || 10, cone: a && +a[1] >= 60 && +a[1] <= 180 ? +a[1] : 140 }; }
   if (/CHAMF|DEBURR|C[\s-]*SINK|COUNTERSINK/.test(s)) { const a = /(\d{2,3})\s*-?\s*DEG/.exec(s); return { ...t, kind: 'chamfer', d: d || 12, cone: a && +a[1] >= 60 && +a[1] <= 120 ? +a[1] : 90 }; }
   if (/BOR(E|ING)|REAM|FINISH/.test(s)) return { ...t, kind: 'bore', d: d || 25 }; const r = /(\d*\.\d+|\d+\/\d+)"?\s*(?:RAD|R\b|CR\b)/.exec(s); return { ...t, kind: 'end', d: d || 12, rad: r ? sizeIn(r[1] + '"', 'in') : /\bBALL\b/.test(s) ? (d || 12) / 2 : 0 };
 }

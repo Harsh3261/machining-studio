@@ -107,7 +107,7 @@ const lerp = (xs, ys, x) => {
 
 // ISO metric coarse pitches [nominal diameter, pitch].
 const PITCH = [[1.6, .35], [2, .4], [2.5, .45], [3, .5], [4, .7], [5, .8], [6, 1], [8, 1.25], [10, 1.5], [12, 1.75], [14, 2], [18, 2.5], [24, 3], [30, 3.5], [36, 4], [42, 4.5], [48, 5], [56, 5.5], [64, 6]];
-const coarse = d => (PITCH.filter(p => p[0] <= d + 1e-9).pop() ?? PITCH[0])[1];
+export const coarse = d => (PITCH.filter(p => p[0] <= d + 1e-9).pop() ?? PITCH[0])[1];
 
 const eff = d => d <= 20 ? d : 20 + (d - 20) * .2;               // feeds flatten above 20 mm
 const size = d => Math.min(1, Math.max(.35, Math.sqrt(d / 40))); // derating for small work/bores
