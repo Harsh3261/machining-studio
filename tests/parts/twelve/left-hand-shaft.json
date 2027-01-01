@@ -1,0 +1,307 @@
+{
+ "id": "bbjok7d11mydbbjok",
+ "form": 1,
+ "at": "2027-01-01T18:14:44.324Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Test shaft/p",
+ "sum": "e7j8yv1115",
+ "name": "Test shaft",
+ "partNo": "",
+ "project": "Test shaft",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -17,
+   -17,
+   0
+  ],
+  "max": [
+   17,
+   17,
+   90
+  ],
+  "size": [
+   34,
+   34,
+   90
+  ]
+ },
+ "volume": 51477.29017,
+ "area": 10232.90786,
+ "material": {
+  "name": "1045",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 34,
+  "length": 90,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "M20 \u00d7 2.5 LH",
+   "d": 20,
+   "at": [
+    0,
+    0,
+    90
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "length": 20,
+   "free": "start",
+   "shoulder": true,
+   "step": "End thread",
+   "pitch": 2.5,
+   "major": 20,
+   "series": "metric coarse",
+   "hand": "left"
+  }
+ ],
+ "limits": [
+  {
+   "step": "Seat",
+   "size": "Diameter",
+   "value": 25,
+   "diameter": true,
+   "min": 25.002,
+   "max": 25.015,
+   "fit": "k6",
+   "where": [
+    {
+     "face": 3,
+     "kind": "cylinder",
+     "at": [
+      12.4931,
+      0.41532,
+      56.66667
+     ],
+     "out": [
+      0.999448,
+      0.033226,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      50
+     ],
+     "length": 40,
+     "radius": 12.5,
+     "hollow": false,
+     "area": 2938.01172
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 1,
+  "names": [
+   "Test shaft"
+  ],
+  "say": "One sheet shows this part"
+ },
+ "finish": {
+  "general": null,
+  "marks": [
+   {
+    "param": "Ra",
+    "value": 0.8,
+    "unit": "\u00b5m",
+    "um": 0.8,
+    "cut": true,
+    "words": "Ra 0.8",
+    "sheet": 1,
+    "of": "face",
+    "where": [
+     {
+      "face": 3,
+      "kind": "cylinder",
+      "at": [
+       12.4931,
+       0.41532,
+       56.66667
+      ],
+      "out": [
+       0.999448,
+       0.033226,
+       0
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "middle": [
+       0,
+       0,
+       50
+      ],
+      "length": 40,
+      "radius": 12.5,
+      "hollow": false,
+      "area": 2938.01172
+     }
+    ]
+   }
+  ]
+ },
+ "geometry": [],
+ "datums": [],
+ "general": {
+  "words": "General tolerances: ISO 2768-mK",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "shape": "K",
+  "from": "notes",
+  "sheet": 1
+ },
+ "edges": null,
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-mK",
+   "sheet": 1
+  }
+ ],
+ "chamfers": [
+  {
+   "step": "End thread",
+   "size": 1.35316,
+   "angle": 45,
+   "legs": [
+    1.35316,
+    1.35316
+   ],
+   "d": 20,
+   "outside": true,
+   "where": [
+    {
+     "face": 11,
+     "kind": "cone",
+     "at": [
+      2.50853,
+      9.20121,
+      89.1098
+     ],
+     "out": [
+      0.185991,
+      0.682208,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      89.32342
+     ],
+     "length": 1.35316,
+     "angle": 90,
+     "hollow": false,
+     "area": 112.10388
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [
+  {
+   "step": "Keyway",
+   "on": "shaft",
+   "d": 25,
+   "width": 8,
+   "depth": 4,
+   "length": 25,
+   "ends": [
+    "square",
+    "square"
+   ],
+   "middle": [
+    0,
+    12.5,
+    50.5
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "where": [
+    {
+     "face": 10,
+     "kind": "plane",
+     "at": [
+      -1.33333,
+      8.5,
+      46.33333
+     ],
+     "out": [
+      0,
+      1,
+      0
+     ],
+     "area": 200
+    }
+   ],
+   "walls": [
+    {
+     "face": 6,
+     "kind": "plane",
+     "at": [
+      -4,
+      10.72848,
+      46.33333
+     ],
+     "out": [
+      1,
+      0,
+      0
+     ],
+     "area": 83.56798
+    },
+    {
+     "face": 8,
+     "kind": "plane",
+     "at": [
+      4,
+      9.61424,
+      46.33333
+     ],
+     "out": [
+      -1,
+      0,
+      0
+     ],
+     "area": 83.56798
+    }
+   ]
+  }
+ ],
+ "flats": [],
+ "loose": [],
+ "drawn": "t8quq223"
+}
