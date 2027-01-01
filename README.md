@@ -20,6 +20,8 @@ It follows jumps, loops, `#` values and called programs, two-spindle lathes, dri
 
 **Make a program.** From the finished part, sent from Part Studio or opened as a STEP file, it writes a first draft for a lathe or a 3-axis mill: two set-ups, a tool list with starting speeds and feeds, and the G-code for Fanuc type and Haas controls. The checker that reads other people's programs then reads this one, cuts it and measures every face. What it does not make is listed: holes from the side, sloped and curved faces on a mill, and on a lathe everything that is not round. The code is in `src/make/`. Outlines are worked out with Clipper2 (Boost licence, `lib/clipper2-LICENSE.txt`).
 
+**Tools.** A library of common cutters with a drawing, what each is for, how to hold it and where to start with speed and feed; recipes for common features, with how to measure them; and a list of the tools you have, which the mill planner then uses. It is written from common shop practice and is in `src/shop/`.
+
 **Hold it against paper.** Each of these is optional and stays on the device:
 
 | Given | What comes back |

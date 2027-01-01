@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Machining Studio test bench</title>
+<title>Machining Studio</title>
 <meta name="claude:search" content="Watch a CNC program cut the part before it runs: lathe with two spindles, mill with an A axis, your own program, checks for crashes and slips, CAM test bench and machine library">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Watch a CNC program cut the part on screen and see what needs a look. Also plans two made-up parts and writes their programs.">
@@ -14,7 +14,9 @@
 <script src="lib/three.min.js"></script>
 </head>
 <body data-view="cut" data-mode="check">
-<header><h1>Machining Studio</h1><p>Test bench. Watch a program cut the part on screen before it runs, and see what needs a look. Not proven on any machine. Nothing leaves this device.<span id="kept" hidden> It also opens without a connection.</span></p><button id="newer" hidden>A new version is ready. Reload</button><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="check">Check a program</button><button data-v="plan">Plan a part</button></div></header>
+<header><h1>Machining Studio</h1><p>From a 3D part to a first program, and a check of any program before it runs. Not proven on any machine. Nothing leaves this device.<span id="kept" hidden> It also opens without a connection.</span></p><button id="newer" hidden>A new version is ready. Reload</button><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="make">Make a program</button><button data-v="check">Check a program</button><button data-v="shop">Tools</button></div></header>
+<div id="start" hidden></div>
+<div id="shop" hidden></div>
 <div id="film"></div>
 <div id="planner">
 <div class="top">
