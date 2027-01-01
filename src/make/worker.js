@@ -5,6 +5,7 @@ import { millPlan, millShare } from './mill.js';
 import { lathePlan, turnedShare } from './lathe.js';
 import { checkLathe, checkMill, verdict } from './check.js';
 import { cut } from './cut.js';
+import { finest, inWords, open as toKnow } from '../film/asked.js';
 let occt = null, hand = null; // the part in hand, coarse and fine
 async function open(key, bytes) {
   if (hand?.key === key) return hand; if (!occt) { const { default: make } = await import('../../lib/occt-import-js.js'), url = new URL('../../lib/occt-import-js.wasm', import.meta.url).href; occt = await make({ locateFile: () => url }); }
@@ -12,10 +13,13 @@ async function open(key, bytes) {
 }
 // a large bar stands a deeper cut than a thin one: twice the depth from 120 mm, in between from 60. An estimate, and the page says so
 const bold = (c, kind, x) => (kind === 'turn' || kind === 'bore') && x?.d > (kind === 'bore' ? 30 : 60) ? { ...c, ap: c.ap * (kind === 'bore' ? Math.min(3, x.d / 20) : Math.min(2, x.d / 60)), src: [...new Set([...(c.src || []), 'judgement'])] } : c;
+// turning: the ridge between two turns gives Ra = f² / (32 r); four fifths of that feed is used. Milling: a third less per tooth
+const smooth = (c, kind, x, ra) => !ra || ra > 1.6 ? c : kind === 'fturn' ? { ...c, f: Math.min(c.f, 0.8 * Math.sqrt(32 * (x?.nose || 0.4) * ra / 1000)) } : kind === 'finish' && c.fz ? { ...c, fz: c.fz * 0.67 } : c;
 self.onmessage = async ({ data: q }) => {
   try {
     const h = await open(q.key, q.bytes); if (q.do === 'look') { postMessage({ do: 'look', id: q.id, turned: turnedShare(h.M, null), flat: millShare(h.M) }); return; }
-    const o = { ...q.o, cut: (kind, x) => bold(cut(q.o.material, kind, x), kind, x) }, plan = q.kind === 'lathe' ? lathePlan(h.M, o) : millPlan(h.M, o); if (!plan) { postMessage({ do: 'failed', id: q.id, why: 'This part is not round about one axis, so the lathe planner cannot make it. Try a mill.' }); return; } postMessage({ do: 'planned', id: q.id });
+    const o = { ...q.o, cut: (kind, x) => smooth(bold(cut(q.o.material, kind, x), kind, x), kind, x, finest(q.o.part)) }, plan = q.kind === 'lathe' ? lathePlan(h.M, o) : millPlan(h.M, o); if (!plan) { postMessage({ do: 'failed', id: q.id, why: 'This part is not round about one axis, so the lathe planner cannot make it. Try a mill.' }); return; } { const four = v => plan.inch ? `${(v / 25.4).toFixed(4)}"` : `${+v.toFixed(3)} mm`, p = q.o.part; plan.ask.unshift(...toKnow(p, four)); /* in the drawing's own words, next to what the shape showed */ for (const [t, L] of p ? inWords(p, four) : []) if (t === 'Keyways' || t === 'Flats' && q.kind === 'lathe' || t === 'Chamfers' && q.kind === 'mill') plan.left.push(`${t} in the drawing: ${L.slice(0, 8).join('; ')}`); }
+    postMessage({ do: 'planned', id: q.id });
     h.F ||= field(h.N, 2.5e6); const in4 = v => (v / 25.4).toFixed(4), mm = v => String(+v.toFixed(3)), num = plan.inch ? in4 : mm, K = (q.kind === 'lathe' ? checkLathe : checkMill)(plan, h.F, h.N, { step: 0.05, num, size: v => num(v) + (plan.inch ? '"' : ' mm') }, q.small ? 1.5e6 : 3e6);
     postMessage({ do: 'made', id: q.id, plan, checks: K.map(({ earlier, hits, loose, tally, lumps, total, rows, found }) => ({ earlier, hits, loose, tally, lumps, total, rows: rows.map(({ name, where, state, text, n }) => ({ name, where, state, text, n })), found: found.map(({ level, title, why }) => ({ level, title, why })) })), say: verdict(plan, K) });
   } catch (e) { console.error(e); postMessage({ do: 'failed', id: q.id, why: /no solid/.test(e.message) ? 'The shape of this part could not be read.' : 'The program could not be made for this shape.', stack: e.stack }); }
