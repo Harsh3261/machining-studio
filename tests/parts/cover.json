@@ -1,0 +1,169 @@
+{
+ "id": "cover-1",
+ "form": 1,
+ "at": "2027-01-01T08:00:00.000Z",
+ "app": "part-studio",
+ "version": "56",
+ "kind": "part",
+ "key": "Pump cover, made-up sample/cover",
+ "sum": "1omkby72955",
+ "name": "Pump cover, made-up sample",
+ "partNo": "",
+ "project": "Pump cover, made-up sample",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   120,
+   80,
+   20
+  ],
+  "size": [
+   120,
+   80,
+   20
+  ]
+ },
+ "volume": 147448.46261,
+ "area": 30764.23066,
+ "material": {
+  "name": "Aluminium",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 136.59886,
+  "length": 20,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    10,
+    10,
+    20
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5,
+   "through": false,
+   "depth": 15,
+   "thread": "M6 × 1",
+   "threadDepth": 12,
+   "step": "Thread 1"
+  },
+  {
+   "at": [
+    110,
+    10,
+    20
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5,
+   "through": false,
+   "depth": 15,
+   "thread": "M6 × 1",
+   "threadDepth": 12,
+   "step": "Thread 2"
+  },
+  {
+   "at": [
+    110,
+    70,
+    20
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5,
+   "through": false,
+   "depth": 15,
+   "thread": "M6 × 1",
+   "threadDepth": 12,
+   "step": "Thread 3"
+  },
+  {
+   "at": [
+    10,
+    70,
+    20
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5,
+   "through": false,
+   "depth": 15,
+   "thread": "M6 × 1",
+   "threadDepth": 12,
+   "step": "Thread 4"
+  },
+  {
+   "at": [
+    60,
+    40,
+    10
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 8,
+   "through": true,
+   "depth": null,
+   "step": "Pin"
+  },
+  {
+   "at": [
+    32,
+    40,
+    10
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.6,
+   "through": true,
+   "depth": null,
+   "counterbore": {
+    "d": 11,
+    "depth": 4
+   },
+   "step": "Counterbore"
+  }
+ ],
+ "outside": [],
+ "limits": [
+  {
+   "step": "Pin",
+   "size": "Diameter",
+   "value": 8,
+   "diameter": true,
+   "min": 8,
+   "max": 8.015,
+   "fit": "H7"
+  }
+ ]
+}
