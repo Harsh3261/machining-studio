@@ -1,0 +1,204 @@
+{
+ "id": "gw38m18or6mydgw38m",
+ "form": 1,
+ "at": "2027-01-01T20:50:40.870Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Hydraulic rotary joint, three passages/cover",
+ "sum": "1ex96z52070",
+ "name": "Rotary joint, cover",
+ "partNo": "",
+ "project": "Hydraulic rotary joint, three passages",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -60,
+   -60,
+   0
+  ],
+  "max": [
+   60,
+   60,
+   30
+  ],
+  "size": [
+   120,
+   120,
+   30
+  ]
+ },
+ "volume": 227851.33758,
+ "area": 43285.77908,
+ "material": {
+  "name": "1045 steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 120,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    41.1362,
+    23.75,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 1"
+  },
+  {
+   "at": [
+    0,
+    47.5,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 2"
+  },
+  {
+   "at": [
+    -41.1362,
+    23.75,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 3"
+  },
+  {
+   "at": [
+    -41.1362,
+    -23.75,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 4"
+  },
+  {
+   "at": [
+    0,
+    -47.5,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 5"
+  },
+  {
+   "at": [
+    41.1362,
+    -23.75,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 6"
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [
+  {
+   "step": "Turned",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "d": 120,
+   "outside": true,
+   "where": [
+    {
+     "face": 1,
+     "kind": "cone",
+     "at": [
+      -59.3267,
+      0,
+      0.3267
+     ],
+     "out": [
+      -0.707107,
+      0,
+      -0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      0.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 528.70307
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

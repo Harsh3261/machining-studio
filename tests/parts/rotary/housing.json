@@ -1,0 +1,543 @@
+{
+ "id": "gw0uoz5f7mydgw0uo",
+ "form": 1,
+ "at": "2027-01-01T20:50:37.776Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Hydraulic rotary joint, three passages/housing",
+ "sum": "klq9v36079",
+ "name": "Rotary joint, housing",
+ "partNo": "",
+ "project": "Hydraulic rotary joint, three passages",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -60,
+   -60,
+   0
+  ],
+  "max": [
+   60,
+   56,
+   140
+  ],
+  "size": [
+   120,
+   116,
+   140
+  ]
+ },
+ "volume": 1060059.59475,
+ "area": 118395.6032,
+ "material": {
+  "name": "1045 steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 120,
+  "length": 140,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    56,
+    43
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 10,
+   "through": false,
+   "depth": 24,
+   "step": "Feed A",
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    56,
+    43
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 15.25,
+   "through": false,
+   "depth": 16,
+   "thread": "G3/8",
+   "threadDepth": 12,
+   "step": "Port A",
+   "pitch": 1.337,
+   "major": 16.662,
+   "series": "G",
+   "minor": {
+    "min": 14.95,
+    "max": 15.395
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    56,
+    71
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 10,
+   "through": false,
+   "depth": 24,
+   "step": "Feed B",
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    56,
+    71
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 15.25,
+   "through": false,
+   "depth": 16,
+   "thread": "G3/8",
+   "threadDepth": 12,
+   "step": "Port B",
+   "pitch": 1.337,
+   "major": 16.662,
+   "series": "G",
+   "minor": {
+    "min": 14.95,
+    "max": 15.395
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    56,
+    99
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 10,
+   "through": false,
+   "depth": 24,
+   "step": "Feed C",
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    56,
+    99
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 15.25,
+   "through": false,
+   "depth": 16,
+   "thread": "G3/8",
+   "threadDepth": 12,
+   "step": "Port C",
+   "pitch": 1.337,
+   "major": 16.662,
+   "series": "G",
+   "minor": {
+    "min": 14.95,
+    "max": 15.395
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    41.1362,
+    23.75,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 1",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    47.5,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 2",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    -41.1362,
+    23.75,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 3",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    -41.1362,
+    -23.75,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 4",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    -47.5,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 5",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    41.1362,
+    -23.75,
+    140
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 6",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [
+  {
+   "step": "Turned",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "d": 120,
+   "outside": true,
+   "where": [
+    {
+     "face": 1,
+     "kind": "cone",
+     "at": [
+      59.62526,
+      1.98619,
+      0.65833
+     ],
+     "out": [
+      0.706715,
+      0.023542,
+      -0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      0.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 103.19213
+    },
+    {
+     "face": 3,
+     "kind": "cone",
+     "at": [
+      -43.85563,
+      -39.95434,
+      0.32677
+     ],
+     "out": [
+      -0.522709,
+      -0.47621,
+      -0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      0.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 367.54367
+    }
+   ]
+  },
+  {
+   "step": "Turned",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "d": 120,
+   "outside": true,
+   "where": [
+    {
+     "face": 7,
+     "kind": "cone",
+     "at": [
+      -43.85563,
+      -39.95434,
+      139.67323
+     ],
+     "out": [
+      -0.522709,
+      -0.47621,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      139.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 367.54367
+    },
+    {
+     "face": 8,
+     "kind": "cone",
+     "at": [
+      59.62526,
+      1.98619,
+      139.34167
+     ],
+     "out": [
+      0.706715,
+      0.023542,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      139.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 103.19213
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [],
+ "flats": [
+  {
+   "step": "Port flat",
+   "d": 120,
+   "depth": 4,
+   "height": 56,
+   "width": 43.08132,
+   "length": 140,
+   "middle": [
+    0,
+    56,
+    70
+   ],
+   "along": [
+    0,
+    0,
+    1
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "where": [
+    {
+     "face": 2,
+     "kind": "plane",
+     "at": [
+      -7.32113,
+      56,
+      23.71694
+     ],
+     "out": [
+      0,
+      1,
+      0
+     ],
+     "area": 5477.61878
+    }
+   ]
+  }
+ ],
+ "loose": [],
+ "drawn": ""
+}
