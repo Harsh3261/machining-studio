@@ -4,7 +4,7 @@
   "description": "Free browser CAM and program checker. Runs on the device, no server.",
   "type": "module",
   "scripts": {
-    "test": "node tests/faults-turn.mjs && node tests/faults-mill.mjs && node tests/film.mjs && node tests/block.mjs && node tests/asked.mjs && node tests/readers.mjs && node tests/macro.mjs && node tests/rules.mjs && node tests/papers.mjs && node tests/offsets.mjs && node tests/together.mjs && node tests/sent.mjs && node tests/holders.mjs && node tests/steady.mjs && node tests/model.mjs && node tests/make-cut.mjs && node tests/make-mill.mjs && node tests/make-lathe.mjs && node tests/twelve.mjs && node tests/second.mjs && node tests/exam.mjs",
+    "test": "node tests/faults-turn.mjs && node tests/faults-mill.mjs && node tests/film.mjs && node tests/block.mjs && node tests/asked.mjs && node tests/readers.mjs && node tests/macro.mjs && node tests/rules.mjs && node tests/papers.mjs && node tests/offsets.mjs && node tests/together.mjs && node tests/sent.mjs && node tests/holders.mjs && node tests/steady.mjs && node tests/model.mjs && node tests/make-cut.mjs && node tests/make-mill.mjs && node tests/make-lathe.mjs && node tests/twelve.mjs && node tests/second.mjs && node tests/cast.mjs && node tests/exam.mjs",
     "test:page": "node tests/film-page.mjs && node tests/papers-page.mjs && node tests/sent-page.mjs && node tests/model-page.mjs && node tests/make-page.mjs && node tests/cast-page.mjs && node tests/shop-page.mjs && node tests/steady-page.mjs && node tests/page.mjs && node tests/offline.mjs",
     "release": "node tools/make-sw.mjs"
   },
