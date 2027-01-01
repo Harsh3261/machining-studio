@@ -1,0 +1,66 @@
+{
+ "id": "shaft-1",
+ "form": 1,
+ "at": "2027-01-01T08:00:00.000Z",
+ "app": "part-studio",
+ "version": "56",
+ "kind": "part",
+ "key": "Stepped shaft, made-up sample/shaft",
+ "sum": "121bux6955",
+ "name": "Stepped shaft, made-up sample",
+ "partNo": "",
+ "project": "Stepped shaft, made-up sample",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -17,
+   -17,
+   -20
+  ],
+  "max": [
+   17,
+   17,
+   110
+  ],
+  "size": [
+   34,
+   34,
+   130
+  ]
+ },
+ "volume": 67687.39263,
+ "area": 13199.12715,
+ "material": {
+  "name": "1045 steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 34,
+  "length": 130,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "M24 × 3",
+   "d": 24,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "length": 20
+  }
+ ],
+ "limits": []
+}
