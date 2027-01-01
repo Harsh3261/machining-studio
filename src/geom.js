@@ -29,16 +29,16 @@ export function offsetPath(start, pieces, n, side) {
   }
   const way = [], first = O[0].p, arc = (a, to) => ({ to, c: a.c, ccw: a.ccw, ...(a.full ? { full: true } : {}) });
   for (let i = 0; i < O.length; i++) {
-    const a = O[i], b = O[i + 1]; if (!b) { way.push(a.c ? arc(a, a.q) : { to: a.q }); break; }
+    const a = O[i], b = O[i + 1]; if (!b) { way.push({ ...(a.c ? arc(a, a.q) : { to: a.q }), i }); break; }
     const ta = tangent(a.p, a.c ? { to: a.q, c: a.c, ccw: a.ccw } : { to: a.q }, 1), tb = tangent(b.p, b.c ? { to: b.q, c: b.c, ccw: b.ccw } : { to: b.q }, 0), x = ta.z * tb.r - ta.r * tb.z;
-    if (len(sub(a.q, b.p)) < 1e-7) { way.push(a.c ? arc(a, a.q) : { to: a.q }); continue; } // smooth
+    if (len(sub(a.q, b.p)) < 1e-7) { way.push({ ...(a.c ? arc(a, a.q) : { to: a.q }), i }); continue; } // smooth
     if (x * side > 0) { // turns away from the tool: roll round the corner
-      way.push(a.c ? arc(a, a.q) : { to: a.q }); way.push({ to: b.p, c: b.corner, ccw: x > 0 }); continue;
+      way.push({ ...(a.c ? arc(a, a.q) : { to: a.q }), i }); way.push({ to: b.p, c: b.corner, ccw: x > 0, i, corner: true }); continue;
     }
     const da = sub(a.q, a.p), db = sub(b.q, b.p), Ra = a.c && len(sub(a.p, a.c)), Rb = b.c && len(sub(b.p, b.c));
     const M = a.c ? (b.c ? circleCircle(a.c, Ra, b.c, Rb) : lineCircle(b.p, db, a.c, Ra)) : (b.c ? lineCircle(a.p, da, b.c, Rb) : lineLine(a.p, da, b.p, db));
     if (!M.length) throw new Error('The nose does not fit into an inside corner'); M.sort((u, v) => len(sub(u, a.q)) + len(sub(u, b.p)) - len(sub(v, a.q)) - len(sub(v, b.p)));
-    way.push(a.c ? arc(a, M[0]) : { to: M[0] }); b.p = M[0];
+    way.push({ ...(a.c ? arc(a, M[0]) : { to: M[0] }), i }); b.p = M[0];
   }
   return { start: first, pieces: way.filter((s, i) => s.full || len(sub(s.to, i ? way[i - 1].to : first)) > 1e-7) };
 }
