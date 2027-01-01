@@ -1,11 +1,14 @@
 // The piece that side 1 leaves, as distances on a grid, in the place where side 2 finds it. mm
 import { clean } from './outline.js';
 // layers: [{ bottom, loops }] in the coordinates of side 2, each reaching up to `high`; slab: the part of the raw block that was held; drilled: round holes that are there already
-export function leftover({ layers, high, slab, drilled, box, down = [] }, cells = 1.2e6) {
+export function leftover({ layers, high, slab, drilled, box, down = [], base = null, gone = [], add = [], more = null }, cells = 1.2e6) {
   const [x0, y0, z0, x1, y1, z1] = box, pad = 3, h = Math.max(0.3, Math.cbrt((x1 - x0) * (y1 - y0) * (z1 - z0) / cells)), N = [x1 - x0, y1 - y0, z1 - z0].map(v => Math.ceil(v / h) + 2 * pad), o = [x0, y0, z0].map(v => v - pad * h), [nx, ny, nz] = N, band = Math.max(2.5, 4 * h), S = new Int8Array(nx * ny * nz).fill(127), D = new Float32Array(nx * ny * nz).fill(1e9);
   const put = (top, bottom, flat) => { for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const d = flat[i * ny + j]; if (d > band) continue; for (let k = 0; k < nz; k++) { const z = o[2] + (k + 0.5) * h, v = Math.max(d, z - top, bottom - z), e = (i * ny + j) * nz + k; if (v < D[e]) D[e] = v; } } };
   for (const L of layers) put(high, L.bottom, flat(clean(L.loops))); if (slab) put(slab.z1, slab.z0, flat(slab.loops)); /* block and part are one piece: no skin between them */ if (layers.length && slab) put(high + 2, layers.at(-1).bottom, flat(clean(layers.at(-1).loops)));
+  if (base) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) D[(i * ny + j) * nz + k] = base(o[0] + (i + 0.5) * h, o[1] + (j + 0.5) * h, o[2] + (k + 0.5) * h);
+  for (const g of gone) { const f = flat(clean(g.A)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const d = -f[i * ny + j]; if (d < -band) continue; for (let k = 0; k < nz; k++) { const z = o[2] + (k + 0.5) * h, v = Math.min(d, g.top - z), e = (i * ny + j) * nz + k; if (v > D[e]) D[e] = v; } } }
   for (const L of down) put(L.top, z0 - 9, flat(clean(L.loops)));
+  for (const g of add) { const f = flat(clean(g.A)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const d = f[i * ny + j]; if (d > band) continue; for (let k = 0; k < nz; k++) { const z = o[2] + (k + 0.5) * h, v = Math.max(d, g.bottom - h - z, more(o[0] + (i + 0.5) * h, o[1] + (j + 0.5) * h, z)), e = (i * ny + j) * nz + k; if (v < D[e]) D[e] = v; } } }
   for (const c of drilled) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const d = c.r - Math.hypot(o[0] + (i + 0.5) * h - c.x, o[1] + (j + 0.5) * h - c.y); if (d < -band) continue; for (let k = 0; k < nz; k++) { const z = o[2] + (k + 0.5) * h, v = Math.min(d, c.z1 - z), e = (i * ny + j) * nz + k; if (v > D[e]) D[e] = v; } }
   for (let e = 0; e < S.length; e++) S[e] = Math.max(-127, Math.min(127, Math.round(D[e] / band * 127))); return { S, nx, ny, nz, h, o, band, odd: 0, lo: [x0, y0, z0], hi: [x1, y1, z1] };
   function flat(A) { // distance to an outline, minus inside

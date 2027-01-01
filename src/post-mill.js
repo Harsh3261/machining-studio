@@ -5,7 +5,7 @@ export const MILL_CONTROLS = {
   linuxcnc: { name: 'LinuxCNC mill', ext: 'ngc', percent: false, up: ['G53 G0 Z0'], last: [], start: ['G17 G40 G49 G80 G90 G94 G91.1', 'G64 P0.005'] },
 };
 export function postMill(plan, q) {
-  const C = MILL_CONTROLS[q.control], inch = q.unit === 'in', k = inch ? 1 / 25.4 : 1, dp = inch ? 4 : 3, out = [], num = (v, d = dp) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace(/0+$/, ''), up = s => String(s).toUpperCase().replace(/[^\w .,=\-]/g, ' ').slice(0, 58), say = s => out.push(`(${up(s)})`), W = (l, v) => l + num(v * k), F = f => 'F' + num(f * k, inch ? 3 : 1);
+  const C = MILL_CONTROLS[q.control], inch = q.unit === 'in', k = inch ? 1 / 25.4 : 1, dp = inch ? 4 : 3, out = [], num = (v, d = dp) => { const t = (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d); return d ? t.replace(/0+$/, '') : t; }, up = s => String(s).toUpperCase().replace(/[^\w .,=\-]/g, ' ').slice(0, 58), say = s => out.push(`(${up(s)})`), W = (l, v) => l + num(v * k), F = f => 'F' + num(f * k, inch ? 3 : 1);
   if (C.percent) out.push('%'); if (C.number) out.push(`${C.number} (${up(plan.part.name)})`); else say(plan.part.name); say(`FOR ${q.machine || 'NO MACHINE NAMED'}`); say(`CONTROL ${C.name}`); say('ZERO FRONT LEFT CORNER, TOP OF THE FINISHED PART'); say('TEST FILE - NOT PROVEN ON ANY MACHINE'); out.push(inch ? 'G20' : 'G21', ...C.start);
   let tool = null; for (const o of plan.ops) {
     const T = o.tool; out.push(''); say(`${o.n} ${o.title}`); let x = null, y = null, z = null, f = null; const rpm = Math.min(o.rpm, q.maxRpm || 1e9), ff = o.f * rpm / o.rpm;
