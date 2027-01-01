@@ -1,5 +1,6 @@
 // What a tool looks like: guessed from the notes in the program, then turned into a cutting shape.
 import { sizeIn } from './read.js';
+import { portTool } from './ports.js';
 export { latheHolder, liveHolder, millHolder } from './holders.js';
 const R32 = 0.79375, up = s => s.toUpperCase();
 export const LATHE_KINDS = { turn: 'Outside turning', bore: 'Boring bar', groove: 'Outside grooving', idgroove: 'Inside grooving', face: 'Face grooving', thread: 'Threading', drill: 'Drill', tap: 'Tap', end: 'Driven end mill', ldrill: 'Driven drill', ltap: 'Driven tap' };
@@ -22,6 +23,7 @@ export function guessMill(name, uses, unit) {
   const s = up(name || ''), d = sizeIn(s.replace(/\b\d{5,}\b/g, ' '), unit), t = { name, guess: true, sure: !!d }, tap = /\bTAP\b/.test(s) || uses.has('tap');
   if (tap) { const v = tapSize(s, d); return { ...t, kind: 'tap', d: v || 8, sure: !!v }; }
   if (/THR(?:EA)?D\s*-?\s*MILL/.test(s)) return { ...t, kind: 'threadmill', d: d || 12, w: 20, neck: (d || 12) * 0.7 }; if (/T[\s-]*SLOT|SLOT(?:TING)?\s+(?:CUTTER|SAW)|KEY\s*(?:SEAT|WAY)|WOODRUFF|SLITTING|\bSAW\b|UNDERCUT/.test(s)) return { ...t, kind: 'slot', d: d || 25, w: Math.min(5, (d || 25) / 4), neck: (d || 25) * 0.45, sure: false };
+  { const q = /PORT/.test(s) ? portTool(s) : null; if (q) return { ...t, kind: 'port', d: q.d, big: q.big, len: q.len, seat: q.seat, sure: true }; }
   if (/PORT|SAE|FORM/.test(s)) return { ...t, kind: 'port', d: d || 16, big: (d || 16) * 1.7, len: 20, sure: false };
   if (/FACE\s*MILL|SHELL/.test(s)) return { ...t, kind: 'face', d: d || 50, rad: 0 }; if (/SPOT|CENT(ER|RE)/.test(s)) return { ...t, kind: 'spot', d: d || 10, cone: 90 };
   if (/U[\s-]*DRILL|INDEX.*DRILL|INSERT.*DRILL/.test(s)) return { ...t, kind: 'flat', d: d || 20 }; if (/DRILL/.test(s) || (uses.has('drill') && !/MILL|FINISH|BOR|REAM|SINK|CHAMF/.test(s))) { const a = /(\d{2,3})\s*-?\s*DEG/.exec(s); return { ...t, kind: 'drill', d: d || 10, cone: a && +a[1] >= 60 && +a[1] <= 180 ? +a[1] : 140 }; }

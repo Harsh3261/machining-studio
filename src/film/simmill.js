@@ -6,7 +6,7 @@ import { inModel } from './model.js';
 
 // radius of the cutter at height h above its tip; and the lowest height at which it reaches radius d
 function profile(t) {
-  const R = t.d / 2; if (t.kind === 'port') { const B = (t.big || t.d * 1.7) / 2, L = t.len || 20; return { R: B, low: d => d <= R ? 0 : d <= B ? L : 1e9 }; }
+  const R = t.d / 2; if (t.kind === 'port') { const B = (t.big || t.d * 1.7) / 2, L = t.len || 20, S = t.seat, k = S ? Math.tan(S.half * Math.PI / 180) : 0, r0 = S ? S.r - S.depth * k : 0; return { R: B, low: d => d <= R ? 0 : S && d <= r0 ? L - S.depth : S && d <= S.r ? L - (S.r - d) / k : d <= B ? L : 1e9 }; }
   if (t.neck && t.w && (t.kind === 'slot' || t.kind === 'threadmill')) return { R, w: t.w, neck: Math.min(R, t.neck / 2), low: d => d <= R ? 0 : 1e9 }; // a disc on a thinner neck
   if (t.cone && t.cone < 180) { const k = Math.tan(t.cone / 2 * Math.PI / 180); return { R, low: d => d <= R ? d / k : 1e9 }; } const n = Math.min(t.rad || 0, R); return { R, low: d => d > R ? 1e9 : d <= R - n ? 0 : n - Math.sqrt(Math.max(0, n * n - (d - R + n) ** 2)) };
 }
