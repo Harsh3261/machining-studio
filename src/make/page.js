@@ -43,7 +43,7 @@ export function makeMaker(c) {
   }
   const nice = n => n.toLowerCase().replace(/ ?\bdeg\b/, '°').replace(/(\d)mm\b/, '$1 mm').replace(/\b(unc|unf|un)\b/g, x => x.toUpperCase()).replace(/\bm(\d)/, 'M$1');
   const sources = p => { const ids = [...new Set(p.setups.flatMap(q => q.tools.flatMap(t => t.src || [])))], L = ids.filter(i => SOURCES[i]); return `${L.length ? `Taken from or kept below ${L.map(i => `<a href="${esc(SOURCES[i].url)}" target="_blank" rel="noopener">${esc(SOURCES[i].name)}</a>`).join(', ')}.` : ''}${ids.includes('judgement') ? ' Where those say nothing, they are estimates.' : ''}`; };
-  const LOOK = { face: 'facemill', end: 'endmill', spot: 'spot', drill: 'drill', tap: 'tap', ream: 'reamer', turn: 'turn80', fturn: 'turn55', bore: 'bar', groove: 'groove', thread: 'othread', flat: 'idrill' };
+  const LOOK = { face: 'facemill', end: 'endmill', spot: 'spot', drill: 'drill', tap: 'tap', ream: 'reamer', turn: 'turn80', fturn: 'turn55', bore: 'bar', groove: 'groove', thread: 'othread', flat: 'idrill', chamfer: 'chamfer', csink: 'csink', idgroove: 'idgroove' };
   function wire(P, R, s) {
     P.querySelectorAll('[data-look]').forEach(b => { b.onclick = () => { if (b.dataset.look) document.dispatchEvent(new CustomEvent('tool', { detail: b.dataset.look })); }; });
     P.querySelectorAll('[data-open]').forEach(b => { b.onclick = () => { const i = +b.dataset.open; (s.seen ||= new Set()).add(i); c.show(R.plan, i, model().name, R.checks[i].earlier); }; });

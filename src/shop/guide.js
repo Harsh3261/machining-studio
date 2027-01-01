@@ -1,7 +1,8 @@
 // The tool library and the recipes. Written for this app from common shop practice: starting advice, not a maker's figures.
 // kind: the name that cut.js knows. made: the planner uses it. d: sizes in mm that are shown and can be ticked as owned
 const MILLS = [3, 4, 5, 6, 8, 10, 12, 16, 20], DR = [2.5, 3.3, 4.2, 5, 6.8, 8.5, 10.2, 12, 14];
-export const GROUPS = { mill: 'Milling cutters', hole: 'Holes and threads', turn: 'Lathe tools' };
+import { EXTRA, HOLD, MORE } from './more.js';
+export const GROUPS = { mill: 'Milling cutters', hole: 'Holes and threads', port: 'Ports and pipe threads', edge: 'Deburring and edges', fine: 'Boring and hole finishing', turn: 'Lathe tools', hold: 'Holders and collets', ext: 'Extensions and accessories', work: 'Holding the part', set: 'Measuring and setting' };
 export const TOOLS = [
   { k: 'facemill', g: 'mill', name: 'Face mill', kind: 'face', d: [50, 63, 80], made: 1, what: 'Makes a large flat face quickly. Several inserts cut at once.', use: 'First cut on a raw block, and facing to height.', not: 'Going straight down into metal. Most cannot cut in the middle.', hold: 'Short arbor, as close to the spindle as possible.', tip: 'Let about two thirds of its width cut. Come in from the side, never drop onto the part.', worn: 'Burrs on the exit edge, a grey or torn face, a louder sound.' },
   { k: 'endmill', g: 'mill', name: 'End mill, flat', kind: 'end', d: MILLS, made: 1, what: 'The all-round cutter: pockets, steps, outlines and slots.', use: 'Anything with upright walls and a flat floor.', not: 'Depths over about four times its width, unless you cut lighter.', hold: 'Collet chuck for small ones. Side lock or a strong chuck from 16 mm.', tip: 'Pick the largest one that fits the inside corners. Two or three teeth for aluminium, four or more for steel.', worn: 'Shiny wall, burrs, or the wall leans.' },
@@ -48,4 +49,9 @@ export const JOBS = [
   { k: 'edge', name: 'A chamfer or a broken edge', on: 'Mill or lathe', steps: [['chamfer', 'On a mill: follow the edge'], ['turn55', 'On a lathe: part of the finishing cut'], ['csink', 'On a hole']], check: 'Optical comparator, or a chamfer gauge.', wrong: 'The edge height changes from part to part, and so does the chamfer.' },
   { k: 'cutoff', name: 'Cutting a part off', on: 'Lathe', steps: [['part', 'Cut off close to the chuck, slower near the middle'], ['turn80', 'Turn the part over and face the cut side']], check: 'Length after facing.', wrong: 'The part drops. Use a catcher or the second spindle.' },
 ];
-export const by = k => TOOLS.find(t => t.k === k);
+export const SHORT = { mill: 'Milling', hole: 'Holes', port: 'Ports', edge: 'Deburring', fine: 'Boring', turn: 'Lathe', hold: 'Holders', ext: 'Extensions', work: 'Work holding', set: 'Measuring' };
+// what opens a table instead of a tool
+export const TABLES = [{ k: 't-ports', g: 'port', name: 'Table of port sizes', what: 'SAE J1926, ISO 6149 and ISO 1179 ports: thread, seat, spot face and depths.', table: 'ports' }, { k: 't-codes', g: 'turn', name: 'How to read insert and holder codes', what: 'What CNMG 120408 or PCLNR 2525M12 means, letter by letter.', table: 'codes' }, { k: 't-ext', g: 'ext', name: 'When is an extension needed?', what: 'How far a tool may stand out, and what to do beyond that.', table: 'reach' }];
+for (const t of TOOLS) Object.assign(t, EXTRA[t.k]); const KEYS = Object.keys(GROUPS);
+export const ALL = [...TABLES, ...TOOLS, ...MORE, ...HOLD].sort((a, b) => KEYS.indexOf(a.g) - KEYS.indexOf(b.g));
+export const by = k => ALL.find(t => t.k === k);
