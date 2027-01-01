@@ -12,13 +12,14 @@ This is a **test bench**: it has not been proven on any machine. Everything runs
 - stop messages that name the wrong tool for a size, and offsets that belong to another tool
 - threads, taps, drills, feeds and speeds that break a rule of the trade, each with its sum
 - how far each tool must stand out of its holder to clear the part, and holders that would touch it
+- a steady rest or a tailstock that a tool runs into, and a steady rest that sits on a thread, a step or the raw bar
 - every code it cannot follow and every value it had to assume, by name, so that a clean result does not hide a gap
 
 It follows jumps, loops, `#` values and called programs, two-spindle lathes, driven tools, milling with G12.1 and G7.1, taps, slot cutters, thread mills, and a table that turns about A or B. Tap the part to read a size and see which tool cut it. Each point can be settled with a reason.
 
 **A part from Part Studio.** Part Studio, at the same web address, can send a part over with one press. It lays the part down in the browser's own store and opens this page with `#part=<id>`. This page picks it up, shows the shape, name, number, material and size, and lists its holes, threads and sizes with limits. Once a program is opened, every face is measured, the limits are held against the finished sizes, and every threaded hole is looked for in the program: a STEP file alone cannot say that a thread is missing. When the part is changed or sent again in Part Studio, the page says so. Speeds and feeds are never filled in.
 
-**Make a program.** From the finished part, sent from Part Studio or opened as a STEP file, it writes a first draft for a lathe or a 3-axis mill: two set-ups, a tool list with starting speeds and feeds, and the G-code for Fanuc type and Haas controls. The checker that reads other people's programs then reads this one, cuts it and measures every face. What it does not make is listed: holes from the side, sloped and curved faces on a mill, and on a lathe everything that is not round. The code is in `src/make/`. Outlines are worked out with Clipper2 (Boost licence, `lib/clipper2-LICENSE.txt`).
+**Make a program.** From the finished part, sent from Part Studio or opened as a STEP file, it writes a first draft for a lathe or a 3-axis mill: two set-ups, a tool list with starting speeds and feeds, a holder for each tool and how far it has to stand out, and the G-code for Fanuc type and Haas controls. A casting can be the raw piece, and a bar that already has the finished diameter is left alone. The checker that reads other people's programs then reads this one, cuts it and measures every face. What it does not make is listed: holes from the side, sloped and curved faces on a mill, and on a lathe everything that is not round. The code is in `src/make/`. Outlines are worked out with Clipper2 (Boost licence, `lib/clipper2-LICENSE.txt`).
 
 **Tools.** A library of common cutters with a drawing, what each is for, how to hold it and where to start with speed and feed; recipes for common features, with how to measure them; and a list of the tools you have, which the mill planner then uses. It is written from common shop practice and is in `src/shop/`.
 
@@ -38,7 +39,7 @@ From these it makes a release sheet with a fingerprint of the program, a draft s
 
 You can open your own files. They stay in the page's memory and are not stored or sent.
 
-**Plan a part** plans two made-up parts, writes their programs for Fanuc, Haas and LinuxCNC, and reads them back with a separate checker. It also has a library of 1,039 machines.
+**Plan a part** plans two made-up parts, writes their programs for Fanuc, Haas and LinuxCNC, and reads them back with a separate checker. It also has a library of 1,214 machines, a guide of 214 tools, holders and accessories, and tables of hydraulic ports and of what holds long parts.
 
 ## Run it
 
@@ -79,7 +80,7 @@ npm run test:page    # the page at four sizes, with files opened by hand, and wi
 
 - Tool lengths and work zeros as they really stand on the machine. It uses the sizes given on the page, and only checks saved offsets for being empty, copied or odd.
 - The layout of offset files on every control. It reads published forms of G10 and `#` lines and plain lists, and counts the lines it does not understand.
-- Turret, tailstock, guarding and vises. Holders are generic shapes from basic sizes, not any maker's model.
+- Turret, guarding and vises. Holders, the steady rest and the tailstock are generic shapes from basic sizes, not any maker's model.
 - Two turrets cutting at the same moment. Wait codes are compared and put on one clock, but the cuts are drawn one after the other.
 - Tilted planes and tilting heads, a table that turns two ways, and moves of the second spindle. They are named when they occur.
 - With a 3D model, it compares shape only. Tolerances, threads and finish are not in the model.
