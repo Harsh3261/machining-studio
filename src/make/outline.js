@@ -30,3 +30,8 @@ export function arcs(P, tol = 0.004) {
   while (i < n - 1) { let best = null, j = i + 3; if (j < n) { let step = 4, f = fits(i, j); if (f) { best = [j, f]; while (j < n - 1) { const t = Math.min(n - 1, j + step), g = fits(i, t); if (g) { j = t; best = [j, g]; step *= 2; } else if (step > 1) step >>= 1; else break; } } } if (best && best[1].turn > 0.1) { out.push({ ...P[best[0]], cx: best[1].x, cy: best[1].y, ccw: best[1].ccw }); i = best[0]; continue; }
     let k = i + 1; for (; k < n - 1; k++) { const a = P[i], b = P[k + 1], l = D(a, b); if (l < 1e-9) break; let ok = true; for (let m = i + 1; m <= k; m++) if (Math.abs((P[m].x - a.x) * (b.y - a.y) - (P[m].y - a.y) * (b.x - a.x)) / l > tol / 4) { ok = false; break; } if (!ok) break; } out.push({ ...P[k] }); i = k; } return out;
 }
+
+// fewer points, none further than tol from the line
+export function thin(A, tol = 0.02) { const far = (P, a, b) => { let w = -1, m = -1; const p = P[a], q = P[b], l = D(p, q); for (let i = a + 1; i < b; i++) { const e = l < 1e-9 ? D(P[i], p) : Math.abs((q.x - p.x) * (P[i].y - p.y) - (q.y - p.y) * (P[i].x - p.x)) / l; if (e > w) { w = e; m = i; } } return [w, m]; };
+  return A.map(P => { if (P.length < 8) return P; const R = ring(P); let m = 0; for (let i = 1; i < P.length; i++) if (D(P[i], P[0]) > D(P[m], P[0])) m = i; const keep = new Set([0, m, P.length]), todo = [[0, m], [m, P.length]]; while (todo.length) { const [a, b] = todo.pop(); if (b - a < 2) continue; const [w, k] = far(R, a, b); if (w > tol) { keep.add(k); todo.push([a, k], [k, b]); } } const L = [...keep].sort((a, b) => a - b).slice(0, -1).map(i => P[i]); return L.length > 2 ? L : P; });
+}
