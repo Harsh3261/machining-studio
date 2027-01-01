@@ -1,0 +1,99 @@
+{
+ "id": "base-1",
+ "form": 1,
+ "at": "2027-01-01T08:00:00.000Z",
+ "app": "part-studio",
+ "version": "56",
+ "kind": "part",
+ "key": "Two-sided base, made-up sample/base",
+ "sum": "nka5062103",
+ "name": "Two-sided base, made-up sample",
+ "partNo": "",
+ "project": "Two-sided base, made-up sample",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   80,
+   60,
+   30
+  ],
+  "size": [
+   80,
+   60,
+   30
+  ]
+ },
+ "volume": 110858.08894,
+ "area": 20173.90691,
+ "material": {
+  "name": "Steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 100,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    73,
+    30,
+    20
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Through"
+  },
+  {
+   "at": [
+    10,
+    8,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 7,
+   "through": true,
+   "depth": null,
+   "step": "Corner 0"
+  },
+  {
+   "at": [
+    10,
+    52,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 7,
+   "through": true,
+   "depth": null,
+   "step": "Corner 1"
+  }
+ ],
+ "outside": [],
+ "limits": []
+}

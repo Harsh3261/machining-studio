@@ -18,6 +18,8 @@ It follows jumps, loops, `#` values and called programs, two-spindle lathes, dri
 
 **A part from Part Studio.** Part Studio, at the same web address, can send a part over with one press. It lays the part down in the browser's own store and opens this page with `#part=<id>`. This page picks it up, shows the shape, name, number, material and size, and lists its holes, threads and sizes with limits. Once a program is opened, every face is measured, the limits are held against the finished sizes, and every threaded hole is looked for in the program: a STEP file alone cannot say that a thread is missing. When the part is changed or sent again in Part Studio, the page says so. Speeds and feeds are never filled in.
 
+**Make a program.** From the finished part, sent from Part Studio or opened as a STEP file, it writes a first draft for a lathe or a 3-axis mill: two set-ups, a tool list with starting speeds and feeds, and the G-code for Fanuc type and Haas controls. The checker that reads other people's programs then reads this one, cuts it and measures every face. What it does not make is listed: holes from the side, sloped and curved faces on a mill, and on a lathe everything that is not round. The code is in `src/make/`. Outlines are worked out with Clipper2 (Boost licence, `lib/clipper2-LICENSE.txt`).
+
 **Hold it against paper.** Each of these is optional and stays on the device:
 
 | Given | What comes back |

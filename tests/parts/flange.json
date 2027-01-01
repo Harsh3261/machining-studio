@@ -1,0 +1,147 @@
+{
+ "id": "flange-1",
+ "form": 1,
+ "at": "2027-01-01T08:00:00.000Z",
+ "app": "part-studio",
+ "version": "56",
+ "kind": "part",
+ "key": "Flange with bolt circle, made-up sample/flange",
+ "sum": "1ctrgjn2023",
+ "name": "Flange with bolt circle, made-up sample",
+ "partNo": "",
+ "project": "Flange with bolt circle, made-up sample",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -50,
+   0
+  ],
+  "max": [
+   50,
+   50,
+   33
+  ],
+  "size": [
+   100,
+   100,
+   33
+  ]
+ },
+ "volume": 110858.42716,
+ "area": 25780.30167,
+ "material": {
+  "name": "1018 steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 100,
+  "length": 33,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    38,
+    0,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 1"
+  },
+  {
+   "at": [
+    19,
+    32.909,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 2"
+  },
+  {
+   "at": [
+    -19,
+    32.909,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 3"
+  },
+  {
+   "at": [
+    -38,
+    0,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 4"
+  },
+  {
+   "at": [
+    -19,
+    -32.909,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 5"
+  },
+  {
+   "at": [
+    19,
+    -32.909,
+    12
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "step": "Bolt 6"
+  }
+ ],
+ "outside": [],
+ "limits": []
+}

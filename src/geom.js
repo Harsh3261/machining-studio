@@ -25,22 +25,22 @@ export function offsetPath(start, pieces, n, side) {
     const a = normal(tangent(from, s, 0), side), b = normal(tangent(from, s, 1), side);
     const p = { z: from.z + a.z * n, r: from.r + a.r * n }, q = { z: s.to.z + b.z * n, r: s.to.r + b.r * n };
     if (s.c) { const R = len(sub(from, s.c)), out = ((p.z - s.c.z) * (from.z - s.c.z) + (p.r - s.c.r) * (from.r - s.c.r)) / R; if (out <= 1e-6) throw new Error(`An arc of radius ${R.toFixed(3)} is too tight for a nose of ${n}`); }
-    O.push({ p, q, c: s.c, ccw: s.ccw, corner: from }); from = s.to;
+    O.push({ p, q, c: s.c, ccw: s.ccw, corner: from, full: !!s.c && len(sub(s.to, from)) < 1e-7 }); from = s.to;
   }
-  const way = [], first = O[0].p;
+  const way = [], first = O[0].p, arc = (a, to) => ({ to, c: a.c, ccw: a.ccw, ...(a.full ? { full: true } : {}) });
   for (let i = 0; i < O.length; i++) {
-    const a = O[i], b = O[i + 1]; if (!b) { way.push(a.c ? { to: a.q, c: a.c, ccw: a.ccw } : { to: a.q }); break; }
+    const a = O[i], b = O[i + 1]; if (!b) { way.push(a.c ? arc(a, a.q) : { to: a.q }); break; }
     const ta = tangent(a.p, a.c ? { to: a.q, c: a.c, ccw: a.ccw } : { to: a.q }, 1), tb = tangent(b.p, b.c ? { to: b.q, c: b.c, ccw: b.ccw } : { to: b.q }, 0), x = ta.z * tb.r - ta.r * tb.z;
-    if (len(sub(a.q, b.p)) < 1e-7) { way.push(a.c ? { to: a.q, c: a.c, ccw: a.ccw } : { to: a.q }); continue; } // smooth
+    if (len(sub(a.q, b.p)) < 1e-7) { way.push(a.c ? arc(a, a.q) : { to: a.q }); continue; } // smooth
     if (x * side > 0) { // turns away from the tool: roll round the corner
-      way.push(a.c ? { to: a.q, c: a.c, ccw: a.ccw } : { to: a.q }); way.push({ to: b.p, c: b.corner, ccw: x > 0 }); continue;
+      way.push(a.c ? arc(a, a.q) : { to: a.q }); way.push({ to: b.p, c: b.corner, ccw: x > 0 }); continue;
     }
     const da = sub(a.q, a.p), db = sub(b.q, b.p), Ra = a.c && len(sub(a.p, a.c)), Rb = b.c && len(sub(b.p, b.c));
     const M = a.c ? (b.c ? circleCircle(a.c, Ra, b.c, Rb) : lineCircle(b.p, db, a.c, Ra)) : (b.c ? lineCircle(a.p, da, b.c, Rb) : lineLine(a.p, da, b.p, db));
     if (!M.length) throw new Error('The nose does not fit into an inside corner'); M.sort((u, v) => len(sub(u, a.q)) + len(sub(u, b.p)) - len(sub(v, a.q)) - len(sub(v, b.p)));
-    way.push(a.c ? { to: M[0], c: a.c, ccw: a.ccw } : { to: M[0] }); b.p = M[0];
+    way.push(a.c ? arc(a, M[0]) : { to: M[0] }); b.p = M[0];
   }
-  return { start: first, pieces: way.filter((s, i) => len(sub(s.to, i ? way[i - 1].to : first)) > 1e-7) };
+  return { start: first, pieces: way.filter((s, i) => s.full || len(sub(s.to, i ? way[i - 1].to : first)) > 1e-7) };
 }
 // how high the path stands at z. pick: Math.max for an outside profile, Math.min for a bore
 export function heightAt(start, pieces, z, pick = Math.max) {

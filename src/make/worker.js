@@ -1,0 +1,20 @@
+// Plans a part, writes its programs, then reads them back and measures the result. Beside the page; nothing leaves the device.
+import { field, mesh } from '../film/model.js';
+import { readStep } from '../film/step.js';
+import { millPlan, millShare } from './mill.js';
+import { lathePlan, turnedShare } from './lathe.js';
+import { checkLathe, checkMill, verdict } from './check.js';
+import { cut } from './cut.js';
+let occt = null, hand = null; // the part in hand, coarse and fine
+async function open(key, bytes) {
+  if (hand?.key === key) return hand; if (!occt) { const { default: make } = await import('../../lib/occt-import-js.js'), url = new URL('../../lib/occt-import-js.wasm', import.meta.url).href; occt = await make({ locateFile: () => url }); }
+  const b = new Uint8Array(bytes), fine = occt.ReadStepFile(b, { linearUnit: 'millimeter', linearDeflectionType: 'absolute_value', linearDeflection: 0.003, angularDeflection: 0.1 }), rough = readStep(occt, b); if (!fine.success || !fine.meshes.length || !rough) throw Error('no solid'); return hand = { key, M: mesh(fine), N: mesh(rough), F: null };
+}
+self.onmessage = async ({ data: q }) => {
+  try {
+    const h = await open(q.key, q.bytes); if (q.do === 'look') { postMessage({ do: 'look', id: q.id, turned: turnedShare(h.M, null), flat: millShare(h.M) }); return; }
+    const o = { ...q.o, cut: (kind, x) => cut(q.o.material, kind, x) }, plan = q.kind === 'lathe' ? lathePlan(h.M, o) : millPlan(h.M, o); if (!plan) { postMessage({ do: 'failed', id: q.id, why: 'This part is not round about one axis, so the lathe planner cannot make it. Try a mill.' }); return; } postMessage({ do: 'planned', id: q.id });
+    h.F ||= field(h.N, 2.5e6); const in4 = v => (v / 25.4).toFixed(4), mm = v => String(+v.toFixed(3)), num = plan.inch ? in4 : mm, K = (q.kind === 'lathe' ? checkLathe : checkMill)(plan, h.F, h.N, { step: 0.05, num, size: v => num(v) + (plan.inch ? '"' : ' mm') }, q.small ? 1.5e6 : 3e6);
+    postMessage({ do: 'made', id: q.id, plan, checks: K.map(({ earlier, hits, loose, tally, lumps, total, rows, found }) => ({ earlier, hits, loose, tally, lumps, total, rows: rows.map(({ name, where, state, text, n }) => ({ name, where, state, text, n })), found: found.map(({ level, title, why }) => ({ level, title, why })) })), say: verdict(plan, K) });
+  } catch (e) { console.error(e); postMessage({ do: 'failed', id: q.id, why: /no solid/.test(e.message) ? 'The shape of this part could not be read.' : 'The program could not be made for this shape.', stack: e.stack }); }
+};

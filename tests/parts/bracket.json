@@ -1,0 +1,103 @@
+{
+ "id": "bracket-1",
+ "form": 1,
+ "at": "2027-01-01T08:00:00.000Z",
+ "app": "part-studio",
+ "version": "56",
+ "kind": "part",
+ "key": "Bracket with side holes, made-up sample/bracket",
+ "sum": "y0fm4w1994",
+ "name": "Bracket with side holes, made-up sample",
+ "partNo": "",
+ "project": "Bracket with side holes, made-up sample",
+ "drawnIn": "in",
+ "box": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   76.2,
+   50.8,
+   25.4
+  ],
+  "size": [
+   76.2,
+   50.8,
+   25.4
+  ]
+ },
+ "volume": 79845.54147,
+ "area": 15366.92312,
+ "material": {
+  "name": "Steel",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 86.74027,
+  "length": 25.4,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    12.7,
+    25.4,
+    25.4
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5.1054,
+   "through": false,
+   "depth": 17.78,
+   "thread": "1/4-20 UNC",
+   "threadDepth": 12.7,
+   "step": "Tapped"
+  },
+  {
+   "at": [
+    63.5,
+    25.4,
+    25.4
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 5.1054,
+   "through": false,
+   "depth": 17.78,
+   "thread": "1/4-20 UNC",
+   "threadDepth": 12.7,
+   "step": "Tapped 2"
+  },
+  {
+   "at": [
+    38.1,
+    0,
+    6.35
+   ],
+   "out": [
+    0,
+    -1,
+    0
+   ],
+   "d": 6.35,
+   "through": false,
+   "depth": 15.24,
+   "step": "Side"
+  }
+ ],
+ "outside": [],
+ "limits": []
+}

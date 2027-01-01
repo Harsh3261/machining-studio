@@ -1,0 +1,2 @@
+// what an earlier side measured is kept for the faces that this one leaves alone; faces told in the list of what comes out otherwise are left out. Changes the list in place
+export function settleFaces(faces, earlier, known) { const done = new Map(earlier), K = new Set(known); for (let i = faces.length - 1; i >= 0; i--) { const q = faces[i]; if (K.has(q.f)) faces.splice(i, 1); else if (q.k < 0 && done.has(q.f)) Object.assign(q, done.get(q.f)); } return faces; }
