@@ -15,7 +15,7 @@ export function alone(R) {
 // sizes left at the end, for a drawing or an inspection sheet
 export function made(R) {
   const L = []; if (R.kind === 'lathe') { for (const d of R.dias) L.push({ kind: 'dia', v: d.d, T: d.T, run: d.run, n: d.n, off: R.ops.find(o => o.key === d.key)?.off }); const F = R.faces || []; F.forEach((a, i) => { for (const b of F.slice(i + 1)) { const v = Math.abs(a.z - b.z); if (v > 0.2) L.push({ kind: 'len', v, T: b.T, run: b.run, n: b.n, off: b.off, from: [a.z, b.z] }); } }); }
-  else { const seen = new Set(); for (const h of R.holes) { const t = R.spec[h.T]; for (const [kind, v] of [['dia', t.d], ['len', -h.z]]) { if (!(v > 0.1) || h.kind === 'tap' && kind === 'dia') continue; const k = kind + v.toFixed(3) + h.T; if (seen.has(k)) continue; seen.add(k); L.push({ kind, v, T: h.T, run: 0, n: h.n, off: h.T, deep: kind === 'len' }); } } } return L;
+  else { const seen = new Set(); for (const h of R.holes) { const t = R.spec[h.T]; for (const [kind, v] of [['dia', t.d], ['len', -h.z]]) { if (!(v > 0.1) || h.kind === 'tap' && kind === 'dia') continue; const k = kind + v.toFixed(3) + h.T; if (seen.has(k)) continue; seen.add(k); L.push({ kind, v, T: h.T, run: 0, n: h.n, off: h.T, deep: kind === 'len' }); } } for (const b of R.bores || []) if (!L.some(m => m.kind === 'dia' && m.T === b.T && Math.abs(m.v - b.v) < 1e-3)) L.push({ kind: 'dia', v: b.v, T: b.T, run: 0, n: b.n, off: b.T, milled: true }); } return L;
 }
 // highest speed and the room used, for a machine that has been chosen. Speeds under G96 follow from the smallest diameter that is cut
 export function limits(R, m, say, num) {
