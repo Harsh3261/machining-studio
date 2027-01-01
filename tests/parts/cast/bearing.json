@@ -1,0 +1,520 @@
+{
+ "id": "gbuz12hu1lmydgbuz1",
+ "form": 1,
+ "at": "2027-01-01T20:34:57.037Z",
+ "app": "part-studio",
+ "version": "60.1",
+ "kind": "part",
+ "key": "Bearing housing, made-up sample/housing",
+ "sum": "1w4lp57658",
+ "name": "Bearing housing, machined",
+ "partNo": "",
+ "project": "Bearing housing, made-up sample",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -90,
+   -62,
+   0
+  ],
+  "max": [
+   90,
+   62,
+   70
+  ],
+  "size": [
+   180,
+   124,
+   70
+  ]
+ },
+ "volume": 582067.98347,
+ "area": 89261.66406,
+ "material": {
+  "name": "Grey cast iron",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 204.75968,
+  "length": 70,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 62,
+   "through": false,
+   "depth": 48,
+   "step": "Bearing seat",
+   "bottom": "flat",
+   "bottomChosen": false,
+   "fit": "H7",
+   "min": 62,
+   "max": 62.03
+  },
+  {
+   "at": [
+    0,
+    0,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 50,
+   "through": true,
+   "depth": null,
+   "step": "Shaft clearance"
+  },
+  {
+   "at": [
+    68,
+    40,
+    23
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 13,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 1"
+  },
+  {
+   "at": [
+    -68,
+    40,
+    23
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 13,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 2"
+  },
+  {
+   "at": [
+    -68,
+    -40,
+    23
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 13,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 3"
+  },
+  {
+   "at": [
+    68,
+    -40,
+    23
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 13,
+   "through": true,
+   "depth": null,
+   "step": "Bolt hole 4"
+  },
+  {
+   "at": [
+    27.2236,
+    27.2236,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 1",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    -27.2236,
+    27.2236,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 2",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    -27.2236,
+    -27.2236,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 3",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    27.2236,
+    -27.2236,
+    70
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.8,
+   "through": false,
+   "depth": 20,
+   "thread": "M8 × 1.25",
+   "threadDepth": 16,
+   "step": "Cover thread 4",
+   "pitch": 1.25,
+   "major": 8,
+   "series": "metric coarse",
+   "minor": {
+    "min": 6.647,
+    "max": 6.912
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    58,
+    43
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "d": 8.5,
+   "through": false,
+   "depth": 20,
+   "thread": "M10 × 1.5",
+   "threadDepth": 15,
+   "step": "Grease thread",
+   "pitch": 1.5,
+   "major": 10,
+   "series": "metric coarse",
+   "minor": {
+    "min": 8.376,
+    "max": 8.676
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  }
+ ],
+ "outside": [],
+ "limits": [
+  {
+   "step": "Bearing seat",
+   "size": "Diameter",
+   "value": 62,
+   "diameter": true,
+   "min": 62,
+   "max": 62.03,
+   "fit": "H7",
+   "where": [
+    {
+     "face": 36,
+     "kind": "cylinder",
+     "at": [
+      25.67271,
+      17.37562,
+      54
+     ],
+     "out": [
+      -0.828152,
+      -0.560504,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      46
+     ],
+     "length": 48,
+     "radius": 31,
+     "hollow": true,
+     "area": 9349.37974
+    }
+   ]
+  }
+ ],
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": {
+  "words": "General tolerances: ISO 2768-m",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "from": "notes",
+  "sheet": 2
+ },
+ "edges": null,
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-m",
+   "sheet": 2
+  },
+  {
+   "words": "All dimensions in mm",
+   "sheet": 2
+  },
+  {
+   "words": "M10 × 1.5 ↧ 15; Ø8.5 ↧ 20, FAR SIDE",
+   "sheet": 2,
+   "where": null,
+   "why": "No face is seen edge-on there"
+  }
+ ],
+ "chamfers": [],
+ "rounds": [
+  {
+   "step": "Cast round",
+   "radius": 5,
+   "inside": true,
+   "count": 1,
+   "where": [
+    {
+     "face": 2,
+     "kind": "torus",
+     "at": [
+      41.04489,
+      -24.11273,
+      19.33057
+     ],
+     "out": [
+      0.585683,
+      -0.344072,
+      0.733887
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      23
+     ],
+     "radius": 5,
+     "ring": 51,
+     "hollow": true,
+     "area": 1085.3371
+    }
+   ]
+  },
+  {
+   "step": "Base plate",
+   "radius": 18,
+   "inside": false,
+   "count": 4,
+   "where": [
+    {
+     "face": 9,
+     "kind": "cylinder",
+     "at": [
+      -88.97672,
+      -49.98255,
+      12
+     ],
+     "out": [
+      -0.943151,
+      -0.332364,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      -72,
+      -44,
+      9
+     ],
+     "length": 18,
+     "radius": 18,
+     "hollow": false,
+     "area": 508.93801
+    },
+    {
+     "face": 12,
+     "kind": "cylinder",
+     "at": [
+      -77.98255,
+      60.97672,
+      12
+     ],
+     "out": [
+      -0.332364,
+      0.943151,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      -72,
+      44,
+      9
+     ],
+     "length": 18,
+     "radius": 18,
+     "hollow": false,
+     "area": 508.93801
+    },
+    {
+     "face": 13,
+     "kind": "cylinder",
+     "at": [
+      77.98255,
+      -60.97672,
+      12
+     ],
+     "out": [
+      0.332364,
+      -0.943151,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      72,
+      -44,
+      9
+     ],
+     "length": 18,
+     "radius": 18,
+     "hollow": false,
+     "area": 508.93801
+    },
+    {
+     "face": 16,
+     "kind": "cylinder",
+     "at": [
+      88.97672,
+      49.98255,
+      12
+     ],
+     "out": [
+      0.943151,
+      0.332364,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      72,
+      44,
+      9
+     ],
+     "length": 18,
+     "radius": 18,
+     "hollow": false,
+     "area": 508.93801
+    }
+   ]
+  }
+ ],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": "osobaw285"
+}

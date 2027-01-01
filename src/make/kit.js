@@ -6,10 +6,10 @@ const long = (v, inch) => inch ? `${(up(v / I, 0.05)).toFixed(2)}"` : `${up(v, 1
 const GUIDE = { er16: 'h-er-collet-chuck', er20: 'h-er-collet-chuck', er25: 'h-er-collet-chuck', er32: 'h-er-collet-chuck', er40: 'h-er-collet-chuck', side: 'h-side-lock', shrink: 'h-shrink-fit-holder', hyd: 'h-hydraulic-chuck', arbor: 'h-shell-mill-arbor', keyless: 'h-drill-chuck' };
 
 // a milling machine's tool. held: what the check measured, { need, less, kind, shank }
-export function millKit(t, held, inch) {
+export function millKit(t, held, inch, deep = 0) {
   const s = held?.shank ?? shankOf(t), need = held?.need || 0, less = held?.less || 0, kind = guessHold(t), d = t.d, ratio = need / d, L = v => long(v, inch);
   if (t.kind === 'face') return { hk: 'arbor', out: Math.max(45, up(need + 2, 1)), hold: 'Face mill arbor', note: '', key: GUIDE.arbor };
-  if (/BORING HEAD/.test(t.name || '')) return { hk: kind, out: up(need + 2, 1), hold: 'Fine boring head on its own arbor', note: ratio > 4 ? 'A long bar: light cuts' : '', key: 'fineboring' };
+  if (/BORING HEAD/.test(t.name || '')) return { hk: kind, out: up(Math.max(need + 2, (deep || 0) + 5), 1), hold: 'Fine boring head on its own arbor', note: deep > 4 * d ? 'A long bar: light cuts' : '', key: 'fineboring' };
   const name = ER[kind] ? t.kind === 'end' && d < 5.99 ? `${MILL_HOLD[kind]}, collet for its shank` : `${MILL_HOLD[kind]}, ${collet(s, inch)} collet` : MILL_HOLD[kind]; let out = up(need + 2, 1), hold = name, hk = kind, note = '', warn = false, key = GUIDE[kind];
   if (t.kind === 'tap') { hold = `${MILL_HOLD[kind] || 'ER'} with a tap collet, square inside`; key = 'h-tap-collet'; }
   if (['drill', 'tap', 'ream', 'spot'].includes(t.kind)) { out = Math.max(out, up(Math.min(2.5 * d, 30), 1)); if (t.kind === 'drill' && ratio > 5) note = ratio > 10 ? `The hole is ${Math.round(ratio)} times as deep as the drill is wide: an extra long drill, started by a short one` : 'A long drill, not a stub drill'; if (t.kind === 'spot') { note = ''; } else if (need && less && need - less > 12 && ratio > 4 && need - less > 0.25 * need) { note = `${note ? note + '. ' : ''}With a slim holder or an extension ${L(less + 2)} is enough`; key = 'h-straight-shank-er-collet-extension'; } }
