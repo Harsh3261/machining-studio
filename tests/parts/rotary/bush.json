@@ -1,0 +1,148 @@
+{
+ "id": "gw5hl1b1tjmydgw5hl",
+ "form": 1,
+ "at": "2027-01-01T20:50:43.785Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Hydraulic rotary joint, three passages/bush",
+ "sum": "1jss1hb395",
+ "name": "Rotary joint, bush",
+ "partNo": "",
+ "project": "Hydraulic rotary joint, three passages",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -35,
+   -35,
+   0
+  ],
+  "max": [
+   35,
+   35,
+   20
+  ],
+  "size": [
+   70,
+   70,
+   20
+  ]
+ },
+ "volume": 20202.53516,
+ "area": 9949.93121,
+ "material": {
+  "name": "Bronze",
+  "density": null
+ },
+ "mass": null,
+ "bar": {
+  "d": 70,
+  "length": 20,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [],
+ "limits": [],
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [
+  {
+   "step": "Turned",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "d": 70,
+   "outside": true,
+   "where": [
+    {
+     "face": 1,
+     "kind": "cone",
+     "at": [
+      34.64888,
+      0.78781,
+      0.65783
+     ],
+     "out": [
+      0.706924,
+      0.016073,
+      -0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      0.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 306.55892
+    }
+   ]
+  },
+  {
+   "step": "Turned",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "d": 70,
+   "outside": true,
+   "where": [
+    {
+     "face": 3,
+     "kind": "cone",
+     "at": [
+      34.64888,
+      0.78781,
+      19.34217
+     ],
+     "out": [
+      0.706924,
+      0.016073,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      19.5
+     ],
+     "length": 1,
+     "angle": 90,
+     "hollow": false,
+     "area": 306.55892
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}
