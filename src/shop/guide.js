@@ -51,7 +51,7 @@ export const JOBS = [
 ];
 export const SHORT = { mill: 'Milling', hole: 'Holes', port: 'Ports', edge: 'Deburring', fine: 'Boring', turn: 'Lathe', hold: 'Holders', ext: 'Extensions', work: 'Work holding', set: 'Measuring' };
 // what opens a table instead of a tool
-export const TABLES = [{ k: 't-ports', g: 'port', name: 'Table of port sizes', what: 'SAE J1926, ISO 6149 and ISO 1179 ports: thread, seat, spot face and depths.', table: 'ports' }, { k: 't-codes', g: 'turn', name: 'How to read insert and holder codes', what: 'What CNMG 120408 or PCLNR 2525M12 means, letter by letter.', table: 'codes' }, { k: 't-ext', g: 'ext', name: 'When is an extension needed?', what: 'How far a tool may stand out, and what to do beyond that.', table: 'reach' }];
+export const TABLES = [{ k: 't-ports', g: 'port', name: 'Table of port sizes', what: 'SAE J1926, ISO 6149 and ISO 1179 ports: thread, seat, spot face and depths.', table: 'ports' }, { k: 't-codes', g: 'turn', name: 'How to read insert and holder codes', what: 'What CNMG 120408 or PCLNR 2525M12 means, letter by letter.', table: 'codes' }, { k: 't-ext', g: 'ext', name: 'When is an extension needed?', what: 'How far a tool may stand out, and what to do beyond that.', table: 'reach' }, { k: 't-long', g: 'work', name: 'Long parts: chuck, tailstock, steady rest', what: 'What holds a long part, which diameters steady rests take, and which lathes list one.', table: 'long' }];
 for (const t of TOOLS) Object.assign(t, EXTRA[t.k]); const KEYS = Object.keys(GROUPS);
 export const ALL = [...TABLES, ...TOOLS, ...MORE, ...HOLD].sort((a, b) => KEYS.indexOf(a.g) - KEYS.indexOf(b.g));
 export const by = k => ALL.find(t => t.k === k);
