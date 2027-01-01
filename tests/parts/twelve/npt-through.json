@@ -1,0 +1,98 @@
+{
+ "id": "6gay31f8dtmyd6gay3",
+ "form": 1,
+ "at": "2027-01-01T15:58:28.203Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/b9",
+ "sum": "5hwglh528",
+ "name": "b9",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -30,
+   0
+  ],
+  "max": [
+   50,
+   30,
+   30
+  ],
+  "size": [
+   100,
+   60,
+   30
+  ]
+ },
+ "volume": 177263.40265,
+ "area": 22425.53212,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1391.51771,
+ "bar": {
+  "d": 116.61904,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 11.3586,
+   "through": true,
+   "depth": null,
+   "thread": "NPT 1/4-18",
+   "threadDepth": 10.01945,
+   "step": "N",
+   "pitch": 1.41111,
+   "major": 13.6162,
+   "series": "NPT",
+   "tapered": true,
+   "handTight": 5.78612
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

@@ -1,0 +1,177 @@
+{
+ "id": "6ghg2mfnmmyd6ghg2",
+ "form": 1,
+ "at": "2027-01-01T15:58:36.626Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/p1",
+ "sum": "agkoil1470",
+ "name": "p1",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -15,
+   -15,
+   0
+  ],
+  "max": [
+   15,
+   15,
+   70
+  ],
+  "size": [
+   30,
+   30,
+   70
+  ]
+ },
+ "volume": 19079.28488,
+ "area": 5325.02828,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 149.77239,
+ "bar": {
+  "d": 30,
+  "length": 70,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "M16 × 2",
+   "d": 16,
+   "at": [
+    0,
+    0,
+    70
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "length": 25,
+   "free": "start",
+   "step": "Thr",
+   "pitch": 2,
+   "major": 16,
+   "series": "metric coarse"
+  }
+ ],
+ "limits": [
+  {
+   "step": "Shank",
+   "size": "Diameter",
+   "value": 16,
+   "diameter": true,
+   "min": 15.989,
+   "max": 16,
+   "fit": "h6",
+   "where": [
+    {
+     "face": 0,
+     "kind": "cylinder",
+     "at": [
+      4.11469,
+      6.86071,
+      49
+     ],
+     "out": [
+      0.514336,
+      0.857589,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      39.25
+     ],
+     "length": 58.5,
+     "radius": 8,
+     "hollow": false,
+     "area": 2940.53072
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [
+  {
+   "step": "Tip",
+   "size": 1.5,
+   "angle": 45,
+   "legs": [
+    1.5,
+    1.5
+   ],
+   "d": 16,
+   "outside": true,
+   "where": [
+    {
+     "face": 1,
+     "kind": "cone",
+     "at": [
+      7.45189,
+      0.73813,
+      69.01164
+     ],
+     "out": [
+      0.703663,
+      0.0697,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      69.25
+     ],
+     "length": 1.5,
+     "angle": 90,
+     "hollow": false,
+     "area": 96.6327
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

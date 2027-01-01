@@ -1,0 +1,228 @@
+{
+ "id": "6gai319yk0myd6gai3",
+ "form": 1,
+ "at": "2027-01-01T15:58:27.627Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/b3",
+ "sum": "fnslbw1152",
+ "name": "b3",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -30,
+   0
+  ],
+  "max": [
+   50,
+   30,
+   30
+  ],
+  "size": [
+   100,
+   60,
+   30
+  ]
+ },
+ "volume": 170475.22204,
+ "area": 22737.47977,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1338.23049,
+ "bar": {
+  "d": 116.61904,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 20,
+   "through": true,
+   "depth": null,
+   "step": "Bore"
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [
+  {
+   "step": "Rim",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "from": [
+    -50,
+    -30,
+    30
+   ],
+   "to": [
+    50,
+    -30,
+    30
+   ],
+   "where": [
+    {
+     "face": 2,
+     "kind": "plane",
+     "at": [
+      -16.66667,
+      -29.66667,
+      29.33333
+     ],
+     "out": [
+      0,
+      -0.707107,
+      0.707107
+     ],
+     "area": 141.42136
+    }
+   ],
+   "between": [
+    {
+     "face": 0,
+     "kind": "plane",
+     "at": [
+      -16.66667,
+      -30,
+      9.66667
+     ],
+     "out": [
+      0,
+      -1,
+      0
+     ],
+     "area": 2900
+    },
+    {
+     "face": 7,
+     "kind": "plane",
+     "at": [
+      -22.16808,
+      -13.41747,
+      30
+     ],
+     "out": [
+      0,
+      0,
+      1
+     ],
+     "area": 5485.84073
+    }
+   ]
+  },
+  {
+   "step": "Rim",
+   "size": 1,
+   "angle": 45,
+   "legs": [
+    1,
+    1
+   ],
+   "from": [
+    50,
+    30,
+    30
+   ],
+   "to": [
+    -50,
+    30,
+    30
+   ],
+   "where": [
+    {
+     "face": 6,
+     "kind": "plane",
+     "at": [
+      16.66667,
+      29.33333,
+      29.66667
+     ],
+     "out": [
+      0,
+      0.707107,
+      0.707107
+     ],
+     "area": 141.42136
+    }
+   ],
+   "between": [
+    {
+     "face": 5,
+     "kind": "plane",
+     "at": [
+      16.66667,
+      30,
+      9.66667
+     ],
+     "out": [
+      0,
+      1,
+      0
+     ],
+     "area": 2900
+    },
+    {
+     "face": 7,
+     "kind": "plane",
+     "at": [
+      -22.16808,
+      -13.41747,
+      30
+     ],
+     "out": [
+      0,
+      0,
+      1
+     ],
+     "area": 5485.84073
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

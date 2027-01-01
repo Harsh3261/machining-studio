@@ -1,0 +1,150 @@
+{
+ "id": "6gan01an52myd6gan0",
+ "form": 1,
+ "at": "2027-01-01T15:58:27.804Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/b4",
+ "sum": "14slfdq830",
+ "name": "b4",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -30,
+   0
+  ],
+  "max": [
+   50,
+   30,
+   30
+  ],
+  "size": [
+   100,
+   60,
+   30
+  ]
+ },
+ "volume": 168219.02755,
+ "area": 23642.03522,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1320.51937,
+ "bar": {
+  "d": 116.61904,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 20,
+   "through": true,
+   "depth": null,
+   "step": "Bore"
+  },
+  {
+   "at": [
+    -40,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 10,
+   "through": true,
+   "depth": null,
+   "step": "Dowel",
+   "fit": "H7",
+   "min": 10,
+   "max": 10.015
+  }
+ ],
+ "outside": [],
+ "limits": [
+  {
+   "step": "Dowel",
+   "size": "Diameter",
+   "value": 10,
+   "diameter": true,
+   "min": 10,
+   "max": 10.015,
+   "fit": "H7",
+   "where": [
+    {
+     "face": 6,
+     "kind": "cylinder",
+     "at": [
+      -37.14921,
+      4.10768,
+      10
+     ],
+     "out": [
+      -0.570157,
+      -0.821535,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      -40,
+      0,
+      15
+     ],
+     "length": 30,
+     "radius": 5,
+     "hollow": true,
+     "area": 942.4778
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

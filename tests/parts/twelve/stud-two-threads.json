@@ -1,0 +1,115 @@
+{
+ "id": "6q7kb1xa7qmyd6q7kb",
+ "form": 1,
+ "at": "2027-01-01T16:06:10.379Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Hand over/two",
+ "sum": "u7g1qg917",
+ "name": "Stud",
+ "partNo": "",
+ "project": "Hand over",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -10,
+   -10,
+   0
+  ],
+  "max": [
+   10,
+   10,
+   120
+  ],
+  "size": [
+   20,
+   20,
+   120
+  ]
+ },
+ "volume": 37699.11184,
+ "area": 8168.1409,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 295.93803,
+ "bar": {
+  "d": 20,
+  "length": 120,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "M20 × 2.5",
+   "d": 20,
+   "at": [
+    0,
+    0,
+    120
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "length": 30,
+   "free": "start",
+   "step": "Up",
+   "pitch": 2.5,
+   "major": 20,
+   "series": "metric coarse"
+  },
+  {
+   "thread": "M20 × 2.5",
+   "d": 20,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "along": [
+    0,
+    0,
+    1
+   ],
+   "length": 30,
+   "free": "start",
+   "step": "Up",
+   "pitch": 2.5,
+   "major": 20,
+   "series": "metric coarse"
+  }
+ ],
+ "limits": [],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

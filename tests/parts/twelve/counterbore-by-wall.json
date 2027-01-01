@@ -1,0 +1,208 @@
+{
+ "id": "6g0er2m37emyd6g0er",
+ "form": 1,
+ "at": "2027-01-01T15:58:14.547Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/brk",
+ "sum": "1ey0x341493",
+ "name": "Angle bracket",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -25,
+   0
+  ],
+  "max": [
+   50,
+   25,
+   60
+  ],
+  "size": [
+   100,
+   50,
+   60
+  ]
+ },
+ "volume": 103531.97168,
+ "area": 21717.15829,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 812.72598,
+ "bar": {
+  "d": 78.1025,
+  "length": 100,
+  "axis": [
+   1,
+   0,
+   0
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    20,
+    -12,
+    15
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "counterbore": {
+    "d": 15,
+    "depth": 8.6
+   },
+   "step": "Base holes"
+  },
+  {
+   "at": [
+    20,
+    12,
+    15
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 9,
+   "through": true,
+   "depth": null,
+   "counterbore": {
+    "d": 15,
+    "depth": 8.6
+   },
+   "step": "Base holes"
+  },
+  {
+   "at": [
+    -35,
+    0,
+    40
+   ],
+   "out": [
+    1,
+    0,
+    0
+   ],
+   "d": 10.2,
+   "through": true,
+   "depth": null,
+   "thread": "M12 × 1.75",
+   "threadDepth": null,
+   "step": "Side tap",
+   "pitch": 1.75,
+   "major": 12,
+   "series": "metric coarse",
+   "minor": {
+    "min": 10.106,
+    "max": 10.441
+   }
+  },
+  {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "d": 4.2,
+   "through": false,
+   "depth": 10,
+   "thread": "M5 × 0.8",
+   "threadDepth": 8,
+   "step": "Under",
+   "pitch": 0.8,
+   "major": 5,
+   "series": "metric coarse",
+   "minor": {
+    "min": 4.134,
+    "max": 4.334
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  }
+ ],
+ "patterns": [
+  {
+   "step": "Base holes",
+   "pattern": "Two",
+   "holes": [
+    0,
+    1
+   ],
+   "row": {
+    "step": 24,
+    "along": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "drawing": {
+  "sheets": 1,
+  "names": [
+   "Bracket"
+  ],
+  "say": "One sheet shows this part"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": {
+  "words": "General tolerances: ISO 2768-mK",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "shape": "K",
+  "from": "notes",
+  "sheet": 1
+ },
+ "edges": {
+  "words": "Break sharp edges 0.3",
+  "size": 0.3,
+  "from": "notes",
+  "sheet": 1
+ },
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-mK",
+   "sheet": 1
+  },
+  {
+   "words": "Break sharp edges 0.3",
+   "sheet": 1
+  }
+ ],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": "1mu1zyt96"
+}

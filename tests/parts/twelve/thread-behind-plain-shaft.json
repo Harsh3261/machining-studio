@@ -1,0 +1,574 @@
+{
+ "id": "6fmisbrk5myd6fmis",
+ "form": 1,
+ "at": "2027-01-01T15:57:56.548Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/shaft",
+ "sum": "k1vof82597",
+ "name": "Output shaft",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -25,
+   -25,
+   0
+  ],
+  "max": [
+   25,
+   25,
+   155
+  ],
+  "size": [
+   50,
+   50,
+   155
+  ]
+ },
+ "volume": 137125.86318,
+ "area": 20012.82861,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1076.43803,
+ "bar": {
+  "d": 50,
+  "length": 155,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "M24 × 2",
+   "d": 24,
+   "at": [
+    0,
+    0,
+    8
+   ],
+   "along": [
+    0,
+    0,
+    1
+   ],
+   "length": 22,
+   "free": null,
+   "plain": 8,
+   "step": "Nut thread",
+   "pitch": 2,
+   "major": 24,
+   "series": "metric fine"
+  }
+ ],
+ "limits": [
+  {
+   "step": "Seat A",
+   "size": "Diameter",
+   "value": 35,
+   "diameter": true,
+   "min": 35.002,
+   "max": 35.018,
+   "fit": "k6",
+   "where": [
+    {
+     "face": 13,
+     "kind": "cylinder",
+     "at": [
+      14.41445,
+      9.92339,
+      50
+     ],
+     "out": [
+      0.823683,
+      0.567051,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      45
+     ],
+     "length": 30,
+     "radius": 17.5,
+     "hollow": false,
+     "area": 3298.67229
+    }
+   ]
+  },
+  {
+   "step": "Seat B",
+   "size": "Diameter",
+   "value": 35,
+   "diameter": true,
+   "min": 35.002,
+   "max": 35.018,
+   "fit": "k6",
+   "where": [
+    {
+     "face": 8,
+     "kind": "cylinder",
+     "at": [
+      14.41445,
+      9.92339,
+      100
+     ],
+     "out": [
+      0.823683,
+      0.567051,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      95
+     ],
+     "length": 30,
+     "radius": 17.5,
+     "hollow": false,
+     "area": 3298.67229
+    }
+   ]
+  },
+  {
+   "step": "Drive end",
+   "size": "Diameter",
+   "value": 28,
+   "diameter": true,
+   "min": 27.987,
+   "max": 28,
+   "fit": "h6",
+   "where": [
+    {
+     "face": 0,
+     "kind": "cylinder",
+     "at": [
+      13.99227,
+      0.46516,
+      139
+     ],
+     "out": [
+      0.999448,
+      0.033226,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      131.75
+     ],
+     "length": 43.5,
+     "radius": 14,
+     "hollow": false,
+     "area": 3566.84233
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 1,
+  "names": [
+   "Output shaft"
+  ],
+  "say": "One sheet shows this part"
+ },
+ "finish": {
+  "general": {
+   "param": "Ra",
+   "value": 3.2,
+   "unit": "µm",
+   "um": 3.2,
+   "words": "Ra 3.2",
+   "from": "general finish sign",
+   "sheet": 1
+  },
+  "marks": [
+   {
+    "param": "Ra",
+    "value": 0.8,
+    "unit": "µm",
+    "um": 0.8,
+    "cut": true,
+    "method": "ground",
+    "leave": 0.2,
+    "words": "Ra 0.8",
+    "sheet": 1,
+    "of": "face",
+    "where": [
+     {
+      "face": 13,
+      "kind": "cylinder",
+      "at": [
+       14.41445,
+       9.92339,
+       50
+      ],
+      "out": [
+       0.823683,
+       0.567051,
+       0
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "middle": [
+       0,
+       0,
+       45
+      ],
+      "length": 30,
+      "radius": 17.5,
+      "hollow": false,
+      "area": 3298.67229
+     }
+    ]
+   },
+   {
+    "param": "Ra",
+    "value": 0.8,
+    "unit": "µm",
+    "um": 0.8,
+    "cut": true,
+    "words": "Ra 0.8",
+    "sheet": 1,
+    "of": "face",
+    "where": [
+     {
+      "face": 8,
+      "kind": "cylinder",
+      "at": [
+       14.41445,
+       9.92339,
+       100
+      ],
+      "out": [
+       0.823683,
+       0.567051,
+       0
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "middle": [
+       0,
+       0,
+       95
+      ],
+      "length": 30,
+      "radius": 17.5,
+      "hollow": false,
+      "area": 3298.67229
+     }
+    ]
+   }
+  ]
+ },
+ "geometry": [
+  {
+   "kind": "circular runout",
+   "sign": "↗",
+   "value": 0.01,
+   "datums": [
+    {
+     "letter": "A"
+    }
+   ],
+   "words": "↗ | 0.01 | A",
+   "sheet": 1,
+   "of": "face",
+   "where": [
+    {
+     "face": 8,
+     "kind": "cylinder",
+     "at": [
+      14.41445,
+      9.92339,
+      100
+     ],
+     "out": [
+      0.823683,
+      0.567051,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      95
+     ],
+     "length": 30,
+     "radius": 17.5,
+     "hollow": false,
+     "area": 3298.67229
+    }
+   ]
+  }
+ ],
+ "datums": [
+  {
+   "letter": "A",
+   "sheet": 1,
+   "of": "axis",
+   "where": [
+    {
+     "face": 13,
+     "kind": "cylinder",
+     "at": [
+      14.41445,
+      9.92339,
+      50
+     ],
+     "out": [
+      0.823683,
+      0.567051,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      45
+     ],
+     "length": 30,
+     "radius": 17.5,
+     "hollow": false,
+     "area": 3298.67229
+    }
+   ]
+  }
+ ],
+ "general": {
+  "words": "General tolerances: ISO 2768-mK",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "shape": "K",
+  "from": "notes",
+  "sheet": 1
+ },
+ "edges": {
+  "words": "Break sharp edges 0.3",
+  "size": 0.3,
+  "from": "notes",
+  "sheet": 1
+ },
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-mK",
+   "sheet": 1
+  },
+  {
+   "words": "Break sharp edges 0.3",
+   "sheet": 1
+  }
+ ],
+ "chamfers": [
+  {
+   "step": "Ends",
+   "size": 1.5,
+   "angle": 45,
+   "legs": [
+    1.5,
+    1.5
+   ],
+   "d": 28,
+   "outside": true,
+   "where": [
+    {
+     "face": 1,
+     "kind": "cone",
+     "at": [
+      -11.62157,
+      6.84419,
+      154.01282
+     ],
+     "out": [
+      -0.609297,
+      0.358828,
+      0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      154.25
+     ],
+     "length": 1.5,
+     "angle": 90,
+     "hollow": false,
+     "area": 176.6046
+    }
+   ]
+  },
+  {
+   "step": "Ends",
+   "size": 1.5,
+   "angle": 45,
+   "legs": [
+    1.5,
+    1.5
+   ],
+   "d": 24,
+   "outside": true,
+   "where": [
+    {
+     "face": 16,
+     "kind": "cone",
+     "at": [
+      -1.39995,
+      11.40221,
+      0.98783
+     ],
+     "out": [
+      -0.086171,
+      0.701837,
+      -0.707107
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      0.75
+     ],
+     "length": 1.5,
+     "angle": 90,
+     "hollow": false,
+     "area": 149.9473
+    }
+   ]
+  }
+ ],
+ "rounds": [],
+ "keyways": [
+  {
+   "step": "Keyway",
+   "on": "shaft",
+   "d": 28,
+   "width": 8,
+   "depth": 4,
+   "length": 32,
+   "ends": [
+    "square",
+    "square"
+   ],
+   "middle": [
+    0,
+    14,
+    132
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "where": [
+    {
+     "face": 9,
+     "kind": "plane",
+     "at": [
+      -1.33333,
+      10,
+      126.66667
+     ],
+     "out": [
+      0,
+      1,
+      0
+     ],
+     "area": 256
+    }
+   ],
+   "walls": [
+    {
+     "face": 4,
+     "kind": "plane",
+     "at": [
+      -4,
+      12.27761,
+      126.66667
+     ],
+     "out": [
+      1,
+      0,
+      0
+     ],
+     "area": 109.32505
+    },
+    {
+     "face": 6,
+     "kind": "plane",
+     "at": [
+      4,
+      11.1388,
+      126.66667
+     ],
+     "out": [
+      -1,
+      0,
+      0
+     ],
+     "area": 109.32505
+    }
+   ]
+  }
+ ],
+ "flats": [],
+ "loose": [],
+ "warnings": [
+  {
+   "step": "Nut thread",
+   "words": "8 mm of plain shaft stand between the end of the shaft and the thread M24 × 2. If the thread belongs at the end, tick Start from the other end in its step"
+  }
+ ],
+ "drawn": "j3kfpm548"
+}
