@@ -1,0 +1,118 @@
+{
+ "id": "6fx2n1trr6myd6fx2n",
+ "form": 1,
+ "at": "2027-01-01T15:58:10.223Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/plug",
+ "sum": "lfd6e71568",
+ "name": "Pipe plug",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -15.588,
+   -13.4996,
+   0
+  ],
+  "max": [
+   15.588,
+   13.4996,
+   26
+  ],
+  "size": [
+   31.176,
+   26.99921,
+   26
+  ]
+ },
+ "volume": 12403.83467,
+ "area": 3306.576,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 97.3701,
+ "bar": {
+  "d": 31.176,
+  "length": 26,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [],
+ "outside": [
+  {
+   "thread": "G1/2",
+   "d": 20.955,
+   "at": [
+    0,
+    0,
+    26
+   ],
+   "along": [
+    0,
+    0,
+    -1
+   ],
+   "length": 14,
+   "free": "start",
+   "step": "BSP",
+   "pitch": 1.814,
+   "major": 20.955,
+   "series": "G"
+  }
+ ],
+ "limits": [],
+ "drawing": {
+  "sheets": 1,
+  "names": [
+   "Plug"
+  ],
+  "say": "One sheet shows this part"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": {
+  "words": "General tolerances: ISO 2768-mK",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "shape": "K",
+  "from": "notes",
+  "sheet": 1
+ },
+ "edges": {
+  "words": "Break sharp edges 0.3",
+  "size": 0.3,
+  "from": "notes",
+  "sheet": 1
+ },
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-mK",
+   "sheet": 1
+  },
+  {
+   "words": "Break sharp edges 0.3",
+   "sheet": 1
+  }
+ ],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": "1mu1zyt96"
+}

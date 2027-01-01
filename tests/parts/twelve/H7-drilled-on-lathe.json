@@ -1,0 +1,227 @@
+{
+ "id": "6ghv7paj9myd6ghv7",
+ "form": 1,
+ "at": "2027-01-01T15:58:37.171Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/p4",
+ "sum": "9ifhlc720",
+ "name": "p4",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -20,
+   -20,
+   0
+  ],
+  "max": [
+   20,
+   20,
+   50
+  ],
+  "size": [
+   40,
+   40,
+   50
+  ]
+ },
+ "volume": 56060.17108,
+ "area": 10587.39237,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 440.07234,
+ "bar": {
+  "d": 40,
+  "length": 50,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 16,
+   "through": false,
+   "depth": 30,
+   "step": "Hb",
+   "bottom": "flat",
+   "bottomChosen": false,
+   "fit": "H7",
+   "min": 16,
+   "max": 16.018
+  }
+ ],
+ "outside": [],
+ "limits": [
+  {
+   "step": "Hb",
+   "size": "Diameter",
+   "value": 16,
+   "diameter": true,
+   "min": 16,
+   "max": 16.018,
+   "fit": "H7",
+   "where": [
+    {
+     "face": 6,
+     "kind": "cylinder",
+     "at": [
+      3.88421,
+      6.99378,
+      30
+     ],
+     "out": [
+      -0.485526,
+      -0.874222,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      35
+     ],
+     "length": 30,
+     "radius": 8,
+     "hollow": true,
+     "area": 1507.96447
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [
+  {
+   "step": "K",
+   "on": "shaft",
+   "d": 40,
+   "width": 6,
+   "depth": 8,
+   "length": 21.16601,
+   "ends": [
+    "cutter",
+    "cutter"
+   ],
+   "disc": 22,
+   "middle": [
+    0,
+    20,
+    25
+   ],
+   "along": [
+    0,
+    0,
+    1
+   ],
+   "out": [
+    0,
+    1,
+    0
+   ],
+   "where": [
+    {
+     "face": 3,
+     "kind": "cylinder",
+     "at": [
+      -1,
+      18.10763,
+      34.85214
+     ],
+     "out": [
+      0,
+      0.444761,
+      -0.895649
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "middle": [
+      0,
+      23,
+      25
+     ],
+     "length": 6,
+     "radius": 11,
+     "hollow": true,
+     "area": 169.94281
+    }
+   ],
+   "walls": [
+    {
+     "face": 4,
+     "kind": "plane",
+     "at": [
+      3,
+      16.75397,
+      20.9866
+     ],
+     "out": [
+      -1,
+      0,
+      0
+     ],
+     "area": 120.11938
+    },
+    {
+     "face": 5,
+     "kind": "plane",
+     "at": [
+      -3,
+      16.75397,
+      20.9866
+     ],
+     "out": [
+      1,
+      0,
+      0
+     ],
+     "area": 120.11938
+    }
+   ]
+  }
+ ],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

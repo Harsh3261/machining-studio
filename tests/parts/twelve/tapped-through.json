@@ -1,0 +1,100 @@
+{
+ "id": "6gapz1bf5umyd6gapz",
+ "form": 1,
+ "at": "2027-01-01T15:58:27.911Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/b5",
+ "sum": "ofcrn522",
+ "name": "b5",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -30,
+   0
+  ],
+  "max": [
+   50,
+   30,
+   30
+  ],
+  "size": [
+   100,
+   60,
+   30
+  ]
+ },
+ "volume": 178297.64948,
+ "area": 22287.61609,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1399.63655,
+ "bar": {
+  "d": 116.61904,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    -25,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 8.5,
+   "through": true,
+   "depth": null,
+   "thread": "M10 × 1.5",
+   "threadDepth": null,
+   "step": "T",
+   "pitch": 1.5,
+   "major": 10,
+   "series": "metric coarse",
+   "minor": {
+    "min": 8.376,
+    "max": 8.676
+   }
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

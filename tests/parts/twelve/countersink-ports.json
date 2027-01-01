@@ -1,0 +1,247 @@
+{
+ "id": "6fu831dpy4myd6fu83",
+ "form": 1,
+ "at": "2027-01-01T15:58:06.531Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/val",
+ "sum": "drle281948",
+ "name": "Valve block",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -40,
+   -30,
+   0
+  ],
+  "max": [
+   40,
+   30,
+   50
+  ],
+  "size": [
+   80,
+   60,
+   50
+  ]
+ },
+ "volume": 227879.51547,
+ "area": 28562.89992,
+ "material": {
+  "name": "6061-T6",
+  "density": 2.7,
+  "family": "Aluminium",
+  "yield": 241,
+  "strength": 290,
+  "state": "T6 / T651 — sheet 0.021–0.249 in band"
+ },
+ "mass": 615.27469,
+ "bar": {
+  "d": 78.1025,
+  "length": 80,
+  "axis": [
+   1,
+   0,
+   0
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    -20,
+    0,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 11.3586,
+   "through": false,
+   "depth": 25,
+   "thread": "NPT 1/4-18",
+   "threadDepth": 10.01945,
+   "step": "Port NPT",
+   "pitch": 1.41111,
+   "major": 13.6162,
+   "series": "NPT",
+   "bottom": "flat",
+   "tapered": true,
+   "handTight": 5.78612,
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    20,
+    0,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 11.8,
+   "through": false,
+   "depth": 20,
+   "thread": "G1/4",
+   "threadDepth": 14,
+   "step": "Port BSP",
+   "pitch": 1.337,
+   "major": 13.157,
+   "series": "G",
+   "minor": {
+    "min": 11.445,
+    "max": 11.89
+   },
+   "bottom": "flat",
+   "bottomChosen": false
+  },
+  {
+   "at": [
+    0,
+    18,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 11.5087,
+   "through": false,
+   "depth": 13.8938,
+   "thread": "SAE -5 port, SAE J1926-1, 1/2-20 UNF",
+   "threadDepth": 11.5316,
+   "step": "SAE port",
+   "pitch": 1.27,
+   "major": 12.7,
+   "series": "UNF",
+   "minor": {
+    "min": 11.3284,
+    "max": 11.6078
+   },
+   "drill": "29/64",
+   "port": "SAE -5",
+   "seat": {
+    "d": 13.97,
+    "angle": 24,
+    "depth": 2.3622
+   },
+   "bottom": "point",
+   "point": 118
+  },
+  {
+   "at": [
+    0,
+    -18,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 8.5,
+   "through": true,
+   "depth": null,
+   "thread": "M10 × 1.5",
+   "threadDepth": null,
+   "step": "Through tap",
+   "pitch": 1.5,
+   "major": 10,
+   "series": "metric coarse",
+   "minor": {
+    "min": 8.376,
+    "max": 8.676
+   }
+  },
+  {
+   "at": [
+    -32,
+    -22,
+    50
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 6.6,
+   "through": true,
+   "depth": null,
+   "countersink": {
+    "d": 13,
+    "angle": 90
+   },
+   "step": "Sink"
+  },
+  {
+   "at": [
+    40,
+    0,
+    25
+   ],
+   "out": [
+    1,
+    0,
+    0
+   ],
+   "d": 8,
+   "through": false,
+   "depth": 30,
+   "step": "Side",
+   "bottom": "flat",
+   "bottomChosen": false
+  }
+ ],
+ "outside": [],
+ "limits": [],
+ "drawing": {
+  "sheets": 1,
+  "names": [
+   "Valve block"
+  ],
+  "say": "One sheet shows this part"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": {
+  "words": "General tolerances: ISO 2768-mK",
+  "standard": "ISO 2768",
+  "sizes": "m",
+  "shape": "K",
+  "from": "notes",
+  "sheet": 1
+ },
+ "edges": {
+  "words": "Break sharp edges 0.3",
+  "size": 0.3,
+  "from": "notes",
+  "sheet": 1
+ },
+ "notes": [
+  {
+   "words": "General tolerances: ISO 2768-mK",
+   "sheet": 1
+  },
+  {
+   "words": "Break sharp edges 0.3",
+   "sheet": 1
+  }
+ ],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": "1mu1zyt96"
+}

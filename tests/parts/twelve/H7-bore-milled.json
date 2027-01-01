@@ -1,0 +1,194 @@
+{
+ "id": "6gb3s1hjasmyd6gb3s",
+ "form": 1,
+ "at": "2027-01-01T15:58:28.408Z",
+ "app": "part-studio",
+ "version": "60",
+ "kind": "part",
+ "key": "Shop/b11",
+ "sum": "rmp2di860",
+ "name": "b11",
+ "partNo": "",
+ "project": "Shop",
+ "drawnIn": "mm",
+ "box": {
+  "min": [
+   -50,
+   -30,
+   0
+  ],
+  "max": [
+   50,
+   30,
+   30
+  ],
+  "size": [
+   100,
+   60,
+   30
+  ]
+ },
+ "volume": 158927.76728,
+ "area": 24080.2874,
+ "material": {
+  "name": "AISI 1045",
+  "density": 7.85,
+  "family": "Steel",
+  "yield": 531,
+  "strength": 628,
+  "state": "Cold drawn"
+ },
+ "mass": 1247.58297,
+ "bar": {
+  "d": 116.61904,
+  "length": 30,
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "holes": [
+  {
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 19,
+   "through": true,
+   "depth": null,
+   "step": "Seat",
+   "fit": "H7",
+   "min": 19,
+   "max": 19.021
+  },
+  {
+   "at": [
+    30,
+    0,
+    30
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ],
+   "d": 40,
+   "through": false,
+   "depth": 10,
+   "step": "S2",
+   "bottom": "flat",
+   "bottomChosen": false,
+   "fit": "H8",
+   "min": 40,
+   "max": 40.039
+  }
+ ],
+ "outside": [],
+ "limits": [
+  {
+   "step": "Seat",
+   "size": "Diameter",
+   "value": 19,
+   "diameter": true,
+   "min": 19,
+   "max": 19.021,
+   "fit": "H7",
+   "where": [
+    {
+     "face": 6,
+     "kind": "cylinder",
+     "at": [
+      4.61249,
+      8.30511,
+      10
+     ],
+     "out": [
+      -0.485526,
+      -0.874222,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      0,
+      0,
+      15
+     ],
+     "length": 30,
+     "radius": 9.5,
+     "hollow": true,
+     "area": 1790.70781
+    }
+   ]
+  },
+  {
+   "step": "S2",
+   "size": "Diameter",
+   "value": 40,
+   "diameter": true,
+   "min": 40,
+   "max": 40.039,
+   "fit": "H8",
+   "where": [
+    {
+     "face": 7,
+     "kind": "cylinder",
+     "at": [
+      38.6965,
+      18.0103,
+      23.33333
+     ],
+     "out": [
+      -0.434825,
+      -0.900515,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "middle": [
+      30,
+      0,
+      25
+     ],
+     "length": 10,
+     "radius": 20,
+     "hollow": true,
+     "area": 1256.63706
+    }
+   ]
+  }
+ ],
+ "drawing": {
+  "sheets": 0,
+  "names": [],
+  "say": "There is no drawing of this part. Its finish and its tolerances of shape are not known"
+ },
+ "finish": {
+  "general": null,
+  "marks": []
+ },
+ "geometry": [],
+ "datums": [],
+ "general": null,
+ "edges": null,
+ "notes": [],
+ "chamfers": [],
+ "rounds": [],
+ "keyways": [],
+ "flats": [],
+ "loose": [],
+ "drawn": ""
+}

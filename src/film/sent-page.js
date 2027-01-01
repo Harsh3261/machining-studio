@@ -25,7 +25,7 @@ export function makeSent(c) {
     e.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { const k = b.dataset.s; if (k === 'next') location.hash = 'part=' + encodeURIComponent(S.next.id); else if (k === 'step') c.pickStep(() => { J.sent = null; asked++; if (sentId()) location.hash = ''; }); else if (k === 'program') c.pickProgram(); else if (k === 'make') c.go('make'); else c.go('part'); }; });
   }
   const local = t => { const d = new Date(t); return Number.isNaN(+d) ? '' : d.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); };
-  const WHAT = { drill: 'Drill', finish: 'Finish to', counterbore: 'Counterbore', countersink: 'Countersink', tap: 'Thread', outside: 'Outside thread' };
+  const WHAT = { slot: 'Mill the slot', drill: 'Drill', finish: 'Finish to', counterbore: 'Counterbore', countersink: 'Countersink', tap: 'Thread', outside: 'Outside thread' };
   function pane(P) {
     const S = J.sent, p = S?.part; if (!p) { P.innerHTML = '<p>No part was sent.</p>'; return; } const H = sameHoles(p), C = cutters(p), u = unit(), L = drawnSizes(p, v => four(v)), xyz = v => v.map((q, i) => `${'XYZ'[i]}${u === 'in' ? (q / I).toFixed(4) : +q.toFixed(3)}`).join(' ').replace(/-/g, '−'), date = local(p.at), kg = p.mass ? p.mass >= 1000 ? `${(p.mass / 1000).toFixed(2)} kg` : `${p.mass.toFixed(0)} g` : '';
     const depth = h => h.through ? 'through' : h.depth ? `${four(h.depth)} deep` : 'depth not given', T = J.models.own?.threads, plan = S.plan;
