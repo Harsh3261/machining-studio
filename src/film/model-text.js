@@ -25,11 +25,11 @@ export function rows(R, faces, tol, U) {
     else if (stands) { state = 'left'; off = f.hi; text = `Metal is left standing on ${f.lump.part < 0.01 ? 'under 1' : Math.round(f.lump.part * 100)}% of it${R.kind === 'mill' ? (q => `, as near X${short(U)(q[0])} Y${short(U)(q[1])}`)(R.box ? f.lump.at : [f.lump.at[0], f.lump.at[1]]) : ''}`; }
     else if (f.hi > tol * 2) text = `On size. ${num(f.hi)} stays in a corner`;
     if (f.th && state !== 'uncut') { if (state !== 'ok') text = `Thread. ${text}: models often show a thread at another size`; state = state === 'ok' ? 'ok' : 'thread'; }
-    L.push({ name, where, T: op?.T ?? null, op, k: f.k, state, text, off, worst, at: f.at, n: 1, area: f.area });
+    L.push({ fs: [f.f], name, where, T: op?.T ?? null, op, k: f.k, state, text, off, worst, at: f.at, n: 1, area: f.area });
   }
   // halves of one hole, and holes that came out alike, share a line
-  const M = new Map(); for (const r of L) { const k = `${r.name}|${r.where}|${r.T}|${r.state}|${r.state === 'ok' ? '' : r.text}`; const o = M.get(k); if (o) { o.area += r.area; continue; } M.set(k, r); }
-  const G = new Map(); for (const r of M.values()) { let k = `${r.name}|${r.T}|${r.state}|${r.state === 'ok' ? '' : r.text}`; if (r.state !== 'ok') for (const [q, o] of G) if (o.name === r.name && o.T === r.T && o.state === r.state && Math.abs(o.off - r.off) < Math.max(tol, 0.12 * o.off) && o.text.replace(/[\d.]+/g, '') === r.text.replace(/[\d.]+/g, '')) { k = q; break; } if (!/^(Hole|Wall|Side of|Taper|Bottom|Shaped|Rounded|Flat floor|End or)/.test(r.name) || !G.has(k)) { G.set(G.has(k) ? k + r.where : k, r); continue; } const o = G.get(k); o.n++; o.area += r.area; if (r.off > o.off) { o.off = r.off; o.text = r.text; } }
+  const M = new Map(); for (const r of L) { const k = `${r.name}|${r.where}|${r.T}|${r.state}|${r.state === 'ok' ? '' : r.text}`; const o = M.get(k); if (o) { o.area += r.area; o.fs.push(...r.fs); continue; } M.set(k, r); }
+  const G = new Map(); for (const r of M.values()) { let k = `${r.name}|${r.T}|${r.state}|${r.state === 'ok' ? '' : r.text}`; if (r.state !== 'ok') for (const [q, o] of G) if (o.name === r.name && o.T === r.T && o.state === r.state && Math.abs(o.off - r.off) < Math.max(tol, 0.12 * o.off) && o.text.replace(/[\d.]+/g, '') === r.text.replace(/[\d.]+/g, '')) { k = q; break; } if (!/^(Hole|Wall|Side of|Taper|Bottom|Shaped|Rounded|Flat floor|End or)/.test(r.name) || !G.has(k)) { G.set(G.has(k) ? k + r.where : k, r); continue; } const o = G.get(k); o.n++; o.area += r.area; o.fs.push(...r.fs); if (r.off > o.off) { o.off = r.off; o.text = r.text; } }
   const rank = { deep: 0, shift: 1, left: 2, uncut: 3, thread: 4, ok: 5 }; return [...G.values()].sort((a, b) => rank[a.state] - rank[b.state] || (a.state === 'ok' ? b.area - a.area : b.off - a.off));
 }
 // places where a tool went into metal that the model keeps, and which the faces above do not already tell
