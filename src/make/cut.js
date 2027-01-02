@@ -32,6 +32,7 @@ export const SOURCES = {
   ufl: { name: 'University of Florida EML2322L drilling and milling speeds and feeds', url: 'https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L-Drilling%20and%20Milling%20Speeds%20and%20Feeds.pdf' },
   haasEnd: { name: 'Haas HTM end mill speeds and feeds (metric)', url: 'https://haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/milling/end_mills/speeds-and-feeds/End%20Mills_03-3136%20to%2003-3155,%20HTM,%20Speeds%20and%20Feeds,%20Metric.pdf' },
   haasDrill: { name: 'Haas general purpose carbide drills (metric)', url: 'https://haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/holemaking/carbide_drills/speed-n-feeds/Carbide%20Drills,%20General%20Purpose,%20Speeds%20and%20Feeds,%20Metric.pdf' },
+  haasIndex: { name: 'Haas indexable drilling feeds and speeds', url: 'https://haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/Indexable_Drilling_Feeds_Speeds.pdf' },
   haasReam: { name: 'Haas reamers speeds and feeds (metric)', url: 'https://haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/holemaking/reamers/speeds---feeds/speeds%20and%20feeds%20metric%2003-3222%20to%2003-3240.pdf' },
   haasTurn: { name: 'Haas turning inserts speeds and feeds', url: 'https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts,%20Speeds%20and%20Feeds.pdf' },
   haasGroove: { name: 'Haas grooving and parting technical data', url: 'https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/Grooving%20Speeds%20Feeds%20tech%20data.pdf' },
@@ -97,6 +98,9 @@ const CH_FZ = {
   iron: [.01, .02, .036, .051, .058, .074, .094],
 };
 
+// Insert drill: the low end of the published feed (mm/rev) for low-carbon steel, by the size of the insert that the diameter takes. Other materials by DRILL_K: judgement.
+const INS_D = [19, 25, 30, 38], INS_F = [.099, .119, .14, .16];
+
 // Straight line between table points; proportional below the first, held above the last.
 const lerp = (xs, ys, x) => {
   if (x <= xs[0]) return ys[0] * x / xs[0];
@@ -115,7 +119,7 @@ const r = x => +x.toPrecision(3);
 
 const ENDSRC = m => m === 'plastic' ? ['curbell', 'judgement'] : ['ufl', 'haasEnd', 'judgement'];
 
-export function cut(material, kind, { d = 10, z, mat, nose = .4 } = {}) {
+export function cut(material, kind, { d = 10, z, mat, nose = .4, insert = false } = {}) {
   const m = material;
   if (!KEYS.includes(m) || !(d > 0)) return null;
   const e = eff(d), s = size(d), plastic = m === 'plastic';
@@ -155,6 +159,7 @@ export function cut(material, kind, { d = 10, z, mat, nose = .4 } = {}) {
       tool = mat === 'carbide' ? 'carbide' : 'hss'; teeth = z ?? 2;
       v = V[tool][m]; f = .015 * e * DRILL_K[m]; ap = PECK[m] * d; ae = d / 2;
       src = plastic ? ['curbell', 'judgement'] : tool === 'carbide' ? ['ufl', 'haasDrill', 'judgement'] : ['ufl', 'judgement'];
+      if (insert) { f = lerp(INS_D, INS_F, d) * DRILL_K[m] / DRILL_K.steel; src = ['ufl', 'haasIndex', 'judgement']; }
       note = 'ap is the peck depth. Shorten pecks in deep holes. Use coolant or air as the material needs.';
       break;
     case 'ream':

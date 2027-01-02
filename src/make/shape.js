@@ -1,5 +1,5 @@
 // What a part looks like from above: its floors, its outline at every height, its round holes. From the triangles of a STEP file, in mm.
-import { clean, disc, join, less, size } from './outline.js';
+import { both, clean, disc, join, less, size } from './outline.js';
 const WAYS = { '+Z': [1, 0, 0, 0, 1, 0, 0, 0, 1], '-Z': [1, 0, 0, 0, -1, 0, 0, 0, -1], '+X': [0, 1, 0, 0, 0, 1, 1, 0, 0], '-X': [0, 1, 0, 0, 0, -1, -1, 0, 0], '+Y': [-1, 0, 0, 0, 0, 1, 0, 1, 0], '-Y': [1, 0, 0, 0, 0, 1, 0, -1, 0] };
 export const UPS = Object.keys(WAYS), across = u => (u[0] === '+' ? '-' : '+') + u[1];
 // the part turned so that `up` points up, with its front left corner at X0 Y0 and its top at Z0
@@ -15,7 +15,24 @@ export function look(V) {
   // round walls that stand upright: holes look in, posts look out
   const R = []; for (const q of F) if (q.kind === 'wall') { const c = circleOf(V, q, N, A); if (c) R.push({ ...c, z0: q.z0, z1: q.z1, turn: c.turn, f: [q.f] }); }
   const H = []; for (const r of R.filter(r => r.hollow)) { const o = H.find(h => Math.hypot(h.x - r.x, h.y - r.y) < 0.01 && Math.abs(h.r - r.r) < 0.01 && r.z0 < h.z1 + 0.01 && r.z1 > h.z0 - 0.01); if (o) { o.turn += r.turn; o.z0 = Math.min(o.z0, r.z0); o.z1 = Math.max(o.z1, r.z1); o.f.push(...r.f); } else H.push(r); }
-  return { V, F, N, A, holes: H.filter(h => h.turn > 6.1), rounds: R };
+  return { V, F, N, A, holes: whole(V, H.filter(h => h.turn > 6.1)), rounds: R };
+}
+// a hole that another hole crosses is found in two pieces. With only air between them, and not far apart, it is one hole for one drill
+function whole(V, H) {
+  const L = H.slice().sort((a, b) => b.z1 - a.z1); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], gap = a.z0 - b.z1; if (Math.hypot(a.x - b.x, a.y - b.y) > 0.01 || Math.abs(a.r - b.r) > 0.01 || gap < 0.01 || gap > 8 * a.r) continue; if ([0.02, 0.25, 0.5, 0.75, 0.98].some(k => both(slice(V, b.z1 + gap * k), disc(a.x, a.y, a.r * 0.98)).length)) continue; a.z0 = b.z0; a.f.push(...b.f); L.splice(j--, 1); }
+  return L;
+}
+// does the triangle mesh close? The faces of a closed shape cancel out, and its volume comes out the same whichever way it is added up
+export function closed(M) {
+  const c = [0, 1, 2].map(k => (M.lo[k] + M.hi[k]) / 2), n = [0, 0, 0], v = [0, 0, 0]; let all = 0; for (let t = 0; t < M.I.length; t += 3) { const p = [0, 1, 2].map(k => [0, 1, 2].map(q => M.P[M.I[t + k] * 3 + q] - c[q])), a = p[1].map((w, i) => w - p[0][i]), b = p[2].map((w, i) => w - p[0][i]), m = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]].map(w => w / 2); all += Math.hypot(...m); for (let k = 0; k < 3; k++) { n[k] += m[k]; v[k] += m[k] * (p[0][k] + p[1][k] + p[2][k]) / 3; } }
+  const V = (v[0] + v[1] + v[2]) / 3; return Math.hypot(...n) < 0.002 * all && Math.abs(V) > 1e-6 && v.every(w => Math.abs(w - V) < 0.02 * Math.abs(V));
+}
+// which share of each face something stands over, seen from above: a tool that comes straight down does not get there
+export function covered(K) {
+  const { V, F, N, A } = K, { P, I } = V, n = 64, sx = n / (V.W || 1), sy = n / (V.D || 1), G = Array.from({ length: n * n }, () => []), cell = (v, s) => Math.max(0, Math.min(n - 1, Math.floor(v * s)));
+  for (let t = 0; t < I.length / 3; t++) { if (Math.abs(N[t * 3 + 2]) * A[t] < 1e-9 || Math.abs(N[t * 3 + 2]) < 1e-6) continue; const v = [0, 1, 2].map(k => I[t * 3 + k] * 3), X = v.map(i => P[i]), Y = v.map(i => P[i + 1]); for (let i = cell(Math.min(...X), sx); i <= cell(Math.max(...X), sx); i++) for (let j = cell(Math.min(...Y), sy); j <= cell(Math.max(...Y), sy); j++) G[i * n + j].push(t); }
+  const over = (x, y, z) => { for (const t of G[cell(x, sx) * n + cell(y, sy)]) { const [a, b, c] = [0, 1, 2].map(k => I[t * 3 + k] * 3), d = (P[b + 1] - P[c + 1]) * (P[a] - P[c]) + (P[c] - P[b]) * (P[a + 1] - P[c + 1]), u = ((P[b + 1] - P[c + 1]) * (x - P[c]) + (P[c] - P[b]) * (y - P[c + 1])) / d, w = ((P[c + 1] - P[a + 1]) * (x - P[c]) + (P[a] - P[c]) * (y - P[c + 1])) / d; if (u < 0 || w < 0 || u + w > 1) continue; if (u * P[a + 2] + w * P[b + 2] + (1 - u - w) * P[c + 2] > z + 1e-3) return true; } return false; };
+  return new Map(F.map(q => { const L = q.T.slice().sort((a, b) => A[b] - A[a]).slice(0, 24); let hid = 0, all = 0; for (const t of L) for (const [a, b] of [[1 / 3, 1 / 3], [0.7, 0.15], [0.15, 0.7], [0.15, 0.15]]) { const p = [0, 1, 2].map(k => P[I[t * 3] * 3 + k] * a + P[I[t * 3 + 1] * 3 + k] * b + P[I[t * 3 + 2] * 3 + k] * (1 - a - b) + N[t * 3 + k] * 0.02); all += A[t]; if (over(...p)) hid += A[t]; } return [q.f, all ? hid / all : 0]; }));
 }
 function circleOf(V, q, N, A) { // from the normals: they all meet in the middle
   let a = 0, b = 0, c = 0, d = 0, e = 0, hollow = 0; const P = V.P, I = V.I, pts = []; for (const t of q.T) { const nx = N[t * 3], ny = N[t * 3 + 1], i = I[t * 3] * 3, w = A[t]; const u = -ny, v = nx, k = u * P[i] + v * P[i + 1]; /* of the chord: its middle lies on the line to the centre */ let mx = 0, my = 0; for (let j = 0; j < 3; j++) { mx = Math.max(mx, u * P[I[t * 3 + j] * 3] + v * P[I[t * 3 + j] * 3 + 1]); } const all = [0, 1, 2].map(j => u * P[I[t * 3 + j] * 3] + v * P[I[t * 3 + j] * 3 + 1]), m = (Math.min(...all) + Math.max(...all)) / 2; a += w * u * u; b += w * u * v; c += w * v * v; d += w * u * m; e += w * v * m; for (let j = 0; j < 3; j++) { const g = I[t * 3 + j] * 3; pts.push([P[g], P[g + 1]]); } }
