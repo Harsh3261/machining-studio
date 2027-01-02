@@ -14,7 +14,7 @@
 <script src="lib/three.min.js"></script>
 </head>
 <body data-view="cut" data-mode="check">
-<header><h1>Machining Studio</h1><p>From a 3D part to a first program, and a check of any program before it runs. Not proven on any machine. Nothing leaves this device.<span id="kept" hidden> It also opens without a connection.</span></p><button id="newer" hidden>A new version is ready. Reload</button><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="make">Make a program</button><button data-v="check">Check a program</button><button data-v="shop">Tools</button></div></header>
+<header><h1>Machining Studio</h1><p>From a 3D part to a first program, and a check of any program before it runs. Not proven on any machine. Nothing leaves this device.<span id="kept" hidden> It also opens without a connection.</span></p><button id="newer" hidden>A new version is ready. Reload</button><div class="seg wide" id="mode" role="group" aria-label="What to do"><button data-v="make">Make a program</button><button data-v="check">Check a program</button><button data-v="shop">Tool guide</button></div></header>
 <div id="start" hidden></div>
 <div id="shop" hidden></div>
 <div id="film"></div>
@@ -33,7 +33,7 @@
   <section class="stage v-cut" aria-label="The cut">
     <div class="view" id="view3d"><div class="tl"><div class="now" id="now"></div><div class="seg" id="stage" role="group" aria-label="View"><button data-v="3d">Part</button><button data-v="machine">Machine</button><button data-v="plot">Plot</button></div></div><div class="names" id="names" hidden></div><p class="hint" id="hint" hidden></p><canvas id="plot" hidden></canvas></div>
     <div class="bar"><button id="play" aria-label="Play">Play</button><button id="rate" aria-label="Speed">1x</button><input id="seek" type="range" min="0" max="1000" value="1000" aria-label="Place in the program"><output id="clock"></output></div>
-    <button class="verdict" id="verdict" style="width:100%;border-width:1px 0 0;border-radius:0;text-align:start;height:auto"><i class="dot"></i><div><b id="vt">Working</b><br><span id="vs"></span></div></button>
+    <button class="verdict" id="verdict" style="width:100%;border-width:1px 0 0;border-radius:0;text-align:start;height:auto"><i class="dot"></i><div aria-live="polite"><b id="vt">Working</b><br><span id="vs"></span></div></button>
   </section>
   <section class="code v-code" aria-label="Program">
     <div class="h"><h2>Program</h2><button id="edit">Edit</button><button id="copy">Copy</button><button id="reset" hidden>Undo changes</button></div>
@@ -45,7 +45,7 @@
   </section>
 </main>
 </div>
-<footer>Test file. The parts are made up. Cutting values are starting points for a simulation, not advice for a real cut. Machine figures were read from makers' pages and may be wrong or out of date: check the machine's own manual.</footer>
+<footer>Not proven on any machine. The built-in parts are made up. Cutting values are starting points for a simulation, not advice for a real cut. Machine figures were read from makers' pages and may be wrong or out of date: check the machine's own manual.</footer>
 <nav class="foot" id="foot" aria-label="Sections"><button data-v="cut"><span class="p">Cut</span><span class="k">Watch</span></button><button data-v="code">Program</button><button data-v="checks"><span class="p">Checks</span><span class="k">Found</span></button><button data-v="machine"><span class="p">Machine</span><span class="k">Blank</span></button><button data-v="tools">Tools</button></nav>
 <dialog id="dlg" aria-label="Machines"><div class="dh"><h2>Machines</h2><button id="dx">Close</button></div><div class="chips" id="dt"></div><div class="chips" id="db"></div><div class="chips" id="df" hidden></div><div class="dh" style="border:0;padding-block:0 8px"><input id="dq" type="search" placeholder="Search a model" aria-label="Search a model"><span class="note" id="dn"></span></div><div class="list" id="dl"></div></dialog>
 <script type="module" src="src/app.js"></script>

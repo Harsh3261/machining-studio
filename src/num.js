@@ -1,0 +1,2 @@
+// A number as people type it: 2.5, 2,5, .5, 3/4, 1 1/2 or 1-1/2. What is not wholly a number comes back as NaN, so that no part of it is taken for the size
+export const typed = s => { const t = String(s ?? '').trim().replace(/\s*["”″]$/, '').replace(/^−/, '-'), m = /^(?:(\d+)[\s-]+)?(\d+)\s*\/\s*(\d+)$/.exec(t); if (m) return +m[3] ? (+m[1] || 0) + m[2] / m[3] : NaN; return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(t) ? parseFloat(t.replace(',', '.')) : NaN; };
