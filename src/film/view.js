@@ -31,12 +31,12 @@ float chuck(vec3 o, vec3 d, out vec3 n, out int kind) { float bt = 1e9; n = vec3
   return bt; }
 // turned rings on the face of the chuck, as wide as a few dots of the screen so that they stay calm
 vec3 ringed(vec3 p, vec3 n, int k) { if (k != 4 || abs(n.x) < .5) return n; float l = length(p.yz), w = uK2.z * .16, u = abs(fract(l / w) - .5) * w, e = max(1.1, uPx * 1.6); return normalize(n + vec3(0., p.yz / max(l, 1.) * .5 * (1. - smoothstep(e, e * 2., u)))); }
-vec3 chuckColor(int k) { return k == 1 ? (uK3.z > .5 ? vec3(.86, .30, .22) : vec3(.40, .45, .455)) : vec3(.255, .30, .30); }
+vec3 chuckColor(int k) { return k == 1 ? (uK3.z > .5 ? vec3(.86, .30, .22) : vec3(.37, .42, .51)) : vec3(.20, .245, .33); }
 // a workshop with a broad lamp above and a strip at the side, mirrored softly in the metal. A comparison keeps plain light, so that its colours can be told apart
 float room(vec3 r) { float up = dot(r, normalize(vec3(.1, -.35, .93))), side = dot(r, normalize(vec3(-.75, -.6, .25))), low = dot(r, normalize(vec3(.85, -.5, -.1))); return .16 + .34 * smoothstep(-.3, .9, up) + .75 * smoothstep(.72, .96, up) + .42 * smoothstep(.80, .97, side) + .22 * smoothstep(.70, .98, low); }
 vec3 light(vec3 c, vec3 n, float gloss) { if (dot(n, uD) > 0.) n = -n; float l = max(0., dot(n, uL)), f = max(0., dot(n, normalize(vec3(0.75, -0.5, 0.15)))); if (uShow == 1 || gloss < .05) return c * (0.33 + 0.66 * l + 0.14 * f) + gloss * pow(max(0., dot(n, normalize(uL - uD))), 34.);
   float e = room(reflect(uD, n)), k = clamp(gloss * 2.6, 0., .6), edge = pow(1. - max(0., -dot(n, uD)), 4.); c = c * ((.30 + .62 * l + .15 * f) * (1. - .45 * k) + 1.15 * k * e) + vec3(.9, 1., 1.) * (.30 * k * edge * (.3 + e) + gloss * .55 * pow(max(0., dot(n, normalize(uL - uD))), 40.)); float top = max(c.r, max(c.g, c.b)); return top > .62 ? c * (.62 + .30 * (1. - exp(-(top - .62) / .30))) / top : c; }
-vec3 steel(uint t, bool any) { if (!any || t == 0u) return vec3(.43, .36, .325); return float(t) >= uOp ? vec3(.93, .56, .22) : vec3(.70, .745, .755); }
+vec3 steel(uint t, bool any) { if (!any || t == 0u) return vec3(.25, .30, .46); return float(t) >= uOp ? vec3(.93, .56, .22) : vec3(.70, .745, .755); }
 vec3 hatch(float s) { return fract(s) > .14 ? vec3(.60, .64, .66) : vec3(.40, .44, .46); }
 // the 3D model: distance outside (+) or inside (-) at a point of the part, and the colours of a comparison
 uniform highp sampler3D uS; uniform mat3 uSQ; uniform vec3 uSt, uSo, uSn; uniform float uSh, uSb, uTol; uniform int uNS; uniform vec2 uSkip[6];
@@ -68,7 +68,7 @@ void main() {
     else { int k = inP(q); if (k >= 0) { float e = uCell * 2.5; n = vec3(float(solid(p - vec3(e, 0, 0))) - float(solid(p + vec3(e, 0, 0))), float(solid(p - vec3(0, e, 0))) - float(solid(p + vec3(0, e, 0))), float(solid(p - vec3(0, 0, e))) - float(solid(p + vec3(0, 0, e)))); n = dot(n, n) > 0. ? normalize(n) : -d; c = texelFetch(uP, ivec2(2, k), 0).x >= uOp ? vec3(.93, .56, .22) : vec3(.70, .745, .755); c = judge(c, own(p), texelFetch(uP, ivec2(2, k), 0).x); }
       else { int i = int(floor((p.x - uZ) / uCell)), j = int(floor(r / uCell)); vec2 g = vec2(0); for (int a = -4; a <= 4; a++) for (int b = -4; b <= 4; b++) { float w = exp(-float(a * a + b * b) * .11); g -= vec2(a, b) * w * is(i + a, abs(j + b)); } g = dot(g, g) > 1e-9 ? normalize(g) : vec2(0., 1.); n = vec3(g.x, g.y * p.yz / max(r, 1e-6)); uint m = 0u; bool any = false; for (int a = 1; a < 5; a++) { m = T(i + int(round(g.x * float(a))), j + int(round(g.y * float(a)))); if (float(m) <= uTau) { any = true; break; } } c = judge(steel(m, any), own(p), any ? float(m) : -1.); } }
     float ao = 0.; if (dot(n, d) > 0.) n = -n; for (int k = 0; k < 4; k++) { float s = uRad * (.035 + .055 * float(k * k)) + uCell * 2.; if (solid(p + n * s)) ao += .30 / (1. + float(k) * .55); } col = vec4(light(c, n, gl) * (1. - min(.55, ao)), 1.); }
-  else if (tt < 1e8) { tn = ringed(o + tt * d, tn, tk); col = vec4(shade * light(tk == 1 ? vec3(.80, .66, .33) : tk == 2 ? vec3(.37, .49, .55) : chuckColor(tk - 2), tn, tk == 1 ? .20 : tk == 2 ? .15 : .10), 1.); }
+  else if (tt < 1e8) { tn = ringed(o + tt * d, tn, tk); col = vec4(shade * light(tk == 1 ? vec3(.56, .53, .74) : tk == 2 ? vec3(.36, .45, .62) : chuckColor(tk - 2), tn, tk == 1 ? .20 : tk == 2 ? .15 : .10), 1.); }
 }`;
 const MILL = COMMON + `
 uniform usampler3D uV, uM; uniform ivec3 uN; uniform float uCell, uAng, uCut, uHatch; uniform vec3 uG0;
@@ -87,7 +87,7 @@ void main() {
     vec3 p = P + t * V; ivec3 i = ivec3(floor((p - uG0) / uCell)); if (face) { vec3 w = o + t * d; n = vec3(0., -1., 0.); c = hatch((w.x + w.z) * uHatch); gl = .03; }
     else { for (int x = -3; x <= 3; x++) for (int y = -3; y <= 3; y++) for (int z = -3; z <= 3; z++) { float r = float(x * x + y * y + z * z); if (r > 11. || r < .5) continue; n -= vec3(x, y, z) * exp(-r * .16) * is(i + ivec3(x, y, z)); } n = dot(n, n) > 1e-9 ? normalize(n) : -V; uint m = 0u; bool any = false; for (int k = 1; k < 5; k++) { m = T(i + ivec3(round(n * float(k)))); if (float(m) <= uTau) { any = true; break; } } c = judge(steel(m, any), p, any ? float(m) : -1.); ao = 0.; for (int k = 0; k < 5; k++) { float s = uCell * (3. + 5. * float(k * k) * .6); ao += occ(p + (n + .22 * vec3(k == 1, k == 2, k == 3)) * s) * .26 / (1. + float(k) * .5); } n = back(n); }
     col = vec4(light(c, n, gl) * (1. - min(.55, ao)), 1.); }
-  else if (tt < 1e8) { tn = ringed(o + tt * d, tn, tk); col = vec4(shade * light(tk == 1 ? vec3(.80, .66, .33) : tk == 2 ? vec3(.37, .49, .55) : chuckColor(tk - 2), tn, tk == 1 ? .20 : tk == 2 ? .15 : .10), 1.); }
+  else if (tt < 1e8) { tn = ringed(o + tt * d, tn, tk); col = vec4(shade * light(tk == 1 ? vec3(.56, .53, .74) : tk == 2 ? vec3(.36, .45, .62) : chuckColor(tk - 2), tn, tk == 1 ? .20 : tk == 2 ? .15 : .10), 1.); }
 }`;
 // the model alone, found by stepping through its distances
 const SOLID = COMMON + `
