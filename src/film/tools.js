@@ -9,13 +9,14 @@ export const MILL_KINDS = { face: 'Face mill', end: 'End mill', chamfer: 'Chamfe
 const PAIR = new Set('0-80 1-64 1-72 2-56 2-64 3-48 3-56 4-40 4-48 5-40 5-44 6-32 6-40 8-32 8-36 10-24 10-32 12-24 12-28'.split(' ')); export const numbered = s => { const m = /(?:^|[^\d./-])#?(\d{1,2})\s*-\s*(\d{1,2})(?![\d/])/.exec(s); return !m ? null : PAIR.has(`${+m[1]}-${+m[2]}`) ? { d: (0.06 + 0.013 * m[1]) * 25.4, pitch: 25.4 / m[2] } : +m[1] >= 1 && +m[1] <= 6 && +m[2] >= 4 && +m[2] <= 20 ? { d: m[1] * 25.4, pitch: 25.4 / m[2] } : null; };
 const tapSize = (s, d) => { const m = /\bM\s*(\d+(?:\.\d+)?)/.exec(s), f = /(\d+\/\d+)\s*-/.exec(s); return m ? +m[1] : f ? sizeIn(f[1] + '"', 'in') : d || numbered(s)?.d; };
 
+const corner = (s, unit) => { const m = /\bR\s?(\d*\.\d+)/.exec(s), v = m ? +m[1] * (unit === 'in' ? 25.4 : 1) : 0; return v > 0 && v <= 3 ? v : null; }; // R0.2 in the name of a grooving tool
 export function guessLathe(op, unit) {
   const s = up(op.notes.join('  ')), inside = op.seg.some(m => m.k === 'g71' && m.u < 0) || /\bBAR\b|\bBOR(E|ING)\b|\bI\.?D\.?\b|INSIDE/.test(s), a = /\b(80|55|35|60)\s*-?\s*DEG/.exec(s), size = sizeIn(s.replace(/\b\d{5,}\b/g, ' '), unit), t = { t: op.T, name: op.notes.filter(n => /[A-Z]{3}/i.test(n)).slice(-1)[0] || '', guess: true };
   if (/\bTAP\b/.test(s) && !/TAP\s*DRILL/.test(s)) { const d = tapSize(s, size); return { ...t, kind: op.live ? 'ltap' : 'tap', d: d || 8, sure: !!d }; }
   if (op.live || /END\s*MILL|\bE\.?M\.?\b/.test(s)) { const dr = /DRILL|SPOT/.test(s) && !/MILL/.test(s); return { ...t, ...(/RADIAL|CROSS|X[\s-]*AXIS|SIDE\s+(?:MILL|DRILL|LIVE)/.test(s) ? { axis: 'x' } : {}), kind: dr ? 'ldrill' : 'end', d: size || (dr ? 8 : 10), sure: !!size }; }
-  if (/FACE\s*GROOV|TREPAN/.test(s)) return { ...t, kind: 'face', w: size && size < 12 ? size : 4, nose: 0.4, ref: 'out', sure: !!size };
+  if (/FACE\s*GROOV|TREPAN/.test(s)) return { ...t, kind: 'face', w: size && size < 12 ? size : 4, nose: corner(s, unit) ?? 0.4, ref: 'out', sure: !!size };
   if ((/THREAD|\bTHD\b/.test(s) && !/GROOV|RELIEF|UNDERCUT/.test(s)) || op.seg.some(m => m.k === 'g76' || m.k === 'thread')) return { ...t, kind: 'thread', w: 6, inside, sure: true };
-  if (/GROOV|PART[\s-]*OFF|CUT[\s-]*OFF|PARTING/.test(s)) return { ...t, kind: inside ? 'idgroove' : 'groove', w: size && size < 12 ? size : 3, nose: 0.4, ref: 'chuck', sure: !!size };
+  if (/GROOV|PART[\s-]*OFF|CUT[\s-]*OFF|PARTING/.test(s)) return { ...t, kind: inside ? 'idgroove' : 'groove', w: size && size < 12 ? size : 3, nose: corner(s, unit) ?? 0.4, ref: 'chuck', sure: !!size };
   if (/DRILL/.test(s)) return { ...t, kind: 'drill', d: size || 20, cone: /U[\s-]*DRILL|INSERT|INDEX/.test(s) ? 180 : 140, sure: !!size };
   return { ...t, ...(inside && size > 6 && size < 60 ? { bar: size } : {}), kind: inside ? 'bore' : 'turn', angle: a ? +a[1] : /FIN/.test(s) ? 55 : 80, nose: R32, sure: !!a };
 }
